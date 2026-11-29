@@ -28,10 +28,24 @@ function base(): string
     return $b;
 }
 function url(string $p = ''): string { return base() . '/' . ltrim($p, '/'); }
+function is_cpns_host(): bool
+{
+    return str_starts_with(strtolower((string)($_SERVER['HTTP_HOST'] ?? '')), 'cpns.');
+}
+/** Alamat situs utama, juga saat halaman dibuka dari subdomain cpns. */
+function main_url(string $p = ''): string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $host = (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
+    if (str_starts_with(strtolower($host), 'cpns.')) $host = substr($host, 5);
+    return ($https ? 'https://' : 'http://') . $host . url($p);
+}
+/** Berkas statis. Folder subdomain cpns tidak berisi assets/, jadi di sana diambil dari situs utama. */
 function asset(string $p): string
 {
     $f = ROOT . '/assets/' . $p;
-    return url('assets/' . $p) . '?v=' . (is_file($f) ? (string)filemtime($f) : '1');
+    $u = 'assets/' . $p . '?v=' . (is_file($f) ? (string)filemtime($f) : '1');
+    return is_cpns_host() ? main_url($u) : url($u);
 }
 function redirect(string $p): never
 {

@@ -27,23 +27,11 @@ function tes_diagnostik(): ?array
 }
 
 /* ---------- situs CPNS (cpns.mathletics.id) ---------- */
-function is_cpns_host(): bool
-{
-    return str_starts_with(strtolower((string)($_SERVER['HTTP_HOST'] ?? '')), 'cpns.');
-}
 /** Alamat situs CPNS untuk tautan dari situs utama. Bisa diganti di Pengaturan admin. */
 function cpns_url(): string
 {
     $u = trim(setting('cpns_url'));
     return $u !== '' ? $u : 'https://cpns.mathletics.id/';
-}
-/** Alamat situs utama, juga saat halaman dibuka dari subdomain cpns. */
-function main_url(string $p = ''): string
-{
-    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-    $host = (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
-    if (str_starts_with(strtolower($host), 'cpns.')) $host = substr($host, 5);
-    return ($https ? 'https://' : 'http://') . $host . url($p);
 }
 /** Di subdomain cpns hanya beranda CPNS, daftar tunggu, robots, dan sitemap yang dilayani; sisanya dialihkan ke situs utama. */
 function cpns_host_guard(): void
