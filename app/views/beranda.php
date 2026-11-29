@@ -112,7 +112,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
       <article class="jalur-kartu gelap">
         <img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="Ilustrasi pegawai negeri sipil berseragam khaki di depan Monas" width="480" height="360" loading="lazy">
         <div class="jalur-isi">
-          <span class="eyebrow eyebrow-w">Baru &middot; CPNS 2026</span>
+          <span class="eyebrow eyebrow-w eyebrow-logo"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">Baru &middot; CPNS 2026</span>
           <h3>Persiapan SKD CPNS: TWK, TIU, TKP.</h3>
           <p>Materi sesuai ambang batas terbaru, simulasi CAT, dan kalkulator nilai SKD gratis.</p>
           <div class="cta"><a class="btn sm white" href="<?= h(cpns_url()) ?>">Buka situs CPNS <?= icon('arrow') ?></a></div>

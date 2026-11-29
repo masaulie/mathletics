@@ -6,7 +6,7 @@ require __DIR__ . '/_head.php';
 $wa = setting('wa');
 $nama = setting('nama_usaha', 'Mathletics');
 $waTeks = 'Halo, saya mau tanya soal persiapan CPNS di Mathletics.';
-$badgeCpns = '<span class="cpns-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor"/></svg><span>CPNS</span></span>';
+$badgeCpns = '<span class="cpns-badge"><img src="' . h(asset('img/korpri.webp')) . '" alt="" width="29" height="26"><i></i><span>CPNS</span></span>';
 ?>
 <body class="pub cpns">
 <?php require __DIR__ . '/_bg.php'; ?>
@@ -44,7 +44,7 @@ $badgeCpns = '<span class="cpns-badge"><svg viewBox="0 0 24 24" aria-hidden="tru
         <?php if ($wa): ?><a href="<?= h(wa_link($wa, $waTeks)) ?>" rel="noopener">WhatsApp <?= h($wa) ?></a><?php endif; ?>
       </nav>
     </div>
-    <p class="foot-note">Mathletics adalah lembaga bimbingan belajar swasta. Kami tidak berafiliasi dengan BKN, KemenPANRB, atau instansi pemerintah mana pun, dan tidak menjual jaminan kelulusan. Informasi resmi seleksi CPNS hanya dari sscasn.bkn.go.id dan kanal resmi instansi.</p>
+    <p class="foot-note">Mathletics adalah lembaga bimbingan belajar swasta. Kami tidak berafiliasi dengan BKN, KemenPANRB, atau instansi pemerintah mana pun, dan tidak menjual jaminan kelulusan. Informasi resmi seleksi CPNS hanya dari sscasn.bkn.go.id dan kanal resmi instansi. Lambang KORPRI di situs ini hanya penanda tema persiapan CPNS, bukan tanda kerja sama atau dukungan resmi.</p>
     <div class="foot-copy">&copy; <?= date('Y') ?> <?= h($nama) ?>. Semua hak dilindungi.</div>
   </div>
 </footer>

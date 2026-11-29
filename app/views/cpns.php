@@ -51,7 +51,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
   <div class="wrap">
     <div class="cp-banner">
       <div class="cp-copy">
-        <span class="eyebrow eyebrow-w">SKD CPNS 2026 &middot; Sistem CAT BKN</span>
+        <span class="eyebrow eyebrow-w eyebrow-logo"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">SKD CPNS 2026 &middot; Sistem CAT BKN</span>
         <h1>Persiapan SKD CPNS yang <span class="gold">terarah dan terukur.</span></h1>
         <p class="lead">Kuasai TWK, TIU, dan TKP sesuai ambang batas terbaru, berlatih di simulasi CAT 110 soal 100 menit, lalu lihat subtes mana yang masih perlu dikejar. Dari tim Mathletics, terbiasa membedah soal hitungan TIU.</p>
         <div class="cta">
@@ -205,6 +205,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
     <div class="cp-wait">
       <div class="cp-wait-art"><img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="" width="480" height="360" loading="lazy"></div>
       <div class="cp-wait-form">
+        <img class="cp-watermark" src="<?= h(asset('img/korpri-abdi.webp')) ?>" alt="" width="473" height="480" loading="lazy">
         <span class="eyebrow eyebrow-w">Daftar tunggu</span>
         <h2>Jadi yang pertama tahu saat kelas CPNS dibuka.</h2>
         <p>Tinggalkan nama dan nomor WhatsApp. Kami kabari jadwal, harga, dan tryout gratis perdana. Tanpa spam.</p>
