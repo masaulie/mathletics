@@ -981,3 +981,16 @@ body.cpns.login{padding-bottom:0}
 .steps-mini li::before{content:counter(sm);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border-radius:50%;background:#0f172a;color:#fde68a;display:grid;place-items:center;font:800 .8rem var(--m)}
 .steps-mini b{font-size:.95rem}
 .steps-mini span{font-size:.85rem;color:var(--mute)}
+@media(min-width:980px){.cat-side .side-box{max-height:calc(100vh - 190px);overflow:auto}}
+.cat-main{padding-bottom:7rem}
+
+/* beranda: keunggulan */
+.unggul-sec{padding-top:1rem}
+.unggul{display:grid;gap:1rem}
+@media(min-width:700px){.unggul{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.unggul{grid-template-columns:repeat(4,1fr)}}
+.unggul>div{background:#fff;border:1.5px solid var(--pl);border-radius:1.7rem;padding:1.4rem;transition:all .3s var(--ease)}
+.unggul>div:hover{transform:translateY(-3px);border-color:var(--r300);box-shadow:0 22px 34px -24px rgba(225,29,72,.35)}
+.unggul b{display:block;font-size:1.02rem;font-weight:800;margin-bottom:.35rem}
+.unggul p{margin:0;font-size:.88rem;line-height:1.6;color:var(--mute)}
+.jalur-sec .sec-head{margin-bottom:1.2rem}

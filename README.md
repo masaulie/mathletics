@@ -9,6 +9,13 @@ PHP 8.1 atau lebih baru + MySQL. Tanpa composer, tanpa proses build.
 - Panel admin: ringkasan, konfirmasi pembayaran (membuat akun siswa otomatis), siswa, paket dan kuota, materi (unggah PDF atau tautan slide), bank soal (form + impor CSV), tes, daftar tunggu, pengaturan (WhatsApp, rekening, QRIS).
 - Belum ada (rilis 2): XP, streak, level, lencana, peta belajar, laporan otomatis, akun orang tua.
 
+## Platform CPNS (cpns.mathletics.id)
+- Subdomain `cpns.mathletics.id` dilayani aplikasi yang sama lewat folder jembatan `cpns.mathletics.id/` (jangan dihapus). Di domain utama, platform yang sama terbuka di `/cpns`.
+- Isi: beranda CPNS, peta materi 24 bab (TWK, TIU, TKP), latihan per bab dengan pembahasan langsung, tryout simulasi CAT (110 soal 100 menit, panel nomor, ragu-ragu, simpan otomatis), hasil per subtes dan per bab, dasbor progres, panduan CPNS, halaman Premium, akun peserta (daftar sendiri pakai nomor WhatsApp).
+- Tabel `cpns_*` dan bank soal bawaan (465 soal, 6 tryout) terpasang otomatis saat halaman CPNS pertama kali dibuka. Sumbernya `app/data/cpns-seed.json`.
+- Panel admin: menu CPNS di `/admin/cpns` (peserta dan aktivasi Premium, tryout dan susun ulang otomatis, bank soal dengan gambar dan impor CSV, materi). Harga Premium diatur di Pengaturan.
+- Mengubah atau menambah konten bawaan: sunting `tools/cpns/konten/*.txt` atau generator `tools/cpns/gen.py`, jalankan `python3 tools/cpns/build.py`, lalu di admin klik "Pasang soal bawaan yang belum ada" (soal yang sudah ada tidak ditimpa).
+
 ## Cara pasang di cPanel
 1. Cadangkan isi `public_html` lama (zip + ekspor database) dan pindahkan keluar dari `public_html`.
 2. cPanel > "Select PHP Version": pilih 8.1 atau lebih baru. Pastikan ekstensi `pdo_mysql`, `mbstring`, `fileinfo` aktif.

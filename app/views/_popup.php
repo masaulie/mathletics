@@ -7,7 +7,7 @@ $jenjangInfo = ['SD' => 'Kelas 1 sampai 6', 'SMP' => 'Kelas 7 sampai 9 &middot; 
     <div class="pj-step" data-step="awal">
       <span class="eyebrow">Selamat datang di Mathletics</span>
       <h2 id="pjH">Mau belajar untuk apa?</h2>
-      <p class="mute">Pilih jalurmu, kami tunjukkan kelas yang pas.</p>
+      <p class="mute">Pilih jalurmu, kami antar ke halaman yang pas. Cuma ditanya sekali.</p>
       <div class="pj-pilih">
         <button type="button" class="pj-kartu" data-ke="sekolah">
           <img src="<?= h(asset('img/sekolah.svg')) ?>" alt="" width="640" height="480">
@@ -16,7 +16,7 @@ $jenjangInfo = ['SD' => 'Kelas 1 sampai 6', 'SMP' => 'Kelas 7 sampai 9 &middot; 
         </button>
         <a class="pj-kartu gelap" href="<?= h(cpns_url()) ?>" data-pilih="cpns">
           <img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="" width="480" height="360">
-          <span class="pj-teks"><b><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">CPNS</b><small>Persiapan SKD 2026</small></span>
+          <span class="pj-teks"><b><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">CPNS</b><small>Materi, latihan, tryout SKD</small></span>
           <span class="pj-panah"><?= icon('arrow') ?></span>
         </a>
       </div>

@@ -3,22 +3,23 @@ $title = $p['nama'];
 $baris = array_filter(array_map('trim', explode("\n", (string)$p['deskripsi'])));
 $penuh = $sisa !== null && $sisa <= 0;
 ?>
-<section class="wrap" style="padding:36px 20px 64px">
-  <a href="<?= h(url('paket')) ?>" class="mute" style="text-decoration:none">&larr; Semua paket</a>
+<section class="wrap" style="padding:24px 20px 64px">
+  <nav class="crumbs" aria-label="Lokasi"><a href="<?= h(url('')) ?>">Beranda</a><span>/</span><a href="<?= h(url('paket')) ?>">Paket</a><span>/</span><b><?= h($p['nama']) ?></b></nav>
   <div class="cols c2" style="margin-top:16px;align-items:start;gap:32px">
     <div>
       <span class="eyebrow">Paket</span>
       <h1 style="font-size:clamp(26px,5vw,38px)"><?= h($p['nama']) ?></h1>
       <p class="mute"><?= h($p['ringkas']) ?></p>
       <p><span class="num" style="font-size:34px"><?= h(rupiah($p['harga'])) ?></span><?php if ($p['harga_normal']): ?> <span class="mute num" style="text-decoration:line-through"><?= h(rupiah($p['harga_normal'])) ?></span><?php endif; ?></p>
-      <?php if ($baris): ?><ul class="bullets"><?php foreach ($baris as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
+      <?php if ($baris): ?><h3 style="margin-top:1.2rem">Yang didapat</h3><ul class="bullets"><?php foreach ($baris as $b): ?><li><?= h($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="meta" style="margin-top:16px">
         <?php if ($p['jadwal']): ?><span><?= icon('clock') ?><?= h($p['jadwal']) ?></span><?php endif; ?>
         <?php if ($sisa !== null): ?><span><?= icon('users') ?>Sisa <?= (int)$sisa ?> dari <?= (int)$p['kuota'] ?> kursi</span><?php endif; ?>
       </div>
     </div>
     <div class="box">
-      <h3>Daftar</h3>
+      <h3>Daftar sekarang</h3>
+      <p class="mute" style="font-size:.86rem">Satu menit saja. Setelah ini kamu mendapat petunjuk pembayaran, dan akun siswa dikirim lewat WhatsApp setelah pembayaran dikonfirmasi.</p>
       <?= flash_html($err) ?>
       <?php if ($penuh): ?>
         <p>Kuota paket ini sudah penuh. Hubungi kami lewat WhatsApp untuk masuk daftar tunggu.</p>

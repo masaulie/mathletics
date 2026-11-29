@@ -214,7 +214,7 @@ function cpns_teks(string $s): string
     $h = nl2br(h(trim($s)), false);
     $h = preg_replace_callback('#\[img:([a-z0-9/_-]+\.(?:svg|png|webp|jpg))\]#', fn($m) => '<img class="qimg" src="' . h(asset('img/cpns/' . $m[1])) . '" alt="Gambar soal" loading="lazy">', $h) ?? $h;
     $h = preg_replace_callback('#\[up:([a-f0-9]{24}\.(?:png|webp|jpg))\]#', fn($m) => '<img class="qimg" src="' . h(cu('g/' . $m[1])) . '" alt="Gambar soal" loading="lazy">', $h) ?? $h;
-    return $h;
+    return preg_replace('/\*\*(.+?)\*\*/u', '<b>$1</b>', $h) ?? $h;
 }
 function cpns_inline(string $h): string
 {

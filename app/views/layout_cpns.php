@@ -44,8 +44,10 @@ $belajar = $u && preg_match('#^/cpns/(dashboard|latihan|hasil|akun)(/|$)#', $rp)
   </div>
 </nav>
 <?php endif; ?>
+<main id="isi">
 <?php $fl = flash_html(flashes()); if ($fl !== '') echo '<div class="wrap flashwrap">' . $fl . '</div>'; ?>
 <?= $content ?>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
