@@ -8,7 +8,7 @@ $wa = setting('wa');
 $u = me();
 $nama = setting('nama_usaha', 'Mathletics');
 ?>
-<body class="pub">
+<body class="pub"<?= $cp === '/' ? ' data-auto-pilih' : '' ?>>
 <?php require __DIR__ . '/_bg.php'; ?>
 <header class="liquid">
   <div class="in">
@@ -16,7 +16,7 @@ $nama = setting('nama_usaha', 'Mathletics');
     <nav class="nav" aria-label="Menu utama">
       <a class="pillbtn opt" href="<?= h(url('paket')) ?>">Paket</a>
       <a class="pillbtn opt" href="<?= h(url('tes')) ?>">Tes gratis</a>
-      <button type="button" class="pillbtn" data-jenjang="UMUM">CPNS</button>
+      <a class="pillbtn cpnsbtn" href="<?= h(cpns_url()) ?>">CPNS</a>
       <?php if ($u): ?><a class="pillbtn solid" href="<?= h(url(home_for($u))) ?>">Buka akun</a><?php else: ?><a class="pillbtn solid" href="<?= h(url('masuk')) ?>"><?= icon('out') ?>&nbsp;Masuk</a><?php endif; ?>
     </nav>
   </div>
@@ -35,7 +35,8 @@ $nama = setting('nama_usaha', 'Mathletics');
         <a href="<?= h(url('paket')) ?>">Paket dan harga</a>
         <a href="<?= h(url('tes')) ?>">Tes diagnostik gratis</a>
         <a href="<?= h(url('masuk')) ?>">Masuk akun</a>
-        <button type="button" class="linkbtn" data-jenjang>Jenjang lain (SD, SMA, UTBK)</button>
+        <a href="<?= h(cpns_url()) ?>">Persiapan SKD CPNS</a>
+        <button type="button" class="linkbtn" data-jenjang="awal">Pilih jenjang lain</button>
       </nav>
       <nav aria-label="Informasi">
         <b>Informasi</b>

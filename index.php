@@ -18,4 +18,5 @@ set_exception_handler(function (Throwable $e): void {
 
 boot();
 foreach (['halaman', 'auth', 'ujian', 'siswa', 'admin'] as $f) require APP . '/lib/' . $f . '.php';
+if (is_cpns_host()) cpns_host_guard();
 dispatch();

@@ -490,6 +490,12 @@ function h_admin_pengaturan_simpan(): void
     set_setting('garansi', mb_substr(post('garansi'), 0, 1000));
     set_setting('testimoni', mb_substr(post('testimoni'), 0, 4000));
     set_setting('analitik', mb_substr(post('analitik'), 0, 2000));
+    $cpns = post('cpns_url');
+    if ($cpns !== '' && !preg_match('#^https?://[^\s"<>]+$#i', $cpns)) {
+        flash('error', 'Alamat situs CPNS harus diawali https://');
+        redirect('admin/pengaturan');
+    }
+    set_setting('cpns_url', mb_substr($cpns, 0, 200));
     if (!empty($_FILES['qris']['name'])) {
         $p = save_upload($_FILES['qris'], 'uploads', ['image/png' => 'png', 'image/jpeg' => 'jpg'], 3 * 1024 * 1024);
         if ($p) set_setting('qris', $p);

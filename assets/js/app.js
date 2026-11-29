@@ -107,27 +107,60 @@
       });
     }
 
-    /* popup jenjang lain (tidak pernah terbuka otomatis) */
+    /* kirim form daftar tunggu (popup jenjang dan halaman CPNS) */
+    function kirimTunggu(form, msg) {
+      msg.textContent = 'Mengirim...';
+      fetch(ML.base + '/tunggu', { method: 'POST', body: new FormData(form), headers: { 'X-CSRF': ML.csrf }, credentials: 'same-origin' })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.j.ok) { msg.textContent = 'Tercatat. Kami kabari lewat WhatsApp.'; form.reset(); }
+          else msg.textContent = (res.j && res.j.pesan) || 'Gagal mengirim. Coba lagi.';
+        })
+        .catch(function () { msg.textContent = 'Koneksi bermasalah. Coba lagi.'; });
+    }
+
+    /* popup pilih jalur: Sekolah (SD, SMP, SMA) atau CPNS.
+       Terbuka otomatis sekali di beranda; setelah memilih atau menutup, tidak muncul lagi. */
     var dlg = $('jenjangDlg');
     if (dlg && typeof dlg.showModal === 'function') {
       var form = $('tungguForm');
+      var langkah = function (nama) {
+        dlg.querySelectorAll('.pj-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== nama; });
+        form.style.display = 'none';
+        dlg.querySelectorAll('.pjl button').forEach(function (x) { x.classList.remove('on'); });
+      };
+      var buka = function (nama) { langkah(nama); if (!dlg.open) dlg.showModal(); };
+      var ingat = function (v) { ls('ml_pilih', v); };
+
       document.querySelectorAll('[data-jenjang]').forEach(function (t) {
         t.addEventListener('click', function () {
-          form.style.display = 'none';
-          dlg.showModal();
-          var kode = t.getAttribute('data-jenjang');
-          var pilih = kode && dlg.querySelector('.pjl button[data-kode="' + kode + '"]');
+          var kode = t.getAttribute('data-jenjang') || 'sekolah';
+          if (kode === 'awal' || kode === 'sekolah') { buka(kode); return; }
+          buka('sekolah');
+          var pilih = dlg.querySelector('.pjl button[data-kode="' + kode + '"]');
           if (pilih) pilih.click();
         });
+      });
+      dlg.querySelectorAll('[data-ke]').forEach(function (b) {
+        b.addEventListener('click', function () { langkah(b.getAttribute('data-ke')); });
+      });
+      dlg.querySelectorAll('[data-pilih]').forEach(function (a) {
+        a.addEventListener('click', function () { ingat(a.getAttribute('data-pilih')); });
       });
       var tutup = $('jenjangTutup');
       if (tutup) tutup.addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { if (!ls('ml_pilih')) ingat('tutup'); });
       dlg.querySelectorAll('.pjl button').forEach(function (b) {
         b.addEventListener('click', function () {
           var kode = b.getAttribute('data-kode');
-          if (b.getAttribute('data-aktif') === '1') { dlg.close(); }
-          else {
+          ingat('sekolah');
+          if (b.getAttribute('data-aktif') === '1') {
+            dlg.close();
+            var target = document.getElementById('paket');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            dlg.querySelectorAll('.pjl button').forEach(function (x) { x.classList.toggle('on', x === b); });
             $('tungguJudul').textContent = b.getAttribute('data-nama');
             $('tungguKode').value = kode;
             $('tungguPesan').textContent = '';
@@ -136,19 +169,66 @@
           }
         });
       });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = $('tungguPesan');
-        msg.textContent = 'Mengirim...';
-        fetch(ML.base + '/tunggu', { method: 'POST', body: new FormData(form), headers: { 'X-CSRF': ML.csrf }, credentials: 'same-origin' })
-          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-          .then(function (res) {
-            if (res.ok && res.j.ok) { msg.textContent = 'Tercatat. Kami kabari lewat WhatsApp.'; form.reset(); }
-            else msg.textContent = (res.j && res.j.pesan) || 'Gagal mengirim. Coba lagi.';
-          })
-          .catch(function () { msg.textContent = 'Koneksi bermasalah. Coba lagi.'; });
-      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); kirimTunggu(form, $('tungguPesan')); });
+
+      if (document.body.hasAttribute('data-auto-pilih') && !ls('ml_pilih') && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+        setTimeout(function () { if (!dlg.open) buka('awal'); }, 900);
+      }
     }
+
+    /* contoh soal dengan kunci di atribut data-kunci (halaman CPNS) */
+    document.querySelectorAll('.soalcard[data-kunci]').forEach(function (c) {
+      var kunci = c.getAttribute('data-kunci'), selesai = false, bh = c.querySelector('.bahas');
+      c.querySelectorAll('.opsi button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (selesai) return;
+          selesai = true;
+          c.querySelectorAll('.opsi button').forEach(function (x) { if (x.getAttribute('data-k') === kunci) x.classList.add('benar'); });
+          if (b.getAttribute('data-k') !== kunci) b.classList.add('salah');
+          if (bh) bh.style.display = 'block';
+        });
+      });
+    });
+
+    /* kalkulator nilai SKD (ambang batas formasi umum 2026) */
+    var calc = $('skdCalc');
+    if (calc) {
+      var sub = [
+        { id: 'cTwk', s: 'twk', nama: 'TWK', maks: 30, kali: 5, ambang: 65 },
+        { id: 'cTiu', s: 'tiu', nama: 'TIU', maks: 35, kali: 5, ambang: 80 },
+        { id: 'cTkp', s: 'tkp', nama: 'TKP', maks: 225, kali: 1, ambang: 166 }
+      ];
+      var vd = $('calcVerdict');
+      var hitung = function () {
+        var total = 0, lengkap = true, kurang = [];
+        sub.forEach(function (x) {
+          var el = $(x.id), box = calc.querySelector('.co[data-s="' + x.s + '"]');
+          var raw = el.value.trim();
+          box.classList.remove('lulus', 'gagal');
+          if (raw === '') { lengkap = false; box.querySelector('b').textContent = '-'; return; }
+          var v = Math.max(0, Math.min(x.maks, Math.floor(Number(raw) || 0)));
+          var nilai = v * x.kali;
+          total += nilai;
+          box.querySelector('b').textContent = String(nilai);
+          var ok = nilai >= x.ambang;
+          box.classList.add(ok ? 'lulus' : 'gagal');
+          if (!ok) {
+            var sel = x.ambang - nilai;
+            kurang.push(x.nama + ' kurang ' + sel + ' poin' + (x.kali === 5 ? ' (' + Math.ceil(sel / 5) + ' soal lagi)' : ''));
+          }
+        });
+        calc.querySelector('.co.total b').textContent = lengkap ? String(total) : '-';
+        vd.className = 'verdict';
+        if (!lengkap) { vd.textContent = 'Isi ketiga kolom untuk melihat hasilnya.'; return; }
+        if (kurang.length) { vd.classList.add('gagal'); vd.textContent = 'Belum memenuhi ambang batas: ' + kurang.join(', ') + '.'; }
+        else { vd.classList.add('lulus'); vd.textContent = 'Semua subtes di atas ambang batas. Sekarang kejar total setinggi mungkin, karena peringkat di formasimu yang menentukan lanjut ke SKB.'; }
+      };
+      calc.addEventListener('input', hitung);
+    }
+
+    /* daftar tunggu di halaman CPNS */
+    var cf = $('cpnsForm');
+    if (cf) cf.addEventListener('submit', function (e) { e.preventDefault(); kirimTunggu(cf, $('cpnsPesan')); });
 
     /* halaman masuk */
     var lf = $('loginForm');

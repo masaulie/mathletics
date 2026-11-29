@@ -93,6 +93,35 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
   </div>
 </section>
 
+<section class="sec jalur-sec" aria-labelledby="jalurH">
+  <div class="wrap">
+    <h2 class="sr" id="jalurH">Pilih jalur belajar</h2>
+    <div class="jalur">
+      <article class="jalur-kartu">
+        <img src="<?= h(asset('img/sekolah.svg')) ?>" alt="Ilustrasi siswa SD, SMP, dan SMA berseragam" width="640" height="480" loading="lazy">
+        <div class="jalur-isi">
+          <span class="eyebrow">Sekolah &middot; SD, SMP, SMA</span>
+          <h3>Matematika sekolah, dari dasar sampai ujian akhir.</h3>
+          <p class="mute">Kelas TKA SMP sudah dibuka. SD dan SMA menyusul, daftar tunggunya sudah bisa diisi.</p>
+          <div class="cta">
+            <a class="btn sm" href="#paket">Lihat kelas SMP</a>
+            <button type="button" class="btn sm ghost" data-jenjang="sekolah">Kabari untuk SD/SMA</button>
+          </div>
+        </div>
+      </article>
+      <article class="jalur-kartu gelap">
+        <img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="Ilustrasi pegawai negeri sipil berseragam khaki di depan Monas" width="480" height="360" loading="lazy">
+        <div class="jalur-isi">
+          <span class="eyebrow eyebrow-w">Baru &middot; CPNS 2026</span>
+          <h3>Persiapan SKD CPNS: TWK, TIU, TKP.</h3>
+          <p>Materi sesuai ambang batas terbaru, simulasi CAT, dan kalkulator nilai SKD gratis.</p>
+          <div class="cta"><a class="btn sm white" href="<?= h(cpns_url()) ?>">Buka situs CPNS <?= icon('arrow') ?></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="cara">
   <div class="wrap">
     <span class="eyebrow">Cara kerja</span>
@@ -140,7 +169,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
     <?php else: ?>
       <p class="mute">Paket belum dibuka. Coba tes diagnostik dulu<?= $wa ? ' atau tanya kami lewat WhatsApp' : '' ?>.</p>
     <?php endif; ?>
-    <p class="mute jenjang-lain">Anak di SD, SMA, atau persiapan UTBK? <button type="button" class="linkbtn" data-jenjang>Kabari saya saat dibuka</button></p>
+    <p class="mute jenjang-lain">Anak di SD, SMA, atau persiapan UTBK? <button type="button" class="linkbtn" data-jenjang="sekolah">Kabari saya saat dibuka</button> Persiapan CPNS? <a href="<?= h(cpns_url()) ?>">Buka situs CPNS</a>.</p>
   </div>
 </section>
 

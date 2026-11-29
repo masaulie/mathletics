@@ -26,6 +26,36 @@ function tes_diagnostik(): ?array
     return $t;
 }
 
+/* ---------- situs CPNS (cpns.mathletics.id) ---------- */
+function is_cpns_host(): bool
+{
+    return str_starts_with(strtolower((string)($_SERVER['HTTP_HOST'] ?? '')), 'cpns.');
+}
+/** Alamat situs CPNS untuk tautan dari situs utama. Bisa diganti di Pengaturan admin. */
+function cpns_url(): string
+{
+    $u = trim(setting('cpns_url'));
+    return $u !== '' ? $u : 'https://cpns.mathletics.id/';
+}
+/** Alamat situs utama, juga saat halaman dibuka dari subdomain cpns. */
+function main_url(string $p = ''): string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $host = (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
+    if (str_starts_with(strtolower($host), 'cpns.')) $host = substr($host, 5);
+    return ($https ? 'https://' : 'http://') . $host . url($p);
+}
+/** Di subdomain cpns hanya beranda CPNS, daftar tunggu, robots, dan sitemap yang dilayani; sisanya dialihkan ke situs utama. */
+function cpns_host_guard(): void
+{
+    $p = current_path();
+    if (in_array($p, ['/', '/tunggu', '/robots.txt', '/sitemap.xml'], true)) return;
+    if ($p === '/cpns') redirect(url(''));
+    $q = (string)($_SERVER['QUERY_STRING'] ?? '');
+    header('Location: ' . main_url(ltrim($p, '/')) . ($q !== '' ? '?' . $q : ''), true, 301);
+    exit;
+}
+
 /* ---------- halaman ---------- */
 function tka_tanggal(): string
 {
@@ -35,11 +65,20 @@ function tka_tanggal(): string
 
 function h_home(): void
 {
+    if (is_cpns_host()) {
+        h_cpns();
+        return;
+    }
     $paket = paket_aktif_smp();
     $kelas = null;
     foreach ($paket as $p) if ($p['tipe'] === 'kelas') { $kelas = $p; break; }
     $silabus = $kelas ? all('SELECT urut, judul, topik FROM pertemuan WHERE paket_id=? ORDER BY urut', [$kelas['id']]) : [];
     view('beranda', ['paket' => $paket, 'diag' => tes_diagnostik(), 'kelas' => $kelas, 'silabus' => $silabus, 'tka' => tka_tanggal()]);
+}
+
+function h_cpns(): void
+{
+    view('cpns', ['kanonik' => is_cpns_host() ? abs_url('') : cpns_url()], 'cpns');
 }
 
 function h_privasi(): void
@@ -62,8 +101,11 @@ function h_robots(): void
 
 function h_sitemap(): void
 {
-    $u = ['', 'paket', 'tes', 'privasi', 'syarat'];
-    foreach (all("SELECT slug FROM paket WHERE status='aktif'") as $p) $u[] = 'paket/' . $p['slug'];
+    $u = [''];
+    if (!is_cpns_host()) {
+        $u = array_merge($u, ['paket', 'tes', 'privasi', 'syarat']);
+        foreach (all("SELECT slug FROM paket WHERE status='aktif'") as $p) $u[] = 'paket/' . $p['slug'];
+    }
     header('Content-Type: application/xml; charset=utf-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($u as $x) echo '<url><loc>' . h(abs_url($x)) . '</loc></url>' . "\n";
@@ -168,7 +210,7 @@ function h_tunggu(): void
     $kode = strtoupper(post('jenjang'));
     $nama = mb_substr(post('nama'), 0, 120);
     $hp = normalize_hp(post('hp'));
-    if (!in_array($kode, ['SD', 'SMA', 'UMUM'], true) || $nama === '' || !valid_hp($hp)) {
+    if (!in_array($kode, ['SD', 'SMA', 'UMUM', 'CPNS'], true) || $nama === '' || !valid_hp($hp)) {
         json_out(['ok' => false, 'pesan' => 'Isi nama dan nomor WhatsApp yang benar.'], 422);
     }
     if (!val('SELECT COUNT(*) FROM tunggu WHERE jenjang_kode=? AND hp=?', [$kode, $hp])) {
@@ -188,6 +230,7 @@ function h_qris(): void
 }
 
 route('GET', '/', 'h_home');
+route('GET', '/cpns', 'h_cpns');
 route('GET', '/paket', 'h_paket_list');
 route('GET', '/paket/{slug}', 'h_paket_detail');
 route('POST', '/paket/{slug}', 'h_daftar_post');

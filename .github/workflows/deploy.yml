@@ -30,3 +30,4 @@ jobs:
             .cpanel.yml
             install.php
             README.md
+            tools/**
