@@ -1,0 +1,43 @@
+@slug tiu-deret
+@subtes TIU
+@kelompok Numerik
+@judul Deret angka dan huruf
+@ringkas Dua belas pola deret yang paling sering keluar, cara cepat mengenalinya, dan urutan pengecekan yang hemat waktu.
+@urut 5
+@materi
+## Cara berpikir
+Deret adalah barisan angka atau huruf dengan pola tertentu. Tugasmu menebak polanya lalu melanjutkan. Jangan menatap angkanya terlalu lama: **tulis selisihnya**. Kebanyakan pola langsung kelihatan dari baris selisih.
+
+## Urutan pengecekan (paling cepat ke paling lama)
+1. Hitung **selisih** antarsuku. Tetap? Itu deret aritmetika.
+2. Selisihnya membentuk pola (naik 1, naik 2, kuadrat, prima)? Itu deret bertingkat.
+3. Selisih membesar cepat? Cek **rasio** (dibagi suku sebelumnya). Tetap? Deret geometri.
+4. Belum ketemu? Cek **selang-seling**: suku ganjil dan suku genap mungkin dua deret berbeda.
+5. Cek pola khusus: kuadrat, pangkat tiga, Fibonacci, kali lalu tambah.
+
+## Dua belas pola yang wajib kenal
+| Pola | Contoh | Lanjutannya |
+|---|---|---|
+| Tambah tetap | 4, 9, 14, 19, ... | 24 |
+| Selisih naik | 2, 3, 5, 8, 12, ... | 17 (selisih 1, 2, 3, 4, 5) |
+| Kali tetap | 3, 6, 12, 24, ... | 48 |
+| Kali lalu tambah | 3, 7, 15, 31, ... | 63 (×2 + 1) |
+| Kuadrat | 1, 4, 9, 16, ... | 25 |
+| Kuadrat plus | 2, 5, 10, 17, ... | 26 ($n^2 + 1$) |
+| Pangkat tiga | 1, 8, 27, 64, ... | 125 |
+| Selang-seling | 2, 20, 4, 18, 6, 16, ... | 8 |
+| Selisih prima | 1, 3, 6, 11, 18, ... | 29 (selisih 2, 3, 5, 7, 11) |
+| Fibonacci | 2, 3, 5, 8, 13, ... | 21 |
+| Bagi bilangan asli | 720, 720, 360, 120, 30, ... | 6 (:1, :2, :3, :4, :5) |
+| Tambah dan kali bergantian | 2, 4, 8, 10, 20, ... | 22 (+2, ×2, +2, ×2) |
+
+## Deret huruf
+Ubah huruf ke angka posisinya, kerjakan seperti deret angka, lalu ubah balik. Patokan cepat: **E = 5, J = 10, O = 15, T = 20, Y = 25**.
+
+Contoh: A, C, F, J, ... adalah 1, 3, 6, 10 dengan selisih 2, 3, 4, berikutnya selisih 5, jadi 15 = **O**.
+
+## Soal dua suku berikutnya
+Kalau diminta dua suku sekaligus, cari dulu suku pertama, lalu cek opsi yang suku pertamanya cocok. Biasanya tinggal satu atau dua opsi, jadi tidak perlu menghitung suku kedua dengan teliti.
+
+> **Jebakan umum:** deret yang terlihat seperti "tambah tetap" di tiga suku awal, lalu berubah. Selalu cek sampai suku terakhir yang diberikan.
+@soal

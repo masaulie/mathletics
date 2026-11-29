@@ -1,0 +1,165 @@
+@slug twk-integritas
+@subtes TWK
+@kelompok Nilai dasar kebangsaan
+@judul Integritas
+@ringkas Kejujuran dan konsistensi antara nilai, ucapan, dan tindakan: korupsi, gratifikasi, konflik kepentingan, dan nilai antikorupsi.
+@urut 2
+@materi
+## Integritas dalam satu kalimat
+Integritas adalah **konsistensi antara nilai yang diyakini, ucapan, dan tindakan**, termasuk saat tidak ada yang melihat. Untuk ASN, integritas berarti menjalankan tugas dengan jujur, menolak suap dan gratifikasi, serta menghindari konflik kepentingan.
+
+## Sembilan nilai antikorupsi
+KPK merumuskan sembilan nilai yang bisa kamu ingat dengan tiga kelompok:
+| Inti | Sikap | Etos kerja |
+|---|---|---|
+| Jujur | Adil | Kerja keras |
+| Disiplin | Berani | Sederhana |
+| Tanggung jawab | Peduli | Mandiri |
+
+## Istilah yang wajib paham
+- **Korupsi**: perbuatan melawan hukum untuk memperkaya diri sendiri, orang lain, atau korporasi yang merugikan keuangan negara. Diatur dalam UU Nomor 31 Tahun 1999 jo. UU Nomor 20 Tahun 2001.
+- **Suap**: pemberian agar penerima berbuat atau tidak berbuat sesuatu yang berkaitan dengan jabatannya.
+- **Gratifikasi**: pemberian dalam arti luas (uang, barang, diskon, tiket, fasilitas) kepada pegawai negeri. Gratifikasi yang berhubungan dengan jabatan dianggap suap, kecuali dilaporkan ke KPK **paling lambat 30 hari kerja** sejak diterima.
+- **Konflik kepentingan**: kondisi ketika kepentingan pribadi bisa memengaruhi keputusan jabatan, misalnya menilai lelang yang diikuti perusahaan keluarga sendiri.
+- **Nepotisme**: menguntungkan keluarga atau kroni dalam urusan jabatan.
+- **Pungutan liar (pungli)**: meminta bayaran di luar ketentuan untuk sebuah layanan.
+- **LHKPN**: Laporan Harta Kekayaan Penyelenggara Negara yang disampaikan ke KPK.
+
+## Lembaga dan aturan
+- KPK dibentuk berdasarkan UU Nomor 30 Tahun 2002 (diubah dengan UU Nomor 19 Tahun 2019).
+- Satgas Saber Pungli dibentuk melalui Perpres Nomor 87 Tahun 2016.
+- Nilai dasar ASN **BerAKHLAK**: Berorientasi pelayanan, **Akuntabel**, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif. Akuntabel berarti bertanggung jawab atas kepercayaan yang diberikan: jujur, cermat, disiplin, dan tidak menyalahgunakan kewenangan.
+
+## Pola soal situasional
+> **Rumus cepat untuk soal integritas:** tolak dengan sopan, jelaskan aturannya, lalu laporkan sesuai prosedur bila perlu.
+> Jawaban yang "menerima tapi disumbangkan", "pura-pura tidak tahu", atau "menunggu atasan" biasanya bukan yang terbaik.
+
+Urutan respons yang ideal saat melihat pelanggaran rekan: **ingatkan dulu secara langsung**, dan bila tetap dilakukan atau pelanggarannya serius, **laporkan melalui saluran resmi** seperti sistem pengaduan (whistleblowing system).
+@soal
+?! Seorang warga yang urusannya sudah selesai Anda layani memberikan amplop berisi uang sebagai tanda terima kasih. Sikap Anda ...
+- Menerima karena diberikan setelah urusan selesai
+- Menerima lalu membagikannya kepada rekan kerja
+- Menolak dengan sopan dan menjelaskan bahwa layanan tersebut tidak dipungut biaya *
+- Menerima dan menyumbangkannya ke panti asuhan
+- Menyarankan warga memberikannya kepada atasan
+= Pemberian kepada ASN yang terkait dengan layanan termasuk gratifikasi, walaupun diberikan setelah urusan selesai. Sikap terbaik adalah menolak dengan sopan sambil memberi pemahaman. Menyumbangkan uang yang sudah diterima tetap berarti menerima gratifikasi.
+
+?! Pegawai negeri yang menerima gratifikasi wajib melaporkannya kepada KPK paling lambat ...
+- 7 hari kerja sejak diterima
+- 14 hari kerja sejak diterima
+- 30 hari kerja sejak diterima *
+- 60 hari kerja sejak diterima
+- 3 bulan sejak diterima
+= Sesuai Pasal 12C UU Tindak Pidana Korupsi, gratifikasi yang dilaporkan ke KPK paling lambat 30 hari kerja sejak diterima tidak dianggap sebagai suap.
+
+? Integritas seorang pegawai paling tepat ditunjukkan dengan ...
+- Selalu hadir tepat waktu ketika diawasi atasan
+- Konsisten bertindak jujur sesuai aturan meskipun tidak ada yang mengawasi *
+- Menyelesaikan tugas secepat mungkin dengan cara apa pun
+- Mengikuti kebiasaan rekan kerja agar diterima
+- Menghindari tugas yang berisiko
+= Inti integritas adalah konsistensi antara nilai dan tindakan, termasuk saat tidak diawasi. Tepat waktu hanya ketika diawasi justru menunjukkan tidak adanya integritas.
+
+? Atasan meminta Anda menandatangani laporan kegiatan yang sebenarnya tidak pernah dilaksanakan. Sikap Anda ...
+- Menandatangani karena perintah atasan wajib dipatuhi
+- Menandatangani tetapi menyimpan salinannya sebagai bukti
+- Menolak dengan sopan, menjelaskan risikonya, dan melaporkan melalui saluran resmi bila tetap dipaksa *
+- Mengundurkan diri dari pekerjaan
+- Meminta rekan lain yang menandatangani
+= Laporan fiktif adalah bentuk penyimpangan yang dapat merugikan keuangan negara. Loyalitas ASN adalah kepada negara dan aturan, bukan kepada perintah yang melanggar hukum. Tolak dengan santun dan gunakan jalur pengaduan resmi bila ada tekanan.
+
+? Komisi Pemberantasan Korupsi dibentuk berdasarkan ...
+- UU Nomor 31 Tahun 1999
+- UU Nomor 20 Tahun 2001
+- UU Nomor 30 Tahun 2002 *
+- UU Nomor 28 Tahun 1999
+- Perpres Nomor 87 Tahun 2016
+= KPK dibentuk berdasarkan UU Nomor 30 Tahun 2002 yang kemudian diubah dengan UU Nomor 19 Tahun 2019. UU 31/1999 jo. UU 20/2001 mengatur tindak pidana korupsinya.
+
+? Anda menjadi anggota panitia penilai lelang, dan ternyata salah satu peserta lelang adalah perusahaan milik kakak Anda. Tindakan yang paling tepat ...
+- Tetap menilai secara objektif tanpa memberi tahu siapa pun
+- Memberi nilai lebih rendah kepada perusahaan kakak agar tidak dicurigai
+- Menyampaikan adanya konflik kepentingan dan mengundurkan diri dari penilaian *
+- Meminta kakak Anda menarik diri dari lelang
+- Membocorkan kriteria penilaian kepada semua peserta agar adil
+= Ini situasi konflik kepentingan. Cara yang benar adalah mendeklarasikannya dan tidak ikut menilai, sehingga proses tetap bersih dan dipercaya. Memberi nilai lebih rendah juga tidak objektif.
+
+? Salah satu dari sembilan nilai antikorupsi yang dirumuskan KPK, yaitu hidup tidak berlebihan dan tidak konsumtif, disebut ...
+- Mandiri
+- Sederhana *
+- Disiplin
+- Peduli
+- Adil
+= Nilai sederhana berarti gaya hidup secukupnya dan tidak bermewah-mewahan. Gaya hidup berlebihan sering menjadi pendorong perilaku korupsi.
+
+? Mengangkat saudara sendiri untuk mengisi jabatan tanpa memperhatikan kompetensi merupakan contoh ...
+- Kolusi
+- Nepotisme *
+- Gratifikasi
+- Pungutan liar
+- Pemerasan
+= Nepotisme adalah perbuatan menguntungkan keluarga atau kroni dalam urusan jabatan. Kolusi adalah persekongkolan melawan hukum antara pejabat dengan pihak lain.
+
+? Anda mengetahui rekan satu tim sering menitipkan absen lalu pulang lebih awal. Langkah pertama yang paling tepat ...
+- Langsung melaporkannya ke inspektorat
+- Ikut menitipkan absen agar adil
+- Menegurnya secara pribadi dan mengingatkan bahwa itu pelanggaran disiplin *
+- Menyebarkan perilakunya di grup kantor
+- Membiarkan karena bukan tanggung jawab Anda
+= Langkah pertama yang bijak adalah mengingatkan secara langsung dan pribadi. Bila tetap dilakukan, barulah dilaporkan melalui jalur resmi. Mempermalukan di grup tidak etis, dan membiarkan sama saja dengan permisif.
+
+? Dalam nilai dasar ASN BerAKHLAK, sikap jujur, bertanggung jawab, cermat, disiplin, dan tidak menyalahgunakan kewenangan termasuk nilai ...
+- Berorientasi pelayanan
+- Akuntabel *
+- Kompeten
+- Harmonis
+- Adaptif
+= Akuntabel berarti bertanggung jawab atas kepercayaan yang diberikan. Perilakunya antara lain jujur, cermat, disiplin, dan tidak menyalahgunakan kewenangan jabatan.
+
+? Laporan kekayaan yang wajib disampaikan penyelenggara negara kepada KPK disebut ...
+- SPT Tahunan
+- LHKPN *
+- LAKIP
+- SKP
+- LKPP
+= LHKPN (Laporan Harta Kekayaan Penyelenggara Negara) disampaikan ke KPK sebagai bentuk transparansi. SPT Tahunan adalah laporan pajak, SKP adalah sasaran kinerja pegawai.
+
+? Petugas loket meminta biaya tambahan di luar tarif resmi agar dokumen warga cepat selesai. Perbuatan ini termasuk ...
+- Gratifikasi yang diperbolehkan
+- Pungutan liar *
+- Uang jasa yang wajar
+- Nepotisme
+- Insentif kinerja
+= Meminta bayaran di luar ketentuan resmi untuk sebuah layanan adalah pungutan liar. Pemerintah membentuk Satgas Saber Pungli melalui Perpres Nomor 87 Tahun 2016 untuk memberantasnya.
+
+? Anda tidak sengaja melakukan kesalahan input data yang menyebabkan laporan bulanan unit Anda keliru. Sikap Anda ...
+- Diam saja karena belum ada yang menyadari
+- Menyalahkan sistem aplikasi
+- Segera mengakui kesalahan kepada atasan dan memperbaikinya *
+- Meminta rekan memperbaiki tanpa memberi tahu atasan
+- Menunggu sampai ada yang menegur
+= Integritas termasuk berani mengakui kesalahan dan bertanggung jawab memperbaikinya. Menutupi kesalahan atau menyalahkan pihak lain justru menggerus kepercayaan.
+
+? Sebuah vendor menawarkan liburan gratis untuk Anda dan keluarga beberapa hari sebelum Anda ikut memutuskan pemenang pengadaan. Sikap yang paling tepat ...
+- Menerima karena liburan bukan uang
+- Menerima setelah keputusan pengadaan selesai
+- Menolak tawaran tersebut dan tetap menilai vendor secara objektif sesuai aturan *
+- Menerima tetapi tidak mengajak keluarga
+- Meminta vendor menukarnya dengan uang tunai
+= Fasilitas, tiket, dan liburan termasuk gratifikasi, apalagi diberikan menjelang keputusan pengadaan. Tolak dan jaga objektivitas penilaian.
+
+? Mekanisme bagi pegawai untuk melaporkan dugaan pelanggaran di instansinya secara aman dan dapat dirahasiakan identitasnya disebut ...
+- Whistleblowing system *
+- Reward system
+- Merit system
+- E-procurement
+- Performance appraisal
+= Whistleblowing system adalah saluran pelaporan dugaan pelanggaran yang melindungi identitas pelapor. Merit system adalah sistem manajemen ASN berdasarkan kualifikasi dan kinerja.
+
+? Tujuan utama ASN menjunjung integritas dalam pelayanan publik adalah ...
+- Mendapatkan promosi jabatan lebih cepat
+- Menjaga kepercayaan masyarakat terhadap pemerintah *
+- Menghindari pemeriksaan dari inspektorat
+- Memperoleh penghargaan dari atasan
+- Mengurangi beban kerja
+= Pelayanan publik berjalan baik bila masyarakat percaya pada aparaturnya. Integritas adalah fondasi kepercayaan itu, bukan sekadar alat untuk naik jabatan.

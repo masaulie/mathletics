@@ -1,0 +1,164 @@
+@slug twk-nkri
+@subtes TWK
+@kelompok Pilar negara
+@judul NKRI
+@ringkas Bentuk negara kesatuan, perjalanan konstitusi, wawasan nusantara, Deklarasi Djuanda, otonomi daerah, dan ketahanan nasional.
+@urut 6
+@materi
+## Negara kesatuan berbentuk republik
+Pasal 1 ayat (1) UUD 1945: Negara Indonesia ialah **negara kesatuan yang berbentuk republik**. Artinya hanya ada satu pemerintahan pusat yang berdaulat ke dalam dan ke luar, sementara daerah diberi kewenangan melalui **otonomi daerah** (Pasal 18). Bentuk NKRI tidak dapat diubah (Pasal 37 ayat 5).
+
+## Perjalanan konstitusi
+| Periode | Konstitusi | Bentuk negara |
+|---|---|---|
+| 18 Agustus 1945 – 27 Desember 1949 | UUD 1945 | Kesatuan |
+| 27 Desember 1949 – 17 Agustus 1950 | Konstitusi RIS | Serikat (federal) |
+| 17 Agustus 1950 – 5 Juli 1959 | UUDS 1950 | Kesatuan, sistem parlementer |
+| 5 Juli 1959 – sekarang | UUD 1945 (diamandemen 1999 sampai 2002) | Kesatuan |
+
+Kembalinya Indonesia dari RIS ke negara kesatuan didorong oleh **Mosi Integral Mohammad Natsir** (3 April 1950). Kembalinya ke UUD 1945 terjadi melalui **Dekrit Presiden 5 Juli 1959**, yang isinya: membubarkan Konstituante, memberlakukan kembali UUD 1945 dan tidak berlakunya UUDS 1950, serta membentuk MPRS dan DPAS.
+
+## Wawasan nusantara
+Wawasan nusantara adalah cara pandang bangsa Indonesia tentang diri dan lingkungannya yang serba beragam dan bernilai strategis, dengan mengutamakan persatuan dan kesatuan wilayah. Intinya: Indonesia dipandang sebagai **satu kesatuan** politik, ekonomi, sosial budaya, dan pertahanan keamanan.
+
+- **Deklarasi Djuanda (13 Desember 1957)** menyatakan laut di sekitar, di antara, dan di dalam kepulauan Indonesia adalah bagian wilayah Indonesia. Sebelumnya laut teritorial hanya 3 mil dari garis pantai tiap pulau (aturan kolonial 1939).
+- Konsep negara kepulauan diakui dunia melalui **UNCLOS 1982**, yang diratifikasi Indonesia dengan UU Nomor 17 Tahun 1985.
+- 13 Desember diperingati sebagai **Hari Nusantara**.
+
+## Ketahanan nasional
+Ketahanan nasional adalah kondisi dinamis bangsa yang ulet dan tangguh menghadapi ancaman. Aspeknya disebut **Astagatra**:
+- **Trigatra** (alamiah): geografi, kekayaan alam, kependudukan.
+- **Pancagatra** (sosial): ideologi, politik, ekonomi, sosial budaya, pertahanan keamanan.
+
+## Otonomi daerah
+Diatur dalam UU Nomor 23 Tahun 2014. Otonomi daerah adalah hak, wewenang, dan kewajiban daerah otonom untuk mengatur dan mengurus sendiri urusan pemerintahan dan kepentingan masyarakat setempat **dalam sistem NKRI**. Urusan politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama tetap menjadi urusan **pemerintah pusat**. Pasal 18B mengakui daerah yang bersifat khusus atau istimewa serta masyarakat hukum adat.
+
+> **Kata kunci soal:** "satu kesatuan wilayah darat, laut, udara" = wawasan nusantara. "Kondisi dinamis, ulet, tangguh" = ketahanan nasional. "Mengatur dan mengurus sendiri dalam bingkai NKRI" = otonomi daerah.
+@soal
+?! Konsep bahwa laut di antara pulau-pulau Indonesia merupakan bagian wilayah Indonesia pertama kali dicetuskan melalui ...
+- Sumpah Pemuda
+- Deklarasi Djuanda *
+- Konferensi Meja Bundar
+- Dekrit Presiden 5 Juli 1959
+- Mosi Integral Natsir
+= Deklarasi Djuanda 13 Desember 1957 mengubah cara pandang wilayah: laut tidak lagi memisahkan, tetapi menyatukan pulau-pulau Indonesia. Konsep ini kemudian diakui dalam UNCLOS 1982.
+
+?! Pemerintah daerah ingin membuat kebijakan sendiri tentang mata uang khusus untuk wilayahnya. Hal ini tidak dapat dilakukan karena ...
+- Daerah tidak memiliki anggaran
+- Urusan moneter merupakan kewenangan pemerintah pusat *
+- Mata uang hanya boleh dicetak oleh swasta
+- Daerah tidak memiliki DPRD
+- Otonomi daerah sudah dihapus
+= Dalam otonomi daerah, urusan politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama tetap menjadi kewenangan pemerintah pusat. Ini menjaga kesatuan dalam NKRI.
+
+? Indonesia pernah berbentuk negara serikat dengan konstitusi RIS pada periode ...
+- 1945 – 1949
+- 1949 – 1950 *
+- 1950 – 1959
+- 1959 – 1966
+- 1966 – 1998
+= Konstitusi RIS berlaku 27 Desember 1949 sampai 17 Agustus 1950. Setelah itu Indonesia kembali menjadi negara kesatuan dengan UUDS 1950.
+
+? Salah satu isi Dekrit Presiden 5 Juli 1959 adalah ...
+- Membentuk Republik Indonesia Serikat
+- Membubarkan Konstituante dan memberlakukan kembali UUD 1945 *
+- Menetapkan Pancasila sebagai asas tunggal
+- Membubarkan DPR hasil pemilu 1955
+- Mengubah bentuk negara menjadi federal
+= Dekrit Presiden 5 Juli 1959 berisi pembubaran Konstituante, berlakunya kembali UUD 1945 dan tidak berlakunya UUDS 1950, serta pembentukan MPRS dan DPAS.
+
+? Mosi integral yang mendorong kembalinya Indonesia ke bentuk negara kesatuan pada tahun 1950 diajukan oleh ...
+- Mohammad Hatta
+- Mohammad Natsir *
+- Sutan Sjahrir
+- Soekarno
+- Ali Sastroamidjojo
+= Mosi Integral diajukan Mohammad Natsir di parlemen RIS pada 3 April 1950. Hasilnya, Indonesia kembali menjadi negara kesatuan pada 17 Agustus 1950.
+
+? Pengakuan internasional terhadap konsep negara kepulauan Indonesia diperoleh melalui ...
+- Konferensi Asia Afrika 1955
+- UNCLOS 1982 *
+- Deklarasi Bangkok 1967
+- Konferensi Meja Bundar 1949
+- Piagam PBB 1945
+= Konvensi Hukum Laut PBB (UNCLOS) 1982 mengakui konsep negara kepulauan. Indonesia meratifikasinya dengan UU Nomor 17 Tahun 1985.
+
+? Wawasan nusantara pada hakikatnya adalah ...
+- Cara pandang bangsa Indonesia tentang diri dan lingkungannya dengan mengutamakan persatuan dan kesatuan *
+- Kemampuan bangsa menghadapi ancaman dari luar negeri
+- Strategi pertahanan wilayah perbatasan
+- Pembagian kewenangan pusat dan daerah
+- Politik luar negeri bebas aktif
+= Wawasan nusantara adalah cara pandang (geopolitik) bangsa Indonesia yang memandang seluruh wilayah dan keberagamannya sebagai satu kesatuan.
+
+? Kondisi dinamis suatu bangsa yang berisi keuletan dan ketangguhan dalam menghadapi ancaman, tantangan, hambatan, dan gangguan disebut ...
+- Wawasan nusantara
+- Ketahanan nasional *
+- Politik nasional
+- Bela negara
+- Integrasi nasional
+= Itu adalah definisi ketahanan nasional. Kata kunci "kondisi dinamis, ulet, dan tangguh" hampir selalu menunjuk ke ketahanan nasional.
+
+? Dalam konsep Astagatra, yang termasuk aspek Trigatra adalah ...
+- Ideologi, politik, ekonomi
+- Geografi, kekayaan alam, kependudukan *
+- Sosial budaya, pertahanan, keamanan
+- Politik, ekonomi, kependudukan
+- Geografi, ideologi, pertahanan
+= Trigatra adalah aspek alamiah: geografi, kekayaan alam, dan kependudukan. Pancagatra adalah aspek sosial: ideologi, politik, ekonomi, sosial budaya, dan pertahanan keamanan.
+
+? Undang-undang yang saat ini mengatur pemerintahan daerah adalah ...
+- UU Nomor 22 Tahun 1999
+- UU Nomor 32 Tahun 2004
+- UU Nomor 23 Tahun 2014 *
+- UU Nomor 6 Tahun 2014
+- UU Nomor 12 Tahun 2011
+= Pemerintahan daerah saat ini diatur dalam UU Nomor 23 Tahun 2014 yang menggantikan UU 32/2004. UU 6/2014 mengatur desa.
+
+? Pengakuan negara terhadap satuan pemerintahan daerah yang bersifat khusus atau istimewa, seperti Daerah Istimewa Yogyakarta, diatur dalam UUD 1945 ...
+- Pasal 18 ayat (1)
+- Pasal 18A
+- Pasal 18B ayat (1) *
+- Pasal 25A
+- Pasal 37 ayat (5)
+= Pasal 18B ayat (1): negara mengakui dan menghormati satuan-satuan pemerintahan daerah yang bersifat khusus atau bersifat istimewa yang diatur dengan undang-undang.
+
+? Hari Nusantara yang diperingati setiap 13 Desember berkaitan dengan peristiwa ...
+- Pengakuan kedaulatan Indonesia
+- Deklarasi Djuanda *
+- Sumpah Pemuda
+- Lahirnya TNI Angkatan Laut
+- Ratifikasi UNCLOS
+= Hari Nusantara memperingati Deklarasi Djuanda 13 Desember 1957 yang menegaskan kesatuan wilayah darat dan laut Indonesia.
+
+? Sebuah daerah kaya sumber daya alam menuntut agar seluruh hasilnya hanya dinikmati penduduk daerah itu. Tanggapan yang sesuai prinsip NKRI adalah ...
+- Mendukung tuntutan tersebut demi keadilan daerah
+- Menjelaskan bahwa pengelolaan SDA tetap untuk kemakmuran seluruh rakyat dengan pembagian yang adil antara pusat dan daerah *
+- Mengusulkan daerah itu memisahkan diri
+- Melarang daerah tersebut menikmati hasil SDA
+- Mengabaikan tuntutan karena tidak penting
+= Pasal 33 ayat (3) menegaskan kekayaan alam dipergunakan untuk sebesar-besar kemakmuran rakyat, dan dalam NKRI ada mekanisme bagi hasil yang adil antara pusat dan daerah, bukan pemisahan.
+
+? Sebelum Deklarasi Djuanda, lebar laut teritorial Indonesia diukur dari garis pantai tiap pulau sejauh ...
+- 3 mil *
+- 12 mil
+- 24 mil
+- 100 mil
+- 200 mil
+= Aturan kolonial tahun 1939 menetapkan laut teritorial hanya 3 mil dari garis pantai tiap pulau, sehingga banyak laut di antara pulau menjadi laut bebas. Deklarasi Djuanda mengubahnya.
+
+? Indonesia menganut bentuk negara kesatuan. Ciri utama negara kesatuan adalah ...
+- Setiap negara bagian memiliki konstitusi sendiri
+- Kedaulatan hanya ada pada pemerintah pusat, sedangkan daerah menjalankan kewenangan yang diberikan *
+- Kepala negara dipilih oleh negara-negara bagian
+- Daerah dapat menjalin hubungan diplomatik sendiri
+- Pemerintah pusat hanya mengurus pertahanan
+= Dalam negara kesatuan, kedaulatan ke dalam dan ke luar ada pada pemerintah pusat. Daerah menjalankan otonomi dalam batas yang diberikan undang-undang.
+
+? Konsekuensi diterapkannya wawasan nusantara dalam bidang politik adalah ...
+- Setiap daerah boleh menetapkan ideologinya sendiri
+- Seluruh kepulauan nusantara merupakan satu kesatuan politik dengan satu falsafah dan ideologi, yaitu Pancasila *
+- Pemerintah pusat menguasai semua urusan daerah
+- Daerah perbatasan diperlakukan sebagai wilayah khusus
+- Kebudayaan daerah harus diseragamkan
+= Wawasan nusantara dalam bidang politik berarti seluruh wilayah dengan segala isinya adalah satu kesatuan politik yang dijiwai satu falsafah dan ideologi, yaitu Pancasila.

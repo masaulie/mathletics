@@ -1,0 +1,150 @@
+@slug tkp-tik
+@subtes TKP
+@judul Teknologi informasi dan komunikasi
+@ringkas Sikap terhadap teknologi: mau belajar, memanfaatkan TIK untuk layanan, menjaga keamanan data, dan bijak bermedia sosial.
+@urut 4
+@materi
+## Fokus aspek ini
+Aspek TIK menilai **sikapmu terhadap teknologi**, bukan kemampuan teknis. Pemerintah sedang menjalankan **Sistem Pemerintahan Berbasis Elektronik (SPBE)** sesuai Perpres Nomor 95 Tahun 2018, sehingga ASN diharapkan **adaptif** dan mampu memanfaatkan teknologi untuk pelayanan. Nilai BerAKHLAK yang terkait: **Adaptif** dan **Kompeten**.
+
+## Indikator
+- **Mau belajar** teknologi baru dan tidak menolak perubahan.
+- **Memanfaatkan TIK** untuk mempercepat dan meningkatkan pelayanan.
+- **Menjaga keamanan informasi**: kata sandi, data pribadi warga, dokumen rahasia.
+- **Bijak bermedia sosial**: tidak menyebarkan hoaks, ujaran kebencian, atau informasi rahasia.
+- **Berbagi pengetahuan** teknologi dengan rekan.
+
+## Aturan yang perlu tahu
+- UU Nomor 27 Tahun 2022 tentang **Pelindungan Data Pribadi**.
+- UU ITE (UU Nomor 11 Tahun 2008 beserta perubahannya).
+
+## Pola skor
+| Skor | Pola |
+|---|---|
+| 5 | Antusias belajar, memanfaatkan TIK untuk kemajuan layanan, menjaga keamanan |
+| 4 | Mau belajar dan menggunakan TIK sesuai kebutuhan |
+| 3 | Menggunakan bila diwajibkan |
+| 2 | Enggan, bergantung pada orang lain |
+| 1 | Menolak teknologi atau menyalahgunakannya |
+
+> **Hati-hati opsi "praktis tapi berisiko":** misalnya meminjamkan kata sandi agar pekerjaan cepat, atau mengirim data warga lewat aplikasi pribadi. Opsi seperti ini bernilai rendah.
+@soal
+?! Instansi Anda menerapkan aplikasi persuratan elektronik yang baru. Anda belum terbiasa menggunakannya. Sikap Anda ...
+- [5] Mempelajari panduan, bertanya kepada yang lebih paham, lalu langsung menerapkannya dalam pekerjaan
+- [4] Mengikuti pelatihan yang diadakan instansi
+- [3] Menggunakan aplikasi bila sudah diwajibkan sepenuhnya
+- [2] Meminta rekan mengoperasikan aplikasi untuk Anda
+- [1] Tetap menggunakan surat kertas karena lebih nyaman
+= Sikap adaptif ditunjukkan dengan inisiatif belajar mandiri dan segera menerapkan teknologi baru. Bergantung pada rekan atau menolak perubahan bernilai rendah.
+
+?! Rekan meminta kata sandi akun aplikasi kepegawaian Anda karena ia lupa kata sandinya sendiri dan harus segera mengunggah laporan. Sikap Anda ...
+- [1] Memberikan kata sandi karena ia rekan dekat
+- [2] Memberikan kata sandi lalu segera menggantinya
+- [3] Menolak tanpa memberi solusi
+- [4] Menolak dan menyarankannya menghubungi admin
+- [5] Menolak dengan sopan, menjelaskan pentingnya keamanan akun, dan membantunya mengurus pemulihan kata sandi ke admin
+= Kata sandi bersifat pribadi dan menyangkut keamanan data instansi. Nilai tertinggi diberikan pada penolakan yang tetap solutif: membantu rekan memulihkan akunnya sendiri.
+
+? Anda melihat pelayanan di unit Anda masih menggunakan formulir kertas yang menyebabkan antrean panjang. Tindakan Anda ...
+- [5] Mengusulkan formulir daring sederhana kepada atasan disertai gambaran manfaat dan rencana uji coba
+- [4] Menyarankan kepada atasan agar pelayanan dibuat daring
+- [3] Mempercepat pengisian formulir kertas dengan membantu warga
+- [2] Menunggu kebijakan dari kantor pusat
+- [1] Menganggap formulir kertas sudah cukup
+= Memanfaatkan TIK untuk memperbaiki layanan adalah inti aspek ini. Usulan yang disertai manfaat dan rencana uji coba lebih mungkin diterapkan.
+
+? Di grup percakapan alumni, beredar informasi tentang kebijakan pemerintah yang belum jelas sumbernya. Sikap Anda ...
+- [5] Memeriksa kebenarannya melalui sumber resmi dan meluruskan di grup bila informasi itu keliru
+- [4] Tidak ikut menyebarkan informasi tersebut
+- [3] Menanyakan sumber informasi kepada pengirim
+- [2] Mendiamkan saja
+- [1] Ikut meneruskan informasi agar banyak orang tahu
+= ASN berperan menjaga ruang digital yang sehat. Cek fakta lalu meluruskan dengan sumber resmi adalah sikap paling bertanggung jawab.
+
+? Anda diminta mengirim data pribadi warga ke instansi lain secepatnya. Jaringan kantor sedang lambat. Tindakan Anda ...
+- [5] Menunggu jaringan kantor normal atau menggunakan saluran resmi alternatif yang aman sesuai prosedur, sambil mengabarkan perkiraan waktu kepada instansi tujuan
+- [4] Mengirim lewat surel dinas setelah jaringan membaik
+- [3] Memberitahu atasan bahwa pengiriman tertunda
+- [2] Mengirim lewat aplikasi pesan pribadi agar cepat
+- [1] Mengunggah ke layanan penyimpanan publik lalu membagikan tautannya
+= Data pribadi warga dilindungi UU Pelindungan Data Pribadi. Kecepatan tidak boleh mengorbankan keamanan, jadi gunakan saluran resmi dan komunikasikan kendalanya.
+
+? Rekan senior Anda kesulitan menggunakan aplikasi presentasi untuk rapat penting besok. Sikap Anda ...
+- [5] Menawarkan diri mengajarinya langkah demi langkah dan menyiapkan panduan singkat yang bisa ia pakai lagi
+- [4] Membantunya menyiapkan presentasi tersebut
+- [3] Memberikan tautan video tutorial
+- [2] Membiarkan karena ia sudah senior
+- [1] Menertawakan kesulitannya
+= Berbagi pengetahuan teknologi membantu rekan menjadi mandiri. Panduan singkat bermanfaat untuk jangka panjang.
+
+? Anda menerima surel yang mengatasnamakan bagian TI instansi dan meminta Anda mengisi kata sandi melalui sebuah tautan. Tindakan Anda ...
+- [5] Tidak mengklik tautan, memverifikasi ke bagian TI melalui kontak resmi, dan melaporkan surel tersebut sebagai dugaan phishing
+- [4] Tidak mengklik tautan dan menghapus surel tersebut
+- [3] Menanyakan kepada rekan apakah mereka menerima surel yang sama
+- [2] Mengklik tautan tetapi tidak mengisi kata sandi
+- [1] Mengisi kata sandi karena surel tampak resmi
+= Ciri phishing adalah permintaan kata sandi melalui tautan. Verifikasi lewat kontak resmi dan melapor membantu melindungi seluruh instansi.
+
+? Instansi Anda mulai menggunakan rapat daring. Beberapa rekan mengeluhkan kerepotan teknis. Sikap Anda ...
+- [5] Membantu rekan yang kesulitan, mengusulkan panduan singkat rapat daring, dan menyesuaikan diri dengan cara kerja baru
+- [4] Mengikuti rapat daring dengan baik
+- [3] Mengikuti rapat daring bila tidak ada pilihan rapat tatap muka
+- [2] Ikut mengeluh bersama rekan
+- [1] Menolak mengikuti rapat daring
+= Adaptif terhadap cara kerja baru dan membantu rekan beradaptasi adalah sikap yang paling ideal.
+
+? Anda ingin membagikan kegiatan kantor di media sosial pribadi. Dokumen kerja yang memuat data warga terlihat dalam foto. Tindakan Anda ...
+- [5] Tidak mengunggah foto tersebut, atau mengambil ulang foto tanpa dokumen dan data apa pun yang terlihat
+- [4] Mengaburkan bagian dokumen sebelum mengunggah
+- [3] Mengunggah dengan pengaturan privasi terbatas
+- [2] Mengunggah karena data hanya terlihat sedikit
+- [1] Mengunggah apa adanya agar terlihat produktif
+= Kerahasiaan data warga harus dijaga sepenuhnya. Cara paling aman adalah tidak mengunggah foto yang memuat data sama sekali.
+
+? Atasan meminta Anda membuat laporan rekap data dalam waktu singkat. Anda tahu cara mengolahnya lebih cepat dengan rumus di aplikasi lembar kerja, tetapi belum pernah mencobanya. Sikap Anda ...
+- [5] Mempelajari rumusnya dengan cepat, menerapkannya, lalu mengecek ulang hasilnya agar akurat
+- [4] Mencoba rumus tersebut dengan bantuan rekan
+- [3] Mengerjakan secara manual seperti biasa meskipun lebih lama
+- [2] Meminta perpanjangan waktu kepada atasan
+- [1] Meminta rekan mengerjakannya
+= Memanfaatkan TIK untuk efisiensi dengan tetap menjaga akurasi menunjukkan sikap adaptif dan bertanggung jawab.
+
+? Anda menemukan celah keamanan pada aplikasi layanan instansi yang memungkinkan data warga diakses orang lain. Tindakan Anda ...
+- [5] Segera melaporkannya ke pengelola aplikasi atau bagian TI melalui jalur resmi beserta penjelasannya
+- [4] Memberi tahu atasan tentang celah tersebut
+- [3] Menunggu sampai ada keluhan dari warga
+- [2] Menceritakannya kepada rekan kerja
+- [1] Mengunggah temuan tersebut di media sosial
+= Celah keamanan harus dilaporkan secepatnya melalui jalur resmi agar segera diperbaiki. Menyebarkannya ke publik justru membahayakan data warga.
+
+? Kantor Anda menyediakan pelatihan daring gratis tentang keamanan siber, tetapi tidak wajib. Sikap Anda ...
+- [5] Mengikuti pelatihan, lalu menerapkan dan membagikan ilmunya kepada rekan
+- [4] Mengikuti pelatihan tersebut
+- [3] Mengikuti bila ada waktu luang
+- [2] Tidak mengikuti karena tidak wajib
+- [1] Menganggap pelatihan itu tidak berguna
+= Kemauan belajar mandiri dan berbagi pengetahuan menunjukkan ASN yang kompeten dan adaptif.
+
+? Seorang warga mengeluh tidak bisa menggunakan layanan daring karena tidak memiliki ponsel pintar. Sikap Anda ...
+- [5] Membantunya mengakses layanan melalui perangkat di kantor atau memprosesnya secara langsung sesuai prosedur
+- [4] Menjelaskan cara meminjam perangkat dari keluarga
+- [3] Menyarankan datang ke kantor lain yang menyediakan perangkat
+- [2] Mengatakan bahwa layanan hanya tersedia daring
+- [1] Menyarankannya membeli ponsel pintar
+= Teknologi harus memudahkan, bukan menyingkirkan warga. ASN ideal memastikan warga tanpa akses tetap terlayani.
+
+? Anda mendapat tugas membuat konten sosialisasi program pemerintah di media sosial instansi. Sikap Anda ...
+- [5] Mempelajari karakter audiens, membuat konten yang menarik dan akurat, lalu mengevaluasi hasilnya
+- [4] Membuat konten sesuai contoh dari instansi lain
+- [3] Mengunggah materi sosialisasi apa adanya
+- [2] Meminta rekan yang lebih paham media sosial mengerjakannya
+- [1] Menolak karena bukan bidang Anda
+= Memanfaatkan media sosial secara kreatif, akurat, dan terukur menunjukkan kemampuan TIK yang mendukung pelayanan publik.
+
+? Anda menyimpan dokumen kerja penting di laptop pribadi yang juga dipakai keluarga. Sikap Anda ...
+- [5] Memindahkan dokumen ke penyimpanan resmi instansi dan mengamankan perangkat dengan kata sandi
+- [4] Memberi kata sandi pada folder dokumen kerja
+- [3] Mengingatkan keluarga agar tidak membuka dokumen kerja
+- [2] Membiarkan karena keluarga dapat dipercaya
+- [1] Membagikan dokumen kepada keluarga bila diminta
+= Dokumen kerja harus disimpan di penyimpanan resmi yang aman. Mengamankan perangkat adalah langkah tambahan yang baik.

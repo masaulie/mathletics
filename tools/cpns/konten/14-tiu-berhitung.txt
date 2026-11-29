@@ -1,0 +1,53 @@
+@slug tiu-berhitung
+@subtes TIU
+@kelompok Numerik
+@judul Berhitung cepat
+@ringkas Operasi campuran, pecahan, desimal, persen, pangkat, dan akar, plus trik supaya satu soal selesai di bawah 40 detik.
+@urut 4
+@materi
+## Kenapa berhitung harus cepat
+TIU punya 35 soal, dan kamu harus mengerjakannya bersama 75 soal lain dalam 100 menit. Soal berhitung biasanya angkanya "ramah" kalau kamu tahu triknya, dan jadi menyebalkan kalau dihitung cara panjang. Target realistis: **30 sampai 40 detik per soal**.
+
+## Urutan operasi
+1. Kurung.
+2. Pangkat dan akar.
+3. Kali dan bagi, dikerjakan dari kiri.
+4. Tambah dan kurang, dikerjakan dari kiri.
+
+Contoh: $20 + 4 \times 6 - 18 : 3 = 20 + 24 - 6 = 38$.
+
+## Tabel sakti pecahan, desimal, persen
+| Pecahan | Desimal | Persen |
+|---|---|---|
+| $\frac{1}{2}$ | 0,5 | 50% |
+| $\frac{1}{4}$ | 0,25 | 25% |
+| $\frac{3}{4}$ | 0,75 | 75% |
+| $\frac{1}{5}$ | 0,2 | 20% |
+| $\frac{1}{8}$ | 0,125 | 12,5% |
+| $\frac{3}{8}$ | 0,375 | 37,5% |
+| $\frac{5}{8}$ | 0,625 | 62,5% |
+| $\frac{1}{3}$ | 0,333... | 33,3% |
+| $\frac{2}{3}$ | 0,666... | 66,7% |
+| $\frac{1}{6}$ | 0,1666... | 16,7% |
+
+Hafalkan tabel ini dan banyak soal berubah jadi hitungan sekali jalan. Contoh: $37{,}5\% \times 640 = \frac{3}{8} \times 640 = 240$.
+
+## Trik perkalian
+- **Kali 25**: bagi 4 lalu kali 100. $25 \times 48 = 12 \times 100 = 1.200$.
+- **Kali 125**: bagi 8 lalu kali 1.000. $125 \times 32 = 4.000$.
+- **Kali 99**: kali 100 lalu kurangi sekali. $99 \times 47 = 4.700 - 47 = 4.653$.
+- **Kali 11 (dua angka)**: sisipkan jumlah digitnya. $11 \times 36 = 3\,(3+6)\,6 = 396$.
+- **Selisih kuadrat**: $a^2 - b^2 = (a-b)(a+b)$. $87^2 - 13^2 = 74 \times 100 = 7.400$.
+
+## Pangkat dan akar
+- $a^m \times a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$.
+- Hafalkan kuadrat 11 sampai 25 dan pangkat tiga 1 sampai 10.
+- $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$, tetapi $\sqrt{a} + \sqrt{b} \neq \sqrt{a+b}$.
+
+## Pecahan
+- Menjumlah: samakan penyebut. $\frac{2}{3} + \frac{3}{4} = \frac{8}{12} + \frac{9}{12} = \frac{17}{12}$.
+- Mengalikan: pembilang kali pembilang, penyebut kali penyebut, lalu sederhanakan.
+- Membagi: kalikan dengan kebalikannya.
+
+> **Jurus eliminasi:** sebelum menghitung tuntas, perkirakan dulu besarnya hasil (lebih dari 100? ganjil atau genap? angka satuannya berapa?). Sering kali tiga opsi langsung gugur.
+@soal

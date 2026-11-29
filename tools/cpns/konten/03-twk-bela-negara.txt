@@ -1,0 +1,172 @@
+@slug twk-bela-negara
+@subtes TWK
+@kelompok Nilai dasar kebangsaan
+@judul Bela Negara
+@ringkas Dasar hukum, lima nilai dasar, bentuk bela negara fisik dan nonfisik, serta sistem pertahanan rakyat semesta.
+@urut 3
+@materi
+## Bela negara bukan cuma angkat senjata
+Bela negara adalah tekad, sikap, dan perilaku warga negara yang dijiwai kecintaan pada NKRI berdasarkan Pancasila dan UUD 1945 untuk menjamin kelangsungan hidup bangsa. Belajar dengan sungguh-sungguh, membayar pajak, menjaga lingkungan, dan melawan hoaks juga termasuk bela negara.
+
+## Dasar hukum
+| Aturan | Isi pokok |
+|---|---|
+| Pasal 27 ayat (3) UUD 1945 | Setiap warga negara **berhak dan wajib** ikut serta dalam upaya pembelaan negara |
+| Pasal 30 ayat (1) UUD 1945 | Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha **pertahanan dan keamanan** negara |
+| Pasal 30 ayat (2) UUD 1945 | Usaha pertahanan dan keamanan dilaksanakan melalui **Sishankamrata**: TNI dan Polri sebagai kekuatan utama, rakyat sebagai kekuatan pendukung |
+| UU Nomor 3 Tahun 2002 | Pertahanan Negara |
+| UU Nomor 23 Tahun 2019 | Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara (komponen cadangan dan pendukung) |
+
+## Lima nilai dasar bela negara
+1. Cinta tanah air.
+2. Sadar berbangsa dan bernegara.
+3. Setia pada Pancasila sebagai ideologi negara.
+4. Rela berkorban untuk bangsa dan negara.
+5. Memiliki kemampuan awal bela negara.
+
+## Bentuk keikutsertaan warga negara
+- Pendidikan kewarganegaraan.
+- Pelatihan dasar kemiliteran.
+- Pengabdian sebagai prajurit TNI.
+- Pengabdian sesuai dengan profesi.
+
+## Komponen pertahanan
+- **Komponen utama**: TNI.
+- **Komponen cadangan**: sumber daya nasional yang disiapkan untuk memperbesar dan memperkuat komponen utama.
+- **Komponen pendukung**: sumber daya nasional yang dapat meningkatkan kekuatan dan kemampuan komponen utama dan cadangan.
+
+## Jenis ancaman
+Ancaman terhadap negara bisa **militer** (agresi, pemberontakan bersenjata), **nonmiliter** (ideologi, ekonomi, siber, narkoba, bencana), dan **hibrida** (gabungan keduanya). Di era sekarang, ancaman nonmiliter seperti hoaks dan serangan siber justru paling sering dihadapi.
+
+## Fakta tambahan
+- Hari Bela Negara diperingati setiap **19 Desember**, mengenang pembentukan Pemerintahan Darurat Republik Indonesia (PDRI) tahun 1948 di Sumatra Barat.
+
+> **Rumus cepat soal sikap:** bela negara versi ASN adalah bekerja profesional, menjaga persatuan, dan melindungi kepentingan negara di bidang tugasnya. Pilih tindakan nyata yang sesuai profesi.
+@soal
+?! Ketentuan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara tercantum dalam UUD 1945 ...
+- Pasal 27 ayat (1)
+- Pasal 27 ayat (3) *
+- Pasal 28 ayat (1)
+- Pasal 30 ayat (2)
+- Pasal 31 ayat (1)
+= Pasal 27 ayat (3) mengatur hak dan kewajiban bela negara. Pasal 30 ayat (1) mengatur hak dan kewajiban dalam usaha pertahanan dan keamanan negara.
+
+?! Sebagai ASN di bidang teknologi informasi, bentuk bela negara yang paling sesuai dengan profesi Anda adalah ...
+- Mengikuti latihan militer setiap akhir pekan
+- Menjaga keamanan sistem informasi instansi dari serangan siber *
+- Mengumpulkan sumbangan untuk TNI
+- Menghafal lagu-lagu perjuangan
+- Mengikuti upacara bendera setiap hari
+= Salah satu bentuk keikutsertaan bela negara adalah pengabdian sesuai profesi. Bagi ASN bidang TI, melindungi sistem dari ancaman siber adalah kontribusi nyata menghadapi ancaman nonmiliter.
+
+? Sistem pertahanan dan keamanan negara Indonesia menurut Pasal 30 ayat (2) UUD 1945 adalah ...
+- Sistem pertahanan semesta yang hanya mengandalkan TNI
+- Sistem pertahanan dan keamanan rakyat semesta *
+- Sistem pertahanan wilayah perbatasan
+- Sistem keamanan berbasis kepolisian
+- Sistem pertahanan aliansi regional
+= Pasal 30 ayat (2) menetapkan Sishankamrata: TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.
+
+? Berikut ini yang bukan termasuk lima nilai dasar bela negara adalah ...
+- Cinta tanah air
+- Sadar berbangsa dan bernegara
+- Rela berkorban untuk bangsa dan negara
+- Memiliki kemampuan awal bela negara
+- Mengutamakan kepentingan golongan *
+= Lima nilai dasar bela negara: cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban, dan memiliki kemampuan awal bela negara. Mengutamakan kepentingan golongan justru bertentangan dengannya.
+
+? Hari Bela Negara diperingati setiap tanggal 19 Desember untuk mengenang ...
+- Pertempuran Surabaya
+- Pembentukan Pemerintahan Darurat Republik Indonesia *
+- Serangan Umum 1 Maret
+- Lahirnya Tentara Keamanan Rakyat
+- Konferensi Meja Bundar
+= Pada 19 Desember 1948 Belanda melancarkan Agresi Militer II, dan pada hari yang sama Pemerintahan Darurat Republik Indonesia (PDRI) dibentuk di Sumatra Barat agar pemerintahan tetap berjalan.
+
+? Dalam sistem pertahanan negara, komponen utama adalah ...
+- Polri
+- Rakyat terlatih
+- TNI *
+- Komponen cadangan
+- Satpol PP
+= Menurut UU Pertahanan Negara dan UU 23/2019, Tentara Nasional Indonesia adalah komponen utama pertahanan negara. Komponen cadangan dan pendukung memperkuat komponen utama.
+
+? Peredaran narkoba dan penyebaran ideologi yang bertentangan dengan Pancasila termasuk jenis ancaman ...
+- Militer
+- Nonmiliter *
+- Konvensional
+- Bersenjata
+- Agresi
+= Ancaman nonmiliter tidak menggunakan senjata, tetapi dapat merusak ketahanan bangsa, misalnya narkoba, ideologi radikal, krisis ekonomi, dan serangan siber.
+
+? Contoh bela negara nonfisik yang dapat dilakukan pelajar adalah ...
+- Mengikuti wajib militer
+- Belajar dengan sungguh-sungguh dan berprestasi *
+- Berjaga di perbatasan negara
+- Bergabung dengan komponen cadangan
+- Menjadi anggota pasukan perdamaian
+= Bela negara nonfisik dilakukan sesuai peran masing-masing. Bagi pelajar, belajar sungguh-sungguh dan berprestasi adalah wujud nyata bela negara.
+
+? Undang-undang yang mengatur komponen cadangan dan komponen pendukung pertahanan negara adalah ...
+- UU Nomor 3 Tahun 2002
+- UU Nomor 23 Tahun 2019 *
+- UU Nomor 34 Tahun 2004
+- UU Nomor 2 Tahun 2002
+- UU Nomor 20 Tahun 2023
+= UU Nomor 23 Tahun 2019 mengatur Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, termasuk komponen cadangan dan pendukung. UU 34/2004 tentang TNI, UU 2/2002 tentang Polri.
+
+? Saat terjadi bencana banjir di wilayah tugas Anda, ada imbauan bahwa ASN diminta membantu posko. Sikap yang mencerminkan nilai rela berkorban adalah ...
+- Membantu jika ada uang lembur
+- Menunggu sampai banjir surut
+- Ikut membantu di posko sesuai kemampuan tanpa mengabaikan tugas pokok yang mendesak *
+- Menyerahkan semuanya kepada relawan
+- Mengunggah foto bencana di media sosial
+= Rela berkorban berarti bersedia meluangkan tenaga dan waktu demi kepentingan bersama. ASN tetap perlu memastikan tugas pokok yang mendesak tidak terbengkalai.
+
+? Hak dan kewajiban warga negara untuk ikut serta dalam usaha pertahanan dan keamanan negara diatur dalam ...
+- Pasal 27 ayat (2) UUD 1945
+- Pasal 28A UUD 1945
+- Pasal 30 ayat (1) UUD 1945 *
+- Pasal 33 ayat (3) UUD 1945
+- Pasal 34 ayat (1) UUD 1945
+= Pasal 30 ayat (1): tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.
+
+? Menyebarkan berita bohong yang memicu kepanikan publik melemahkan ketahanan nasional. Sikap bela negara yang tepat menghadapi hoaks adalah ...
+- Menyebarkan ulang dengan tambahan peringatan
+- Memeriksa kebenaran informasi sebelum membagikan dan meluruskan dengan sumber resmi *
+- Membalas penyebar hoaks dengan hoaks lain
+- Menutup semua akun media sosial
+- Mengabaikan karena tidak berpengaruh
+= Melawan hoaks adalah bela negara di ranah informasi. Cek fakta, jangan ikut menyebarkan, lalu bantu meluruskan dengan informasi dari sumber resmi.
+
+? Nilai bela negara "memiliki kemampuan awal bela negara" dapat diwujudkan dengan ...
+- Menguasai senjata api
+- Menjaga kesehatan jasmani dan rohani serta disiplin *
+- Menjadi pejabat negara
+- Memiliki kekayaan yang banyak
+- Menjadi anggota partai politik
+= Kemampuan awal bela negara mencakup kesehatan fisik dan mental, kecerdasan, serta disiplin dan ketangguhan, yang dibangun sejak sehari-hari.
+
+? Berikut ini yang termasuk bentuk keikutsertaan warga negara dalam bela negara menurut undang-undang adalah ...
+- Pengabdian sesuai dengan profesi *
+- Menjadi anggota organisasi massa
+- Mengikuti pemilihan umum
+- Membayar retribusi daerah
+- Menjadi pengusaha
+= Keikutsertaan warga negara dalam bela negara diselenggarakan melalui pendidikan kewarganegaraan, pelatihan dasar kemiliteran, pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi.
+
+? Seorang ASN menolak memberikan data rahasia negara kepada pihak asing meskipun ditawari imbalan besar. Sikap ini mencerminkan nilai ...
+- Sadar berbangsa dan bernegara *
+- Kemampuan awal bela negara
+- Kebebasan berpendapat
+- Toleransi
+- Kesetaraan gender
+= Menjaga rahasia negara dan menolak imbalan demi kepentingan bangsa menunjukkan kesadaran sebagai warga negara yang setia pada negaranya.
+
+? Pertahanan negara yang bersifat semesta artinya ...
+- Hanya melibatkan angkatan bersenjata
+- Melibatkan seluruh warga negara, wilayah, dan sumber daya nasional *
+- Bekerja sama dengan negara lain di seluruh dunia
+- Dilaksanakan hanya pada masa perang
+- Dipusatkan di ibu kota negara
+= Semesta berarti menyeluruh: seluruh warga negara, wilayah, dan sumber daya nasional disiapkan dan digerakkan secara terpadu untuk pertahanan negara.

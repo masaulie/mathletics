@@ -40,6 +40,19 @@ function main_url(string $p = ''): string
     if (str_starts_with(strtolower($host), 'cpns.')) $host = substr($host, 5);
     return ($https ? 'https://' : 'http://') . $host . url($p);
 }
+/** Alamat halaman CPNS: di subdomain cpns tanpa awalan, di domain utama di bawah /cpns. */
+function cu(string $p = ''): string
+{
+    $p = ltrim($p, '/');
+    return is_cpns_host() ? url($p) : url($p === '' ? 'cpns' : 'cpns/' . $p);
+}
+/** Path yang dipakai router. Di subdomain cpns, /x dipetakan ke rute internal /cpns/x. */
+function route_path(): string
+{
+    $p = current_path();
+    if (!is_cpns_host() || in_array($p, ['/tunggu', '/robots.txt', '/sitemap.xml'], true)) return $p;
+    return $p === '/' ? '/cpns' : '/cpns' . $p;
+}
 /** Berkas statis. Folder subdomain cpns tidak berisi assets/, jadi di sana diambil dari situs utama. */
 function asset(string $p): string
 {
@@ -171,7 +184,8 @@ function current_path(): string
 }
 function dispatch(): void
 {
-    $path = current_path();
+    $path = route_path();
+    $lay = is_cpns_host() ? 'cpns' : 'public';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     foreach ($GLOBALS['ROUTES'] ?? [] as [$m, $p, $handler, $mw]) {
         if ($m !== $method) continue;
@@ -180,7 +194,7 @@ function dispatch(): void
         $params = array_filter($mt, 'is_string', ARRAY_FILTER_USE_KEY);
         if ($method === 'POST' && !csrf_ok()) {
             http_response_code(419);
-            view('pesan', ['judul' => 'Sesi habis', 'isi' => 'Halaman ini sudah kedaluwarsa. Muat ulang halaman sebelumnya lalu coba lagi.'], 'public');
+            view('pesan', ['judul' => 'Sesi habis', 'isi' => 'Halaman ini sudah kedaluwarsa. Muat ulang halaman sebelumnya lalu coba lagi.'], $lay);
             return;
         }
         foreach ($mw as $f) $f();
@@ -188,7 +202,7 @@ function dispatch(): void
         return;
     }
     http_response_code(404);
-    view('pesan', ['judul' => 'Halaman tidak ditemukan', 'isi' => 'Alamat yang kamu buka tidak ada atau sudah dipindah.'], 'public');
+    view('pesan', ['judul' => 'Halaman tidak ditemukan', 'isi' => 'Alamat yang kamu buka tidak ada atau sudah dipindah.'], $lay);
 }
 function view(string $name, array $d = [], string $layout = 'public'): void
 {
@@ -216,7 +230,12 @@ function me(): ?array
     }
     return $u;
 }
-function home_for(array $u): string { return $u['peran'] === 'admin' ? 'admin' : 'belajar'; }
+function home_for(array $u): string
+{
+    if ($u['peran'] === 'admin') return 'admin';
+    if ($u['peran'] === 'peserta') return is_cpns_host() ? 'dashboard' : 'cpns/dashboard';
+    return 'belajar';
+}
 function mw_login(): void
 {
     $u = me();

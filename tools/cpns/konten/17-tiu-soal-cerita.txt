@@ -1,0 +1,41 @@
+@slug tiu-soal-cerita
+@subtes TIU
+@kelompok Numerik
+@judul Soal cerita
+@ringkas Kecepatan, kerja bersama, umur, untung rugi, diskon, rata-rata, bunga, skala, dan perbandingan, lengkap dengan rumus cepatnya.
+@urut 7
+@materi
+## Cara membaca soal cerita
+1. Garis bawahi **yang ditanya** dan **satuannya** (menit atau jam? rupiah atau persen?).
+2. Tulis data dalam bentuk singkat.
+3. Pilih rumus yang cocok dari daftar di bawah.
+4. Cek apakah jawabanmu masuk akal (waktu kerja bersama pasti lebih singkat dari yang tercepat).
+
+## Rumus inti
+| Topik | Rumus |
+|---|---|
+| Kecepatan | $\text{jarak} = \text{kecepatan} \times \text{waktu}$ |
+| Berpapasan (berlawanan arah) | $\text{waktu} = \frac{\text{jarak}}{v_1 + v_2}$ |
+| Menyusul (searah) | $\text{waktu} = \frac{\text{selisih jarak}}{v_1 - v_2}$ |
+| Kerja bersama | $\frac{1}{t} = \frac{1}{a} + \frac{1}{b}$, atau langsung $t = \frac{a \times b}{a + b}$ |
+| Untung | $\text{harga jual} = \text{harga beli} \times (100\% + \text{untung}\%)$ |
+| Diskon bertingkat | kalikan satu per satu, jangan dijumlahkan |
+| Rata-rata gabungan | $\text{rata-rata} = \frac{\text{total nilai}}{\text{total data}}$ |
+| Bunga tunggal | $\text{bunga} = M \times b\% \times \frac{\text{bulan}}{12}$ |
+| Skala | $\text{jarak sebenarnya} = \text{jarak peta} \times \text{penyebut skala}$ |
+| Berbalik nilai | $p_1 \times h_1 = p_2 \times h_2$ |
+
+## Konversi yang sering salah
+- 1 jam = 60 menit. Jadi 2 jam 15 menit = $2\frac{1}{4}$ jam, **bukan** 2,15 jam.
+- 1 km = 100.000 cm (penting untuk soal skala).
+- Untung 20% dihitung dari **harga beli**, bukan harga jual.
+
+## Soal umur
+Misalkan umur sekarang dengan perbandingan, misalnya $2k$ dan $3k$. Kalau ada "n tahun lagi", tambahkan n ke **setiap orang**. Jebakannya: lupa bahwa dua orang sama-sama bertambah umur.
+
+## Soal perbandingan senilai dan berbalik nilai
+- **Senilai**: makin banyak barang, makin mahal. Pakai perbandingan lurus.
+- **Berbalik nilai**: makin banyak pekerja, makin sedikit hari. Kalikan silang: pekerja × hari = tetap.
+
+> **Trik cepat kerja bersama:** kalau A selesai 6 hari dan B 12 hari, bersama-sama $\frac{6 \times 12}{6 + 12} = \frac{72}{18} = 4$ hari.
+@soal

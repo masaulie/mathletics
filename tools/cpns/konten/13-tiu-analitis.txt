@@ -1,0 +1,66 @@
+@slug tiu-analitis
+@subtes TIU
+@kelompok Verbal
+@judul Penalaran analitis
+@ringkas Soal susunan posisi, urutan, dan penjadwalan dari beberapa petunjuk. Kuncinya menggambar, bukan menghafal.
+@urut 3
+@materi
+## Bentuk soal
+Kamu diberi cerita pendek berisi beberapa orang atau benda, ditambah sederet petunjuk: siapa di sebelah siapa, siapa lebih tinggi, siapa datang lebih dulu. Lalu ditanya satu hal, misalnya "siapa yang duduk di tengah?". Soal ini memakan waktu, jadi strategi lebih penting daripada kecepatan membaca.
+
+## Lima langkah yang selalu berhasil
+1. **Gambar kerangka** di kertas buram: lima kotak berjajar, atau garis urutan dari tertinggi ke terendah.
+2. **Tempatkan petunjuk pasti dulu**: posisi tetap ("di kursi 3"), ujung, atau tepat bersebelahan.
+3. **Gabungkan petunjuk berjarak**: "di antara A dan B ada tepat satu orang" berarti A dan B berjarak dua kotak.
+4. **Uji kemungkinan**: kalau masih ada dua kemungkinan, tulis keduanya sebagai baris terpisah, lalu coret yang melanggar petunjuk lain.
+5. **Jawab hanya yang ditanya**: kadang susunan belum tunggal, tetapi jawaban pertanyaannya sudah pasti.
+
+## Kamus petunjuk
+| Kalimat petunjuk | Artinya di kerangka |
+|---|---|
+| A tepat di sebelah B | A dan B bersebelahan, urutannya bisa AB atau BA |
+| A di sebelah kiri B | A lebih ke kiri, belum tentu bersebelahan |
+| Di antara A dan B ada satu orang | Selisih posisi A dan B = 2 |
+| A di salah satu ujung | A di posisi 1 atau 5 |
+| A tidak di ujung | A di posisi 2, 3, atau 4 |
+| A lebih tinggi dari B, B lebih tinggi dari C | Urutan A > B > C |
+
+## Contoh singkat
+Lima orang P, Q, R, S, T duduk berjajar. Q di ujung kanan. P tepat di sebelah kiri Q. R di kursi 1. S tidak bersebelahan dengan R.
+- Q di kursi 5, P di kursi 4, R di kursi 1.
+- Tersisa kursi 2 dan 3 untuk S dan T. S tidak boleh di sebelah R, jadi S di kursi 3 dan T di kursi 2.
+- Susunan: **R, T, S, P, Q**.
+
+> **Manajemen waktu:** soal analitis bisa makan 2 sampai 3 menit. Saat tryout, kalau setelah 90 detik belum ada titik terang, tandai ragu-ragu dan lanjut dulu. Kembali di akhir dengan kepala yang lebih segar.
+@soal
+? Empat pegawai, yaitu Dewi, Eko, Fani, dan Gilang, dibandingkan masa kerjanya. Dewi lebih lama bekerja daripada Eko. Fani lebih baru daripada Eko. Gilang lebih lama daripada Dewi. Pegawai dengan masa kerja paling baru adalah ...
+- Dewi
+- Eko
+- Fani *
+- Gilang
+- Tidak dapat ditentukan
+= Susun dari yang paling lama: Gilang lebih lama dari Dewi, Dewi lebih lama dari Eko, dan Eko lebih lama dari Fani. Urutannya Gilang, Dewi, Eko, Fani. Jadi yang paling baru adalah Fani.
+
+? Lima rapat (P, Q, R, S, T) dijadwalkan Senin sampai Jumat, satu rapat per hari. Rapat R pada hari Rabu. Rapat P sehari sebelum rapat Q. Rapat T pada hari Jumat. Rapat S tidak pada hari Senin. Rapat Q dilaksanakan pada hari ...
+- Senin
+- Selasa *
+- Rabu
+- Kamis
+- Jumat
+= R di Rabu dan T di Jumat. Hari kosong: Senin, Selasa, Kamis. S tidak di Senin, jadi S di Selasa atau Kamis. P dan Q harus berurutan dan tersisa pasangan Senin dan Selasa (karena Kamis diikuti Jumat yang sudah terisi). Jadi P Senin, Q Selasa, dan S Kamis.
+
+? Enam kotak berwarna disusun bertumpuk dari bawah ke atas. Kotak merah di paling bawah. Kotak biru tepat di atas kotak hijau. Kotak kuning di paling atas. Kotak hijau tepat di atas kotak merah. Kotak putih di bawah kotak ungu. Kotak di urutan keempat dari bawah adalah ...
+- Biru
+- Hijau
+- Putih *
+- Ungu
+- Kuning
+= Dari bawah: merah (1), hijau tepat di atasnya (2), biru tepat di atas hijau (3). Kuning paling atas (6). Tersisa putih dan ungu untuk posisi 4 dan 5, dengan putih di bawah ungu. Jadi posisi 4 adalah putih.
+
+? Dalam lomba lari, Hana finis sebelum Indra tetapi sesudah Joko. Kiki finis sesudah Indra. Lala finis sebelum Joko. Siapa yang finis di urutan ketiga?
+- Hana *
+- Indra
+- Joko
+- Kiki
+- Lala
+= Gabungkan petunjuk: Lala sebelum Joko, Joko sebelum Hana, Hana sebelum Indra, Indra sebelum Kiki. Urutannya Lala, Joko, Hana, Indra, Kiki. Urutan ketiga adalah Hana.

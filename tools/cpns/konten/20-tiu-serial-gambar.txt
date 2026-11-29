@@ -1,0 +1,30 @@
+@slug tiu-serial-gambar
+@subtes TIU
+@kelompok Figural
+@judul Serial gambar
+@ringkas Rangkaian gambar yang berubah teratur. Lacak satu ciri sekaligus: arah putaran, warna, lalu jumlah unsur.
+@urut 10
+@materi
+## Bentuk soal
+Kamu melihat empat atau lima gambar berurutan, lalu harus memilih gambar berikutnya. Seperti deret angka, hanya saja "angkanya" berupa posisi, warna, atau jumlah.
+
+## Ciri yang biasa berubah
+| Ciri | Pola umum |
+|---|---|
+| Arah | Berputar 45° atau 90° setiap langkah, searah atau berlawanan jarum jam |
+| Warna | Bergantian hitam dan putih, atau bagian berwarna bergeser |
+| Jumlah | Bertambah atau berkurang satu setiap langkah |
+| Posisi | Unsur kecil berpindah sudut searah jarum jam |
+
+## Teknik satu ciri per putaran
+1. Lihat hanya **arah** di semua gambar. Tentukan arah dan besar putarannya. Coret opsi yang arahnya salah.
+2. Lihat hanya **warna**. Coret lagi.
+3. Lihat hanya **jumlah unsur**. Biasanya sisa satu opsi.
+
+Memeriksa semua ciri sekaligus membuat mata cepat lelah dan mudah keliru.
+
+## Contoh pola sederhana
+Sebuah panah menunjuk ke atas, lalu ke kanan, lalu ke bawah, lalu ke kiri. Gambar berikutnya menunjuk ke **atas** lagi, karena panah berputar 90° searah jarum jam setiap langkah.
+
+> **Trik:** kalau ada dua ciri berubah dengan siklus berbeda (misalnya putaran 4 langkah dan warna 2 langkah), hitung posisi gambar yang dicari di masing-masing siklus secara terpisah.
+@soal

@@ -1,0 +1,28 @@
+@slug tiu-perbandingan
+@subtes TIU
+@kelompok Numerik
+@judul Perbandingan kuantitatif
+@ringkas Membandingkan dua nilai x dan y secepat mungkin, termasuk jebakan "tidak dapat ditentukan" yang sering menjebak.
+@urut 6
+@materi
+## Bentuk soal
+Kamu diberi dua besaran, biasanya disebut $x$ dan $y$, lalu diminta memilih hubungan yang benar: $x > y$, $x < y$, $x = y$, atau **hubungan tidak dapat ditentukan**. Yang dicari hanya hubungan, jadi sering kali kamu **tidak perlu menghitung nilai pastinya**.
+
+## Strategi
+1. **Sederhanakan dulu**, jangan langsung menghitung. Ubah persen ke pecahan, keluarkan faktor yang sama.
+2. **Kali silang** untuk membandingkan dua pecahan: $\frac{5}{8}$ dan $\frac{7}{11}$, bandingkan $5 \times 11 = 55$ dengan $7 \times 8 = 56$. Karena $55 < 56$, maka $\frac{5}{8} < \frac{7}{11}$.
+3. **Perkirakan** untuk desimal: $\frac{2}{7} \approx 0{,}2857$.
+4. **Waspadai lebih dari satu nilai**. Kalau $x^2 = 25$, maka $x$ bisa 5 atau $-5$. Jika dibandingkan dengan $y = 5$, hubungannya **tidak dapat ditentukan**.
+
+## Fakta yang sering dipakai
+- Untuk $a, b$ positif: $(a+b)^2 > a^2 + b^2$, dan $\sqrt{a} + \sqrt{b} > \sqrt{a+b}$.
+- Diskon bertingkat 20% lalu 10% **tidak sama** dengan diskon 30%. Hasil akhirnya 72% dari harga awal, lebih mahal daripada diskon 30% (70%).
+- Rata-rata data tidak harus sama dengan median.
+- $2^{10} = 1.024$, sedikit lebih besar dari $10^3 = 1.000$.
+
+## Kapan memilih "tidak dapat ditentukan"
+- Ada variabel yang nilainya tidak tunggal (akar kuadrat, nilai mutlak, pertidaksamaan).
+- Informasinya kurang, misalnya hanya diketahui $x > 0$ dan $y > 0$ tanpa hubungan lain.
+
+> **Ingat:** jangan memilih "tidak dapat ditentukan" hanya karena hitungannya rumit. Pilih itu kalau memang ada lebih dari satu kemungkinan hubungan.
+@soal

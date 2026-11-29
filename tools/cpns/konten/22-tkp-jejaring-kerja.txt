@@ -1,0 +1,147 @@
+@slug tkp-jejaring-kerja
+@subtes TKP
+@kelompok
+@judul Jejaring kerja
+@ringkas Membangun dan memanfaatkan hubungan kerja: kolaborasi lintas unit, berbagi informasi, dan menjaga relasi yang profesional.
+@urut 2
+@materi
+## Apa itu jejaring kerja
+Jejaring kerja adalah kemampuan **membangun, membina, dan memanfaatkan hubungan** dengan orang lain demi tujuan organisasi. Nilai **Kolaboratif** dalam BerAKHLAK menegaskannya: memberi kesempatan kepada pihak lain untuk berkontribusi, terbuka bekerja sama, dan menggerakkan sumber daya untuk tujuan bersama.
+
+## Indikator sikap ideal
+- Proaktif berkenalan dan menjalin komunikasi dengan unit atau instansi lain.
+- Berbagi informasi dan pengetahuan, tidak menyimpannya sendiri.
+- Bekerja sama tanpa memandang latar belakang.
+- Menjaga hubungan baik tetapi tetap **profesional** (tidak memakai relasi untuk kepentingan pribadi).
+- Mau belajar dari pihak lain dan terbuka terhadap masukan.
+
+## Tangga nilai jawaban
+| Nilai | Ciri jawaban |
+|---|---|
+| 5 | Inisiatif membangun kerja sama yang saling menguntungkan dan sesuai aturan |
+| 4 | Mau bekerja sama bila diajak |
+| 3 | Bekerja sendiri dengan baik tanpa melibatkan orang lain |
+| 2 | Memilih-milih rekan berdasarkan kesukaan pribadi |
+| 1 | Menutup diri, menolak kerja sama, atau memanfaatkan relasi secara tidak etis |
+
+> **Trik membaca opsi:** pilih yang memperluas jaringan **dan** menghasilkan manfaat bagi tugas. Hati-hati dengan opsi yang terdengar akrab tetapi sebenarnya memakai relasi untuk jalan pintas (misalnya minta "orang dalam").
+@soal
+?! Anda baru dipindahkan ke unit kerja baru dan belum mengenal rekan-rekan di sana. Sikap Anda ...
+- [5] Memperkenalkan diri, mempelajari tugas tiap rekan, dan menawarkan bantuan untuk membangun kerja sama
+- [4] Memperkenalkan diri kepada rekan satu ruangan
+- [3] Fokus menyelesaikan tugas sambil menunggu rekan mengenal Anda
+- [2] Hanya berinteraksi dengan rekan yang berasal dari unit lama Anda
+- [1] Menjaga jarak agar tidak terlibat urusan rekan lain
+= Proaktif mengenal rekan dan memahami peran mereka adalah dasar jejaring kerja yang kuat. Menunggu atau menutup diri membuat kerja sama lambat terbentuk.
+
+?! Program unit Anda membutuhkan data dari instansi lain yang belum pernah bekerja sama dengan kantor Anda. Tindakan Anda ...
+- [5] Menghubungi instansi tersebut melalui jalur resmi, menjelaskan kebutuhan dan manfaat bersama, lalu menjajaki kerja sama
+- [4] Meminta atasan mengirim surat permohonan data
+- [3] Mencari data serupa yang sudah tersedia di internet
+- [2] Meminta bantuan kenalan di instansi itu untuk mengirim data secara tidak resmi
+- [1] Membatalkan rencana penggunaan data tersebut
+= Membangun kerja sama lewat jalur resmi dengan menjelaskan manfaat bersama adalah jejaring yang profesional. Jalur tidak resmi melalui kenalan berisiko melanggar aturan.
+
+? Rekan dari unit lain meminta Anda berbagi templat laporan yang Anda buat dan terbukti efektif. Sikap Anda ...
+- [5] Membagikannya dan menawarkan penjelasan cara penggunaannya
+- [4] Membagikan templat tersebut
+- [3] Membagikannya setelah meminta izin atasan meskipun tidak bersifat rahasia
+- [2] Membagikannya tetapi menghapus bagian yang paling penting
+- [1] Menolak karena templat itu hasil kerja Anda
+= Berbagi pengetahuan yang tidak rahasia meningkatkan kinerja organisasi. Menawarkan penjelasan membuat manfaatnya lebih maksimal.
+
+? Dalam tim lintas unit, ada anggota yang jarang dilibatkan karena dianggap pendiam. Sebagai koordinator, Anda ...
+- [5] Mengajaknya berdiskusi dan memberi peran yang sesuai dengan keahliannya
+- [4] Memintanya memberi pendapat dalam rapat
+- [3] Membiarkannya mengerjakan tugas yang ia pilih sendiri
+- [2] Memberinya tugas administratif saja
+- [1] Mengeluarkannya dari tim agar kerja lebih cepat
+= Kolaborasi berarti memberi kesempatan semua pihak berkontribusi. Mengajak bicara dan memberi peran sesuai keahlian menggali potensinya.
+
+? Anda diundang mengikuti forum komunitas praktisi dari berbagai instansi di akhir pekan. Sikap Anda ...
+- [5] Mengikutinya untuk belajar dan membangun relasi, lalu membagikan hal bermanfaat kepada tim
+- [4] Mengikutinya bila tidak ada acara lain
+- [3] Meminta materi forum saja tanpa hadir
+- [2] Mengikutinya hanya bila ada sertifikat
+- [1] Menolak karena di luar jam kerja
+= Forum semacam ini memperluas jejaring dan pengetahuan. Nilai tertinggi untuk yang hadir dan menularkan manfaatnya kepada tim.
+
+? Seorang rekan instansi lain menawarkan bantuan agar proposal unit Anda diloloskan, asalkan Anda membantu urusan pribadinya. Sikap Anda ...
+- [5] Menolak dengan sopan dan tetap menjaga hubungan kerja yang profesional sesuai aturan
+- [4] Menolak tawaran tersebut
+- [3] Menunda jawaban sambil berkonsultasi dengan rekan
+- [2] Menerima tawarannya tetapi hanya untuk kali ini
+- [1] Menerima karena saling membantu itu wajar
+= Jejaring yang sehat tidak dipakai untuk barter kepentingan pribadi. Tolak dengan sopan sambil tetap menjaga relasi kerja.
+
+? Dua unit di kantor Anda sering berselisih karena saling menunggu data. Anda kebetulan dekat dengan keduanya. Tindakan Anda ...
+- [5] Mempertemukan perwakilan kedua unit untuk menyepakati alur dan jadwal berbagi data
+- [4] Menyampaikan masalah tersebut kepada atasan kedua unit
+- [3] Membantu menyampaikan data dari satu unit ke unit lain bila diminta
+- [2] Menghindari terlibat agar tidak dianggap memihak
+- [1] Membicarakan kelemahan satu unit kepada unit lainnya
+= Memfasilitasi kesepakatan bersama menyelesaikan akar masalah. Posisi dekat dengan kedua pihak justru modal yang baik untuk menjembatani.
+
+? Instansi mitra mengundang kantor Anda untuk kegiatan bersama, tetapi atasan berhalangan dan menunjuk Anda mewakili. Sikap Anda ...
+- [5] Mempersiapkan diri dengan baik, hadir mewakili kantor, dan menindaklanjuti hasilnya
+- [4] Hadir dan mencatat hasil kegiatan untuk dilaporkan
+- [3] Hadir tanpa persiapan khusus
+- [2] Meminta rekan lain menggantikan Anda
+- [1] Tidak hadir karena tidak terbiasa mewakili kantor
+= Mewakili kantor adalah kesempatan menjaga dan memperkuat jejaring antarinstansi. Persiapan dan tindak lanjut membuat kehadiran bermakna.
+
+? Unit Anda membutuhkan keahlian yang tidak dimiliki anggota tim, tetapi dimiliki pegawai unit lain. Anda ...
+- [5] Mengajukan permintaan kolaborasi resmi melalui atasan dan mengajak pegawai tersebut bergabung dalam kegiatan
+- [4] Meminta saran pegawai tersebut secara informal
+- [3] Mempelajari sendiri keahlian itu walau memakan waktu lama
+- [2] Mengerjakan seadanya dengan kemampuan tim
+- [1] Menunda pekerjaan sampai ada pegawai baru
+= Memanfaatkan keahlian di organisasi melalui jalur resmi adalah kolaborasi yang efektif dan tertib.
+
+? Rekan satu tim lebih senior sering menolak ide Anda tanpa alasan jelas. Sikap Anda ...
+- [5] Mengajaknya berdiskusi untuk memahami pertimbangannya dan memperbaiki usulan bersama
+- [4] Menyiapkan data yang lebih kuat sebelum mengusulkan lagi
+- [3] Menyampaikan ide langsung kepada atasan
+- [2] Berhenti menyampaikan ide di rapat
+- [1] Balik menolak ide-ide rekan tersebut
+= Membangun relasi kerja berarti mau memahami sudut pandang orang lain. Diskusi terbuka sering menghasilkan usulan yang lebih baik.
+
+? Anda mendapat informasi pelatihan gratis yang relevan untuk rekan-rekan di unit lain. Anda ...
+- [5] Menyebarkan informasi itu kepada rekan yang membutuhkan dan membantu proses pendaftarannya
+- [4] Menyebarkan informasinya di grup kantor
+- [3] Memberi tahu rekan bila mereka bertanya
+- [2] Hanya memberi tahu rekan dekat
+- [1] Menyimpannya agar peluang Anda lebih besar
+= Berbagi informasi yang bermanfaat memperkuat jejaring dan kinerja organisasi secara keseluruhan.
+
+? Setelah proyek bersama instansi lain selesai, Anda ...
+- [5] Menjaga komunikasi dengan mitra dan menawarkan kerja sama lanjutan yang relevan
+- [4] Mengirimkan ucapan terima kasih kepada mitra
+- [3] Menyimpan kontak mitra untuk keperluan nanti
+- [2] Mengakhiri komunikasi karena proyek sudah selesai
+- [1] Menghapus kontak mitra
+= Jejaring perlu dirawat, tidak hanya dibangun saat butuh. Menjaga komunikasi membuka peluang kolaborasi berikutnya.
+
+? Anda ditempatkan dalam tim yang anggotanya berasal dari latar belakang dan daerah yang sangat beragam. Sikap Anda ...
+- [5] Menjadikan keragaman sebagai kekuatan dengan menggali perspektif setiap anggota
+- [4] Bekerja sama dengan semua anggota secara profesional
+- [3] Bekerja sama dengan anggota yang cara kerjanya mirip dengan Anda
+- [2] Membentuk kelompok kecil dengan anggota yang sedaerah
+- [1] Menghindari anggota yang latar belakangnya berbeda
+= Keragaman adalah sumber ide. Kolaborasi terbaik menggali perspektif yang berbeda, bukan hanya bekerja dengan yang mirip.
+
+? Rekan dari instansi lain menghubungi Anda untuk meminta penjelasan teknis di luar jam kerja. Sikap Anda ...
+- [5] Membantu bila singkat, atau menyepakati waktu yang tepat untuk membahasnya secara lengkap
+- [4] Membalas bahwa Anda akan menjawab pada jam kerja
+- [3] Membalas singkat tanpa penjelasan rinci
+- [2] Membacanya tetapi tidak membalas
+- [1] Memblokir kontaknya
+= Menjaga relasi sambil mengatur batas waktu secara wajar adalah sikap profesional yang tetap kolaboratif.
+
+? Kantor Anda akan bekerja sama dengan komunitas warga untuk sebuah program. Sebagian rekan meragukan kemampuan komunitas itu. Anda ...
+- [5] Mengajak dialog dengan komunitas untuk memahami kapasitasnya dan menyusun pembagian peran yang jelas
+- [4] Tetap melanjutkan kerja sama dengan pengawasan ketat
+- [3] Menunggu hasil evaluasi atasan
+- [2] Membatasi peran komunitas pada hal kecil saja
+- [1] Mengusulkan agar kerja sama dibatalkan
+= Kemitraan dengan masyarakat dibangun lewat dialog dan pembagian peran yang jelas, bukan prasangka.

@@ -33,12 +33,12 @@ function cpns_url(): string
     $u = trim(setting('cpns_url'));
     return $u !== '' ? $u : 'https://cpns.mathletics.id/';
 }
-/** Di subdomain cpns hanya beranda CPNS, daftar tunggu, robots, dan sitemap yang dilayani; sisanya dialihkan ke situs utama. */
+/** Di subdomain cpns, halaman khusus situs utama dialihkan ke mathletics.id. */
 function cpns_host_guard(): void
 {
     $p = current_path();
-    if (in_array($p, ['/', '/tunggu', '/robots.txt', '/sitemap.xml'], true)) return;
-    if ($p === '/cpns') redirect(url(''));
+    if ($p === '/cpns' || str_starts_with($p, '/cpns/')) redirect(url(substr($p, 5) ?: ''));
+    if (preg_match('#^/(admin|paket|tes|belajar|privasi|syarat|berkas|qris|daftar/[a-f0-9]{32})(/|$)#', $p) !== 1) return;
     $q = (string)($_SERVER['QUERY_STRING'] ?? '');
     header('Location: ' . main_url(ltrim($p, '/')) . ($q !== '' ? '?' . $q : ''), true, 301);
     exit;
@@ -53,20 +53,11 @@ function tka_tanggal(): string
 
 function h_home(): void
 {
-    if (is_cpns_host()) {
-        h_cpns();
-        return;
-    }
     $paket = paket_aktif_smp();
     $kelas = null;
     foreach ($paket as $p) if ($p['tipe'] === 'kelas') { $kelas = $p; break; }
     $silabus = $kelas ? all('SELECT urut, judul, topik FROM pertemuan WHERE paket_id=? ORDER BY urut', [$kelas['id']]) : [];
     view('beranda', ['paket' => $paket, 'diag' => tes_diagnostik(), 'kelas' => $kelas, 'silabus' => $silabus, 'tka' => tka_tanggal()]);
-}
-
-function h_cpns(): void
-{
-    view('cpns', ['kanonik' => is_cpns_host() ? abs_url('') : cpns_url()], 'cpns');
 }
 
 function h_privasi(): void
@@ -93,6 +84,8 @@ function h_sitemap(): void
     if (!is_cpns_host()) {
         $u = array_merge($u, ['paket', 'tes', 'privasi', 'syarat']);
         foreach (all("SELECT slug FROM paket WHERE status='aktif'") as $p) $u[] = 'paket/' . $p['slug'];
+    } else {
+        $u = array_merge($u, cpns_sitemap());
     }
     header('Content-Type: application/xml; charset=utf-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
@@ -218,7 +211,6 @@ function h_qris(): void
 }
 
 route('GET', '/', 'h_home');
-route('GET', '/cpns', 'h_cpns');
 route('GET', '/paket', 'h_paket_list');
 route('GET', '/paket/{slug}', 'h_paket_detail');
 route('POST', '/paket/{slug}', 'h_daftar_post');

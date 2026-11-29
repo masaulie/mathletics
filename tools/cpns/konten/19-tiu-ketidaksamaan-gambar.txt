@@ -1,0 +1,23 @@
+@slug tiu-ketidaksamaan-gambar
+@subtes TIU
+@kelompok Figural
+@judul Ketidaksamaan gambar
+@ringkas Dari lima gambar, empat punya kesamaan dan satu berbeda. Kenali "bayangan cermin" dan ciri tersembunyi lain.
+@urut 9
+@materi
+## Bentuk soal
+Lima gambar disajikan, empat di antaranya punya aturan yang sama dan satu menyimpang. Kamu diminta menemukan yang berbeda.
+
+## Pola yang paling sering
+1. **Rotasi vs pencerminan.** Empat gambar adalah bangun yang sama yang hanya diputar, satu gambar adalah bayangan cermin. Bayangan cermin tidak bisa diperoleh hanya dengan memutar.
+2. **Posisi unsur kecil.** Titik atau garis kecil berada di posisi yang sama relatif terhadap bangun, kecuali satu.
+3. **Jumlah.** Empat gambar punya jumlah sisi, titik, atau garis yang sama (atau sama-sama ganjil), satu berbeda.
+4. **Warna atau arsiran.** Proporsi bagian berwarna sama, kecuali satu.
+
+## Cara cepat memeriksa bayangan cermin
+- Pilih satu gambar sebagai acuan.
+- Putar gambar lain dalam bayangan sampai bagian terpanjangnya searah dengan acuan.
+- Periksa ciri kecil (misalnya titik atau ujung yang runcing). Kalau ciri itu ada di sisi yang berlawanan, gambar itu bayangan cermin.
+
+> **Ingat:** soal ketidaksamaan meminta yang **berbeda**, bukan yang paling aneh tampilannya. Gambar yang diputar 45° terlihat beda, tetapi bisa saja masih bangun yang sama.
+@soal

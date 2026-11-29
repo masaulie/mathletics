@@ -1,0 +1,186 @@
+@slug tiu-silogisme
+@subtes TIU
+@kelompok Verbal
+@judul Silogisme
+@ringkas Menarik kesimpulan yang pasti benar dari dua atau lebih premis: semua, sebagian, tidak ada, jika-maka, dan atau.
+@urut 2
+@materi
+## Prinsip emas
+Kesimpulan silogisme harus **pasti benar berdasarkan premis**, bukan "kemungkinan benar" atau "benar menurut pengetahuan umum". Kalau premisnya bilang "semua kucing bisa terbang", ya terima saja di dalam soal.
+
+## Pola kuantor
+| Premis 1 | Premis 2 | Kesimpulan |
+|---|---|---|
+| Semua A adalah B | Semua B adalah C | Semua A adalah C |
+| Semua A adalah B | Sebagian C adalah A | Sebagian C adalah B |
+| Semua A adalah B | Tidak ada B yang C | Tidak ada A yang C |
+| Tidak ada A yang B | Semua C adalah A | Tidak ada C yang B |
+| Semua A adalah B | Sebagian B adalah C | **Tidak dapat disimpulkan** hubungan A dan C |
+| Sebagian A adalah B | Sebagian B adalah C | **Tidak dapat disimpulkan** |
+
+Gambar diagram Venn kecil di kertas buram kalau ragu. "Semua A adalah B" berarti lingkaran A ada di dalam lingkaran B.
+
+## Pola jika-maka (implikasi)
+| Nama | Premis | Kesimpulan |
+|---|---|---|
+| Modus ponens | Jika P maka Q. P terjadi. | Q |
+| Modus tollens | Jika P maka Q. Q tidak terjadi. | P tidak terjadi |
+| Silogisme | Jika P maka Q. Jika Q maka R. | Jika P maka R |
+| Disjungsi | P atau Q. Bukan P. | Q |
+
+**Jebakan klasik:**
+- "Jika P maka Q. Q terjadi" **tidak** berarti P terjadi (Q bisa terjadi karena sebab lain).
+- "Jika P maka Q. P tidak terjadi" **tidak** berarti Q tidak terjadi.
+
+## Ekuivalensi dan ingkaran
+- **Kontraposisi**: "Jika P maka Q" setara dengan "Jika bukan Q maka bukan P".
+- "Jika P maka Q" juga setara dengan "Bukan P atau Q".
+- Ingkaran "Semua A adalah B" adalah "**Ada (sebagian) A yang bukan B**".
+- Ingkaran "Ada A yang B" adalah "**Tidak ada A yang B**" atau "Semua A bukan B".
+- Ingkaran "P dan Q" adalah "Bukan P atau bukan Q".
+
+> **Trik:** tulis premis dengan simbol singkat (P, Q) dulu, baru cocokkan dengan pola di tabel. Jangan terkecoh isi kalimat yang terdengar masuk akal.
+@soal
+?! Semua pegawai Dinas X wajib mengikuti apel pagi. Sebagian pegawai yang wajib mengikuti apel pagi berasal dari luar kota. Simpulan yang tepat adalah ...
+- Semua pegawai Dinas X berasal dari luar kota
+- Sebagian pegawai Dinas X berasal dari luar kota
+- Tidak ada pegawai Dinas X yang berasal dari luar kota
+- Semua pegawai dari luar kota adalah pegawai Dinas X
+- Tidak dapat ditarik simpulan yang pasti tentang asal pegawai Dinas X *
+= Premis berbentuk "Semua A adalah B, sebagian B adalah C". Yang berasal dari luar kota bisa saja pegawai dinas lain yang juga wajib apel, jadi hubungan A (pegawai Dinas X) dengan C (dari luar kota) tidak dapat disimpulkan.
+
+?! Jika hujan turun, jalan di depan kantor tergenang. Hari ini jalan di depan kantor tidak tergenang. Simpulan yang tepat adalah ...
+- Hari ini hujan turun
+- Hari ini hujan tidak turun *
+- Hari ini hujan turun sebentar
+- Jalan tergenang bukan karena hujan
+- Tidak dapat disimpulkan apa pun
+= Ini modus tollens: jika P maka Q, dan Q tidak terjadi, maka P tidak terjadi. Karena jalan tidak tergenang, hujan tidak turun.
+
+? Semua peserta pelatihan mendapat sertifikat. Rani adalah peserta pelatihan. Simpulan yang tepat adalah ...
+- Rani mungkin mendapat sertifikat
+- Rani mendapat sertifikat *
+- Rani tidak mendapat sertifikat
+- Sebagian peserta tidak mendapat sertifikat
+- Hanya Rani yang mendapat sertifikat
+= Semua peserta mendapat sertifikat, dan Rani termasuk peserta. Kesimpulannya pasti: Rani mendapat sertifikat, bukan sekadar mungkin.
+
+? Semua ASN harus berintegritas. Semua orang yang berintegritas menolak gratifikasi. Simpulan yang tepat adalah ...
+- Semua yang menolak gratifikasi adalah ASN
+- Semua ASN menolak gratifikasi *
+- Sebagian ASN menerima gratifikasi
+- Sebagian orang berintegritas bukan ASN
+- Tidak ada ASN yang menolak gratifikasi
+= Polanya semua A adalah B, semua B adalah C, maka semua A adalah C. Jadi semua ASN menolak gratifikasi. Kebalikannya (semua yang menolak adalah ASN) tidak bisa disimpulkan.
+
+? Jika Andi lulus SKD, ia mengikuti SKB. Jika Andi mengikuti SKB, ia berangkat ke Jakarta. Simpulan yang tepat adalah ...
+- Jika Andi berangkat ke Jakarta, ia lulus SKD
+- Jika Andi tidak lulus SKD, ia tidak berangkat ke Jakarta
+- Jika Andi lulus SKD, ia berangkat ke Jakarta *
+- Andi lulus SKD dan berangkat ke Jakarta
+- Andi tidak berangkat ke Jakarta
+= Silogisme hipotetik: jika P maka Q, jika Q maka R, sehingga jika P maka R. Opsi lain membalik arah implikasi atau menyimpulkan fakta yang tidak diketahui.
+
+? Tidak ada pegawai yang terlambat mendapat tunjangan kehadiran penuh. Sebagian pegawai bagian keuangan terlambat. Simpulan yang tepat adalah ...
+- Semua pegawai bagian keuangan tidak mendapat tunjangan kehadiran penuh
+- Sebagian pegawai bagian keuangan tidak mendapat tunjangan kehadiran penuh *
+- Semua pegawai bagian keuangan mendapat tunjangan kehadiran penuh
+- Tidak ada pegawai bagian keuangan yang terlambat
+- Sebagian pegawai yang mendapat tunjangan penuh terlambat
+= Pegawai keuangan yang terlambat pasti tidak mendapat tunjangan penuh. Karena yang terlambat hanya sebagian, simpulan yang pasti adalah sebagian pegawai keuangan tidak mendapat tunjangan penuh.
+
+? Rapat dilaksanakan di aula atau di ruang rapat utama. Ternyata rapat tidak dilaksanakan di aula. Simpulan yang tepat adalah ...
+- Rapat ditunda
+- Rapat dilaksanakan di ruang rapat utama *
+- Rapat dilaksanakan di aula dan ruang rapat utama
+- Rapat dilaksanakan secara daring
+- Tidak dapat disimpulkan
+= Silogisme disjungtif: P atau Q, bukan P, maka Q. Rapat dilaksanakan di ruang rapat utama.
+
+? Jika seseorang rajin berlatih soal, nilai tryoutnya meningkat. Nilai tryout Budi meningkat. Simpulan yang tepat adalah ...
+- Budi rajin berlatih soal
+- Budi tidak rajin berlatih soal
+- Budi pasti lulus SKD
+- Belum dapat dipastikan apakah Budi rajin berlatih soal *
+- Semua yang nilainya meningkat rajin berlatih
+= Ini jebakan affirming the consequent. Nilai Budi bisa meningkat karena sebab lain. Dari "jika P maka Q" dan "Q", kita tidak bisa memastikan P.
+
+? Ingkaran dari pernyataan "Semua peserta hadir tepat waktu" adalah ...
+- Semua peserta tidak hadir tepat waktu
+- Tidak ada peserta yang hadir tepat waktu
+- Ada peserta yang tidak hadir tepat waktu *
+- Sebagian peserta hadir tepat waktu
+- Semua peserta hadir terlambat
+= Ingkaran "semua A adalah B" adalah "ada (sebagian) A yang bukan B". Cukup satu peserta yang tidak tepat waktu untuk membuat pernyataan awal salah.
+
+? Pernyataan yang setara dengan "Jika dokumen lengkap, maka pendaftaran diterima" adalah ...
+- Jika pendaftaran diterima, maka dokumen lengkap
+- Jika dokumen tidak lengkap, maka pendaftaran tidak diterima
+- Jika pendaftaran tidak diterima, maka dokumen tidak lengkap *
+- Dokumen lengkap dan pendaftaran diterima
+- Dokumen tidak lengkap atau pendaftaran tidak diterima
+= Kontraposisi "jika P maka Q" adalah "jika bukan Q maka bukan P". Konvers dan invers (dua opsi pertama) tidak setara dengan pernyataan asal.
+
+? Semua buah yang dijual di pasar itu segar. Sebagian buah impor dijual di pasar itu. Simpulan yang tepat adalah ...
+- Semua buah impor segar
+- Sebagian buah impor segar *
+- Semua buah segar adalah buah impor
+- Tidak ada buah impor yang segar
+- Sebagian buah di pasar itu tidak segar
+= Polanya semua A adalah B, sebagian C adalah A, maka sebagian C adalah B. Buah impor yang dijual di pasar itu pasti segar, jadi sebagian buah impor segar.
+
+? Jika listrik padam, genset kantor menyala. Jika genset menyala, ruang server tetap berfungsi. Ruang server tidak berfungsi. Simpulan yang tepat adalah ...
+- Listrik padam
+- Listrik tidak padam *
+- Genset menyala
+- Genset rusak dan listrik padam
+- Tidak dapat disimpulkan
+= Dari dua premis pertama: jika listrik padam maka ruang server berfungsi. Ruang server tidak berfungsi, jadi dengan modus tollens listrik tidak padam.
+
+? Tidak ada mamalia yang bertelur kecuali monotremata. Kucing adalah mamalia dan bukan monotremata. Simpulan yang tepat adalah ...
+- Kucing bertelur
+- Kucing tidak bertelur *
+- Kucing termasuk monotremata
+- Sebagian kucing bertelur
+- Tidak dapat disimpulkan
+= Premis menyatakan mamalia yang bukan monotremata tidak bertelur. Kucing termasuk mamalia bukan monotremata, sehingga kucing tidak bertelur.
+
+? Semua anggota tim A menguasai Excel. Sebagian yang menguasai Excel juga menguasai Python. Simpulan yang pasti benar adalah ...
+- Semua anggota tim A menguasai Python
+- Sebagian anggota tim A menguasai Python
+- Tidak ada anggota tim A yang menguasai Python
+- Semua yang menguasai Python adalah anggota tim A
+- Tidak dapat dipastikan apakah anggota tim A menguasai Python *
+= Yang menguasai Python bisa jadi orang di luar tim A. Polanya semua A adalah B, sebagian B adalah C, sehingga hubungan A dan C tidak dapat dipastikan.
+
+? Jika target kinerja tercapai, pegawai mendapat bonus. Pegawai tidak mendapat bonus atau ia dipromosikan. Raka mencapai target kinerja. Simpulan yang tepat adalah ...
+- Raka tidak mendapat bonus
+- Raka mendapat bonus tetapi tidak dipromosikan
+- Raka dipromosikan *
+- Raka tidak dipromosikan
+- Tidak dapat disimpulkan
+= Raka mencapai target, maka ia mendapat bonus (modus ponens). Premis kedua: tidak mendapat bonus atau dipromosikan. Karena "tidak mendapat bonus" salah, maka Raka dipromosikan.
+
+? Ingkaran dari "Ada pegawai yang bekerja dari rumah" adalah ...
+- Ada pegawai yang tidak bekerja dari rumah
+- Semua pegawai bekerja dari rumah
+- Tidak ada pegawai yang bekerja dari rumah *
+- Sebagian pegawai bekerja dari kantor
+- Semua pegawai bekerja dari kantor dan rumah
+= Ingkaran "ada A yang B" adalah "tidak ada A yang B" (semua A bukan B).
+
+? Semua kendaraan dinas wajib uji emisi. Mobil di garasi itu tidak wajib uji emisi. Simpulan yang tepat adalah ...
+- Mobil itu kendaraan dinas
+- Mobil itu bukan kendaraan dinas *
+- Mobil itu belum diuji emisi
+- Sebagian kendaraan dinas tidak wajib uji emisi
+- Tidak dapat disimpulkan
+= Semua kendaraan dinas wajib uji emisi. Jika sebuah mobil tidak wajib, ia pasti bukan kendaraan dinas (bentuk kontraposisi).
+
+? Ingkaran dari "Ani rajin dan Budi disiplin" adalah ...
+- Ani tidak rajin dan Budi tidak disiplin
+- Ani tidak rajin atau Budi tidak disiplin *
+- Ani rajin atau Budi disiplin
+- Ani rajin dan Budi tidak disiplin
+- Jika Ani rajin, maka Budi disiplin
+= Ingkaran "P dan Q" adalah "bukan P atau bukan Q" (hukum De Morgan). Cukup salah satu tidak terpenuhi agar pernyataan awal salah.

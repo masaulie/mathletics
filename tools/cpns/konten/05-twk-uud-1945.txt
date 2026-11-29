@@ -1,0 +1,184 @@
+@slug twk-uud-1945
+@subtes TWK
+@kelompok Pilar negara
+@judul UUD 1945
+@ringkas Isi Pembukaan, empat kali amandemen, pasal-pasal yang paling sering keluar, dan kewenangan lembaga negara.
+@urut 5
+@materi
+## Struktur singkat
+UUD Negara Republik Indonesia Tahun 1945 terdiri atas **Pembukaan** (4 alinea) dan **pasal-pasal**. Setelah empat kali amandemen, isinya 21 bab, 73 pasal, 170 ayat, 3 pasal Aturan Peralihan, dan 2 pasal Aturan Tambahan. Penjelasan UUD tidak lagi menjadi bagian dari UUD.
+
+## Makna empat alinea Pembukaan
+1. Kemerdekaan adalah hak segala bangsa, penjajahan harus dihapuskan.
+2. Perjuangan pergerakan kemerdekaan telah sampai pada saat yang berbahagia.
+3. Kemerdekaan adalah **atas berkat rahmat Allah Yang Maha Kuasa** dan keinginan luhur bangsa.
+4. Memuat **tujuan negara** dan **dasar negara (Pancasila)**. Tujuan negara: melindungi segenap bangsa dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.
+
+## Empat kali amandemen
+| Amandemen | Tanggal |
+|---|---|
+| Pertama | 19 Oktober 1999 |
+| Kedua | 18 Agustus 2000 |
+| Ketiga | 9 November 2001 |
+| Keempat | 10 Agustus 2002 |
+
+Kesepakatan dasar amandemen: tidak mengubah Pembukaan, tetap mempertahankan NKRI, mempertegas sistem presidensial, Penjelasan ditiadakan dan hal normatifnya dimasukkan ke pasal, serta perubahan dilakukan dengan cara adendum.
+
+## Pasal yang paling sering keluar
+| Pasal | Isi pokok |
+|---|---|
+| 1 ayat (1) | Negara Indonesia adalah negara kesatuan berbentuk republik |
+| 1 ayat (2) | Kedaulatan di tangan rakyat dan dilaksanakan menurut UUD |
+| 1 ayat (3) | Negara Indonesia adalah negara hukum |
+| 2 ayat (1) | MPR terdiri atas anggota DPR dan anggota DPD yang dipilih melalui pemilu |
+| 3 ayat (1) | MPR berwenang mengubah dan menetapkan UUD |
+| 4 ayat (1) | Presiden memegang kekuasaan pemerintahan |
+| 6A ayat (1) | Presiden dan Wakil Presiden dipilih satu pasangan secara langsung oleh rakyat |
+| 7 | Masa jabatan 5 tahun, dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan |
+| 20 ayat (1) | DPR memegang kekuasaan membentuk undang-undang |
+| 22 | Presiden dapat menetapkan Perppu dalam hal ihwal kegentingan yang memaksa |
+| 22E ayat (1) | Pemilu luber dan jurdil setiap lima tahun sekali |
+| 23E | BPK memeriksa pengelolaan dan tanggung jawab keuangan negara |
+| 24A | MA mengadili tingkat kasasi dan menguji peraturan di bawah UU terhadap UU |
+| 24B | Komisi Yudisial mengusulkan pengangkatan hakim agung |
+| 24C | MK menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, pembubaran partai politik, dan perselisihan hasil pemilu |
+| 27 ayat (1) | Kesamaan kedudukan di dalam hukum dan pemerintahan |
+| 28A – 28J | Hak asasi manusia |
+| 29 ayat (2) | Negara menjamin kemerdekaan memeluk agama dan beribadat |
+| 31 ayat (4) | Anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD |
+| 33 ayat (3) | Bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat |
+| 34 ayat (1) | Fakir miskin dan anak terlantar dipelihara oleh negara |
+| 37 ayat (5) | Bentuk NKRI tidak dapat dilakukan perubahan |
+
+## HAM yang tidak dapat dikurangi
+Pasal 28I ayat (1) menyebut hak yang **tidak dapat dikurangi dalam keadaan apa pun**: hak hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut. Pembatasan HAM lainnya hanya boleh dengan undang-undang (Pasal 28J ayat 2).
+
+> **Trik menghafal:** kelompokkan pasal menurut tema. 1 sampai 3 = bentuk negara dan MPR, 4 sampai 17 = presiden dan kementerian, 18 = pemda, 19 sampai 22B = DPR, 22C sampai 22D = DPD, 22E = pemilu, 23 = keuangan, 24 = kekuasaan kehakiman, 26 sampai 28J = warga negara dan HAM, 29 = agama, 30 = pertahanan, 31 sampai 32 = pendidikan dan kebudayaan, 33 sampai 34 = ekonomi dan kesejahteraan, 35 sampai 36C = simbol negara, 37 = perubahan UUD.
+@soal
+?! Ketentuan bahwa Negara Indonesia adalah negara hukum tercantum dalam UUD 1945 ...
+- Pasal 1 ayat (1)
+- Pasal 1 ayat (2)
+- Pasal 1 ayat (3) *
+- Pasal 27 ayat (1)
+- Pasal 28D ayat (1)
+= Pasal 1 ayat (3) menyatakan Negara Indonesia adalah negara hukum. Ayat (1) tentang bentuk negara kesatuan berbentuk republik, ayat (2) tentang kedaulatan rakyat.
+
+?! Lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar adalah ...
+- Mahkamah Agung
+- Mahkamah Konstitusi *
+- Komisi Yudisial
+- Majelis Permusyawaratan Rakyat
+- Dewan Perwakilan Rakyat
+= Pasal 24C ayat (1) memberi MK wewenang menguji UU terhadap UUD. MA menguji peraturan di bawah UU terhadap UU.
+
+? Tujuan negara Indonesia tercantum dalam Pembukaan UUD 1945 alinea ...
+- Pertama
+- Kedua
+- Ketiga
+- Keempat *
+- Kelima
+= Alinea keempat memuat tujuan negara (melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, ikut melaksanakan ketertiban dunia) sekaligus dasar negara Pancasila.
+
+? Amandemen keempat UUD 1945 disahkan pada tanggal ...
+- 19 Oktober 1999
+- 18 Agustus 2000
+- 9 November 2001
+- 10 Agustus 2002 *
+- 17 Agustus 2003
+= Urutan amandemen: pertama 19 Oktober 1999, kedua 18 Agustus 2000, ketiga 9 November 2001, keempat 10 Agustus 2002.
+
+? Menurut Pasal 7 UUD 1945, Presiden dan Wakil Presiden memegang jabatan selama ...
+- Lima tahun dan dapat dipilih kembali tanpa batas
+- Lima tahun dan sesudahnya dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan *
+- Empat tahun dan dapat dipilih kembali dua kali
+- Lima tahun dan tidak dapat dipilih kembali
+- Tujuh tahun untuk satu kali masa jabatan
+= Pasal 7 hasil amandemen membatasi masa jabatan presiden dan wakil presiden: lima tahun, dan hanya dapat dipilih kembali untuk satu kali masa jabatan berikutnya.
+
+? Anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD diatur dalam ...
+- Pasal 28C ayat (1)
+- Pasal 31 ayat (1)
+- Pasal 31 ayat (4) *
+- Pasal 32 ayat (1)
+- Pasal 33 ayat (4)
+= Pasal 31 ayat (4) mewajibkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD.
+
+? Kekuasaan membentuk undang-undang menurut UUD 1945 dipegang oleh ...
+- Presiden
+- Dewan Perwakilan Rakyat *
+- Majelis Permusyawaratan Rakyat
+- Dewan Perwakilan Daerah
+- Mahkamah Konstitusi
+= Pasal 20 ayat (1): DPR memegang kekuasaan membentuk undang-undang. Presiden berhak mengajukan RUU (Pasal 5 ayat 1), dan setiap RUU dibahas bersama DPR dan Presiden.
+
+? Hak berikut yang termasuk hak asasi yang tidak dapat dikurangi dalam keadaan apa pun menurut Pasal 28I ayat (1) UUD 1945 adalah ...
+- Hak mendapat pekerjaan
+- Hak beragama *
+- Hak berserikat dan berkumpul
+- Hak memperoleh pendidikan
+- Hak memiliki hak milik pribadi
+= Pasal 28I ayat (1) menyebut hak hidup, hak tidak disiksa, kemerdekaan pikiran dan hati nurani, hak beragama, hak tidak diperbudak, hak diakui di hadapan hukum, dan hak tidak dituntut berdasarkan hukum yang berlaku surut.
+
+? Ketentuan dalam UUD 1945 yang tidak dapat dilakukan perubahan menurut Pasal 37 ayat (5) adalah ...
+- Pembukaan UUD 1945
+- Masa jabatan presiden
+- Bentuk Negara Kesatuan Republik Indonesia *
+- Jumlah anggota MPR
+- Sistem pemilihan umum
+= Pasal 37 ayat (5) menegaskan khusus mengenai bentuk NKRI tidak dapat dilakukan perubahan. Pembukaan tidak diubah karena kesepakatan politik MPR, bukan karena bunyi pasal ini.
+
+? Lembaga negara yang bertugas memeriksa pengelolaan dan tanggung jawab tentang keuangan negara adalah ...
+- Komisi Pemberantasan Korupsi
+- Badan Pemeriksa Keuangan *
+- Kementerian Keuangan
+- Badan Pengawasan Keuangan dan Pembangunan
+- Bank Indonesia
+= Pasal 23E ayat (1): untuk memeriksa pengelolaan dan tanggung jawab tentang keuangan negara diadakan satu Badan Pemeriksa Keuangan yang bebas dan mandiri.
+
+? Majelis Permusyawaratan Rakyat menurut Pasal 2 ayat (1) UUD 1945 terdiri atas ...
+- Anggota DPR dan utusan golongan
+- Anggota DPR dan anggota DPD yang dipilih melalui pemilihan umum *
+- Anggota DPR, DPD, dan DPRD
+- Anggota DPD dan utusan daerah
+- Anggota DPR dan perwakilan TNI/Polri
+= Setelah amandemen, MPR terdiri atas anggota DPR dan anggota DPD yang dipilih melalui pemilu. Utusan golongan dan utusan daerah sudah tidak ada.
+
+? Presiden dapat menetapkan peraturan pemerintah sebagai pengganti undang-undang (Perppu) apabila ...
+- DPR sedang reses
+- Terjadi hal ihwal kegentingan yang memaksa *
+- Diminta oleh Mahkamah Konstitusi
+- Undang-undang terlalu lama dibahas
+- Presiden baru dilantik
+= Pasal 22 ayat (1): dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Perppu. Perppu harus mendapat persetujuan DPR pada persidangan berikutnya.
+
+? Komisi Yudisial memiliki wewenang ...
+- Menguji undang-undang terhadap UUD
+- Mengusulkan pengangkatan hakim agung *
+- Mengadili perkara pada tingkat kasasi
+- Memutus perselisihan hasil pemilu
+- Memeriksa keuangan negara
+= Pasal 24B ayat (1): KY bersifat mandiri, berwenang mengusulkan pengangkatan hakim agung dan menjaga kehormatan, keluhuran martabat, serta perilaku hakim.
+
+? Pernyataan bahwa kemerdekaan Indonesia dicapai "atas berkat rahmat Allah Yang Maha Kuasa" terdapat dalam Pembukaan UUD 1945 alinea ...
+- Pertama
+- Kedua
+- Ketiga *
+- Keempat
+- Penutup
+= Alinea ketiga memuat pengakuan religius bahwa kemerdekaan dicapai atas berkat rahmat Allah Yang Maha Kuasa dan didorong keinginan luhur bangsa.
+
+? Pemilihan umum menurut Pasal 22E ayat (1) UUD 1945 dilaksanakan secara ...
+- Langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali *
+- Langsung, umum, bebas, terbuka, jujur, dan adil setiap lima tahun sekali
+- Tidak langsung melalui MPR setiap lima tahun sekali
+- Langsung, umum, bebas, rahasia setiap empat tahun sekali
+- Bertingkat melalui DPRD setiap lima tahun sekali
+= Pasal 22E ayat (1) menegaskan asas pemilu luber dan jurdil (langsung, umum, bebas, rahasia, jujur, adil) yang dilaksanakan setiap lima tahun sekali.
+
+? Pasal 33 ayat (3) UUD 1945 menyatakan bahwa bumi, air, dan kekayaan alam yang terkandung di dalamnya ...
+- Dimiliki sepenuhnya oleh pemerintah daerah
+- Dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat *
+- Dapat dimiliki bebas oleh perorangan
+- Diserahkan pengelolaannya kepada swasta
+- Dikelola bersama negara lain
+= Pasal 33 ayat (3) menjadi dasar pengelolaan sumber daya alam: dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.

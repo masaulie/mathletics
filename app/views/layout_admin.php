@@ -9,6 +9,10 @@ $menu = [
   ['/admin/paket', 'Paket', 'box'], ['/admin/pertemuan', 'Materi', 'book'], ['/admin/soal', 'Bank soal', 'list'],
   ['/admin/tes', 'Tes', 'test'], ['/admin/tunggu', 'Daftar tunggu', 'clock'], ['/admin/pengaturan', 'Pengaturan', 'gear'],
 ];
+$menu2 = ['CPNS', [
+  ['/admin/cpns', 'Ringkasan CPNS', 'star'], ['/admin/cpns/peserta', 'Peserta CPNS', 'users'], ['/admin/cpns/tryout', 'Tryout CPNS', 'test'],
+  ['/admin/cpns/soal', 'Bank soal CPNS', 'list'], ['/admin/cpns/bab', 'Materi CPNS', 'book'],
+]];
 ?>
 <body class="shell-b">
 <?php require __DIR__ . '/_bg.php'; ?>

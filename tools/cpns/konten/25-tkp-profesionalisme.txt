@@ -1,0 +1,149 @@
+@slug tkp-profesionalisme
+@subtes TKP
+@kelompok
+@judul Profesionalisme
+@ringkas Bekerja dengan kompeten, tuntas, dan bertanggung jawab: mengelola tugas, menerima kritik, dan terus mengembangkan diri.
+@urut 5
+@materi
+## Apa yang dinilai
+Profesionalisme adalah kemampuan **melaksanakan tugas dengan kompeten, tuntas, tepat waktu, dan sesuai standar**, sambil terus mengembangkan diri. Nilai **Kompeten** dan **Akuntabel** dalam BerAKHLAK menjadi acuannya: meningkatkan kompetensi diri, membantu orang lain belajar, dan melaksanakan tugas dengan kualitas terbaik.
+
+## Indikator sikap ideal
+- Menyelesaikan tugas tepat waktu dengan kualitas terbaik.
+- Mengutamakan kepentingan organisasi di atas kepentingan pribadi saat bertugas.
+- Mampu mengelola prioritas saat tugas menumpuk.
+- Menerima kritik sebagai bahan perbaikan.
+- Mau belajar hal baru dan mengembangkan kompetensi.
+- Bertanggung jawab atas kesalahan, tidak menyalahkan orang lain.
+- Tetap tenang dan efektif di bawah tekanan.
+
+## Tangga nilai jawaban
+| Nilai | Ciri jawaban |
+|---|---|
+| 5 | Tuntas, berkualitas, inisiatif, dan bertanggung jawab penuh |
+| 4 | Menyelesaikan dengan baik, tetapi kurang inisiatif |
+| 3 | Menyelesaikan sesuai standar minimal |
+| 2 | Menunda, mengandalkan orang lain, atau mencari alasan |
+| 1 | Menolak, melalaikan, atau melempar kesalahan |
+
+> **Pola soal tugas menumpuk:** jawaban terbaik biasanya menyusun prioritas berdasarkan urgensi dan dampak, mengomunikasikannya kepada atasan, lalu mengerjakannya, bukan lembur diam-diam tanpa koordinasi atau menolak tugas baru.
+@soal
+?! Atasan memberi tugas mendesak, padahal Anda masih mengerjakan tugas lain yang tenggatnya juga dekat. Anda ...
+- [5] Menyusun prioritas berdasarkan urgensi, mengomunikasikannya kepada atasan, lalu menyelesaikan keduanya sesuai kesepakatan
+- [4] Mengerjakan tugas mendesak lebih dulu lalu melanjutkan tugas sebelumnya
+- [3] Mengerjakan keduanya bergantian semampunya
+- [2] Meminta rekan mengerjakan salah satu tugas tanpa sepengetahuan atasan
+- [1] Menolak tugas baru karena masih sibuk
+= Profesional berarti mengelola prioritas dan berkomunikasi terbuka sehingga hasil kedua tugas tetap terjaga.
+
+?! Hasil kerja Anda dikritik atasan di depan rekan-rekan karena ada data yang keliru. Sikap Anda ...
+- [5] Menerima kritik dengan terbuka, segera memperbaiki data, dan mengevaluasi cara kerja agar tidak terulang
+- [4] Memperbaiki data sesuai arahan atasan
+- [3] Menjelaskan penyebab kekeliruan kepada atasan
+- [2] Merasa malu dan menghindari atasan beberapa hari
+- [1] Membela diri dengan menyalahkan rekan yang memberi data
+= Kritik adalah bahan perbaikan. Memperbaiki sekaligus mengevaluasi cara kerja menunjukkan tanggung jawab dan kedewasaan profesional.
+
+? Anda ditawari mengikuti pelatihan yang akan meningkatkan kompetensi, tetapi harus belajar di luar jam kerja. Anda ...
+- [5] Mengikutinya dengan serius dan membagikan ilmunya kepada tim
+- [4] Mengikutinya sesuai jadwal
+- [3] Mengikutinya bila tidak mengganggu waktu pribadi
+- [2] Mengikutinya hanya bila ada tunjangan
+- [1] Menolak karena di luar jam kerja
+= Pengembangan kompetensi adalah bagian dari profesionalisme. Membagikan ilmu membuat manfaatnya dirasakan organisasi.
+
+? Pekerjaan Anda sudah selesai lebih cepat dari jadwal, sementara rekan satu tim masih kewalahan. Anda ...
+- [5] Menawarkan bantuan kepada rekan agar target tim tercapai
+- [4] Memeriksa ulang hasil kerja Anda agar lebih sempurna
+- [3] Melaporkan kepada atasan bahwa pekerjaan Anda sudah selesai
+- [2] Menggunakan sisa waktu untuk urusan pribadi
+- [1] Pulang lebih awal
+= Target organisasi adalah target bersama. Membantu rekan menunjukkan profesionalisme dan semangat tim.
+
+? Anda menyadari ada kesalahan pada laporan yang sudah Anda serahkan kepada atasan. Anda ...
+- [5] Segera memberi tahu atasan, menyerahkan laporan yang sudah diperbaiki, dan menjelaskan perbaikannya
+- [4] Memperbaiki laporan dan mengirim ulang kepada atasan
+- [3] Menunggu atasan menemukan kesalahannya lalu memperbaiki
+- [2] Memperbaiki salinan laporan Anda saja
+- [1] Membiarkan karena laporan sudah diserahkan
+= Profesional berani mengakui kesalahan sejak awal dan bertanggung jawab memperbaikinya sebelum berdampak lebih jauh.
+
+? Anda diberi tugas yang belum pernah Anda kerjakan dan tidak sepenuhnya Anda pahami. Anda ...
+- [5] Mempelajari referensi, bertanya kepada yang berpengalaman, lalu mengerjakannya dengan sungguh-sungguh
+- [4] Bertanya kepada atasan tentang hal yang belum jelas
+- [3] Mengerjakan sebisanya berdasarkan pemahaman Anda
+- [2] Meminta tugas itu dialihkan ke rekan yang lebih paham
+- [1] Menunda sampai ada yang mengajari
+= Tugas baru adalah kesempatan berkembang. Belajar aktif dan bertanya kepada yang berpengalaman menghasilkan kerja yang berkualitas.
+
+? Rekan satu tim sering terlambat menyerahkan bagian pekerjaannya sehingga hasil tim tertunda. Anda ...
+- [5] Membicarakannya langsung untuk mencari penyebab dan menyepakati jadwal kerja bersama
+- [4] Mengingatkannya beberapa hari sebelum tenggat
+- [3] Mengerjakan bagiannya agar tim tidak terlambat
+- [2] Melaporkannya kepada atasan tanpa membicarakannya dulu
+- [1] Membiarkan karena itu tanggung jawabnya
+= Menyelesaikan masalah di akarnya melalui komunikasi lebih efektif daripada menutupinya atau langsung melapor.
+
+? Anda bekerja di bawah tenggat yang sangat ketat dan tekanan tinggi. Sikap Anda ...
+- [5] Tetap tenang, memecah pekerjaan menjadi tahapan, dan fokus menyelesaikan satu per satu
+- [4] Bekerja lembur agar pekerjaan selesai
+- [3] Mengerjakan bagian termudah dulu
+- [2] Meminta perpanjangan tenggat
+- [1] Mengeluh kepada rekan sepanjang hari
+= Ketenangan dan perencanaan membuat pekerjaan di bawah tekanan tetap berkualitas. Lembur tanpa rencana belum tentu efektif.
+
+? Atasan memberi target kinerja yang menurut Anda terlalu tinggi. Anda ...
+- [5] Mendiskusikan target dengan atasan berdasarkan data, lalu berkomitmen mencapainya dengan strategi yang jelas
+- [4] Menerima target dan berusaha sekuat tenaga
+- [3] Menerima target tanpa banyak bertanya
+- [2] Mengeluhkan target kepada rekan
+- [1] Menolak target tersebut
+= Target yang tinggi sebaiknya didiskusikan secara rasional lalu dijalankan dengan rencana. Ini sikap profesional yang realistis dan berkomitmen.
+
+? Anda ditugaskan di bagian yang tidak sesuai dengan latar belakang pendidikan Anda. Sikap Anda ...
+- [5] Menerima penugasan, mempelajari bidang baru dengan cepat, dan memberikan kinerja terbaik
+- [4] Menerima penugasan sambil mencari kesempatan pindah ke bidang yang sesuai
+- [3] Menerima penugasan dan bekerja sesuai arahan
+- [2] Mengajukan keberatan berulang kali kepada atasan
+- [1] Bekerja seadanya karena bukan bidang Anda
+= ASN siap ditempatkan sesuai kebutuhan organisasi. Profesional berarti cepat belajar dan memberi hasil terbaik di mana pun ditugaskan.
+
+? Seorang rekan kerja yang juga teman dekat meminta Anda menutupi ketidakhadirannya dalam laporan absensi. Anda ...
+- [5] Menolak dengan baik dan menyarankannya mengurus izin sesuai prosedur
+- [4] Menolak permintaannya
+- [3] Menanyakan alasannya terlebih dahulu
+- [2] Menutupinya sekali ini saja
+- [1] Menutupinya karena ia teman dekat
+= Profesionalisme menuntut objektivitas, bahkan terhadap teman dekat. Menyarankan prosedur yang benar tetap membantu tanpa melanggar aturan.
+
+? Anda menemukan cara kerja yang lebih efisien dari prosedur yang biasa dipakai tim. Anda ...
+- [5] Menguji cara itu, lalu mengusulkannya kepada tim dan atasan dengan data hasil uji
+- [4] Mengusulkan cara itu dalam rapat tim
+- [3] Menerapkannya pada pekerjaan Anda sendiri
+- [2] Menyimpannya agar Anda terlihat paling cepat
+- [1] Tetap mengikuti prosedur lama tanpa berkata apa-apa
+= Inovasi yang teruji dan dibagikan meningkatkan kinerja seluruh tim, bukan hanya diri sendiri.
+
+? Pada akhir jam kerja, pekerjaan penting Anda tinggal sedikit lagi selesai, dan hasilnya dibutuhkan besok pagi. Anda ...
+- [5] Menyelesaikannya hari itu juga agar besok pagi siap digunakan
+- [4] Datang lebih pagi besok untuk menyelesaikannya
+- [3] Membawanya pulang untuk dikerjakan bila sempat
+- [2] Menyelesaikannya besok sesempatnya
+- [1] Meninggalkannya karena jam kerja sudah habis
+= Bertanggung jawab atas hasil kerja berarti memastikan pekerjaan siap tepat waktu ketika dibutuhkan.
+
+? Anda dipromosikan memimpin tim yang beberapa anggotanya lebih senior. Langkah pertama Anda ...
+- [5] Membangun komunikasi dengan setiap anggota, menghargai pengalaman mereka, dan menyepakati tujuan bersama
+- [4] Mengadakan rapat untuk menyampaikan rencana kerja
+- [3] Menjalankan kebijakan pemimpin sebelumnya
+- [2] Menunjukkan wewenang agar dihormati anggota senior
+- [1] Menghindari berinteraksi dengan anggota senior
+= Kepemimpinan profesional dimulai dengan membangun kepercayaan dan menghargai pengalaman anggota, bukan menunjukkan kekuasaan.
+
+? Hasil evaluasi kinerja Anda tahun ini kurang baik di satu aspek. Anda ...
+- [5] Meminta umpan balik rinci, menyusun rencana perbaikan, dan memantau kemajuannya
+- [4] Berusaha memperbaiki aspek tersebut tahun depan
+- [3] Menerima hasil evaluasi apa adanya
+- [2] Membandingkan hasil Anda dengan rekan yang nilainya lebih rendah
+- [1] Menganggap penilaian itu tidak adil
+= Evaluasi adalah peta perbaikan. Meminta umpan balik dan menyusun rencana konkret menunjukkan komitmen pengembangan diri.

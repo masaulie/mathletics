@@ -1,0 +1,155 @@
+@slug tkp-pelayanan-publik
+@subtes TKP
+@kelompok
+@judul Pelayanan publik
+@ringkas Sikap melayani masyarakat dengan ramah, cepat, adil, dan sesuai aturan, termasuk saat menghadapi warga yang marah.
+@urut 1
+@materi
+## Cara kerja nilai TKP
+Di TKP tidak ada jawaban salah. Setiap opsi punya nilai **1 sampai 5**, dan kamu mencari yang bernilai 5: sikap paling ideal untuk seorang ASN. Dengan 45 soal, nilai maksimalnya 225 dan ambang batasnya 166, artinya kamu perlu rata-rata sekitar **3,7 per soal**.
+
+## Apa yang dinilai di aspek pelayanan publik
+UU Nomor 25 Tahun 2009 tentang Pelayanan Publik dan nilai **Berorientasi Pelayanan** dalam BerAKHLAK menuntut ASN:
+- Memahami dan memenuhi kebutuhan masyarakat.
+- Ramah, cekatan, solutif, dan dapat diandalkan.
+- Terus memperbaiki kualitas layanan.
+- Adil dan tidak diskriminatif.
+
+## Tangga nilai jawaban
+| Nilai | Ciri jawaban |
+|---|---|
+| 5 | Proaktif menyelesaikan masalah warga sekarang juga, tetap sesuai aturan, dengan sikap ramah |
+| 4 | Membantu, tetapi kurang tuntas atau sedikit menunda |
+| 3 | Sesuai prosedur tapi pasif, misalnya hanya menjelaskan aturan |
+| 2 | Melempar tanggung jawab ke pihak lain atau menyuruh kembali lain waktu |
+| 1 | Menolak, mengabaikan, membalas emosi, atau melanggar aturan |
+
+## Situasi yang sering muncul
+- **Warga marah**: dengarkan dulu dengan tenang, minta maaf atas ketidaknyamanan, lalu bantu selesaikan. Jangan membalas atau menyalahkan.
+- **Warga tidak tahu prosedur**: jelaskan dengan sabar dan bantu langkah demi langkah.
+- **Berkas kurang**: jelaskan apa yang kurang secara lengkap sekaligus agar warga tidak bolak-balik, dan tawarkan solusi (misalnya layanan daring).
+- **Kenalan minta didahulukan**: tetap layani sesuai antrean.
+- **Di luar jam layanan atau bukan tugasmu**: bantu arahkan sampai jelas, atau hubungkan dengan petugas yang tepat.
+
+> **Kata kunci bernilai tinggi:** segera, membantu, menjelaskan dengan ramah, mencari solusi, sesuai prosedur, adil, memperbaiki layanan.
+> **Kata kunci bernilai rendah:** menunda, menolak, menyuruh kembali, menyalahkan, mendahulukan kenalan.
+@soal
+?! Seorang warga datang dengan marah karena merasa pengurusan dokumennya terlalu lama. Sikap Anda ...
+- [5] Mendengarkan keluhannya dengan tenang, meminta maaf atas ketidaknyamanan, lalu mengecek dan membantu menyelesaikan dokumennya
+- [4] Menjelaskan dengan sopan alasan keterlambatan dan perkiraan waktu selesai
+- [3] Memintanya mengisi formulir pengaduan resmi
+- [2] Menyarankan warga menghubungi atasan Anda
+- [1] Menegurnya karena berbicara dengan nada tinggi
+= Nilai tertinggi untuk sikap yang meredakan emosi sekaligus menyelesaikan masalah. Menjelaskan alasan cukup baik, formulir pengaduan benar secara prosedur tetapi pasif, melempar ke atasan menghindari tanggung jawab, dan menegur warga justru memperkeruh.
+
+?! Berkas seorang pemohon ternyata kurang satu dokumen, padahal ia datang dari desa yang jauh. Tindakan Anda ...
+- [5] Menjelaskan dokumen yang kurang dan menawarkan solusi, misalnya mengirim susulan secara daring, agar ia tidak perlu datang lagi bila aturan memungkinkan
+- [4] Menjelaskan dengan rinci dokumen yang kurang agar ia bisa melengkapinya sekaligus
+- [3] Menolak berkas dan memberikan daftar persyaratan
+- [2] Memintanya kembali lain kali dengan berkas lengkap
+- [1] Menerima berkas tanpa dokumen tersebut agar ia tidak kecewa
+= Solusi terbaik membantu pemohon sambil tetap menaati aturan. Menerima berkas tidak lengkap melanggar prosedur, jadi nilainya terendah walau terlihat baik hati.
+
+? Seorang kerabat datang ke kantor dan meminta urusannya didahulukan tanpa antre. Sikap Anda ...
+- [5] Menjelaskan dengan ramah bahwa semua warga dilayani sesuai antrean, lalu melayaninya saat gilirannya tiba
+- [4] Memintanya mengambil nomor antrean seperti warga lain
+- [3] Menyerahkan pelayanannya kepada rekan lain
+- [2] Mendahulukannya diam-diam karena urusannya singkat
+- [1] Mendahulukannya karena ia keluarga
+= Pelayanan publik harus adil dan tidak diskriminatif. Menjelaskan dengan ramah lalu tetap melayani sesuai antrean adalah sikap paling ideal.
+
+? Lima menit sebelum jam layanan tutup, seorang lansia datang untuk mengurus berkas sederhana. Anda ...
+- [5] Melayaninya karena masih dalam jam layanan dan membantunya hingga selesai
+- [4] Melayaninya dan memintanya datang lebih awal lain kali
+- [3] Mengecek dulu apakah berkasnya bisa selesai dalam lima menit
+- [2] Memintanya kembali besok pagi karena sudah hampir tutup
+- [1] Menutup loket lebih cepat
+= Masih dalam jam layanan, jadi warga berhak dilayani. Membantu sampai selesai, apalagi kepada lansia, mencerminkan orientasi pelayanan.
+
+? Anda menerima banyak keluhan bahwa informasi persyaratan layanan di kantor sulit dipahami. Tindakan Anda ...
+- [5] Mengusulkan dan membantu menyusun informasi persyaratan yang lebih sederhana, misalnya poster dan infografis
+- [4] Menjelaskan persyaratan secara lisan kepada setiap warga yang bertanya
+- [3] Melaporkan keluhan tersebut kepada atasan
+- [2] Menganggap warga kurang teliti membaca
+- [1] Membiarkan karena informasi itu dibuat oleh bagian lain
+= ASN yang berorientasi pelayanan terus memperbaiki kualitas layanan. Mengusulkan perbaikan sistemik lebih bernilai daripada hanya menjelaskan satu per satu.
+
+? Seorang warga penyandang disabilitas kesulitan mengakses lantai dua tempat layanan. Sikap Anda ...
+- [5] Turun melayaninya di lantai satu dan mengusulkan perbaikan akses bagi penyandang disabilitas
+- [4] Turun melayaninya di lantai satu
+- [3] Meminta petugas keamanan membantunya naik
+- [2] Memintanya datang bersama pendamping lain kali
+- [1] Memintanya tetap naik sendiri karena loket ada di lantai dua
+= Melayani langsung sekaligus memperbaiki aksesibilitas adalah tindakan paling lengkap. Layanan publik wajib memperhatikan kelompok rentan.
+
+? Sistem antrean daring sedang gangguan sehingga ruang tunggu penuh. Tindakan Anda ...
+- [5] Segera menerapkan antrean manual yang tertib, menginformasikan kondisi kepada warga, dan melaporkan gangguan ke tim IT
+- [4] Menginformasikan gangguan kepada warga dan meminta mereka bersabar
+- [3] Melaporkan gangguan ke tim IT dan menunggu perbaikan
+- [2] Meminta warga datang lagi besok
+- [1] Menghentikan pelayanan sampai sistem pulih
+= Pelayanan tidak boleh berhenti karena gangguan teknis. Solusi cepat (antrean manual), komunikasi, dan pelaporan dilakukan bersamaan.
+
+? Warga menanyakan layanan yang bukan wewenang unit Anda. Anda ...
+- [5] Menjelaskan unit yang berwenang, memberi kontak atau mengantarnya, dan memastikan ia terlayani
+- [4] Menjelaskan unit yang berwenang beserta lokasinya
+- [3] Mengatakan bahwa itu bukan wewenang unit Anda dan menyebutkan nama unit yang tepat
+- [2] Menyuruhnya bertanya ke bagian informasi
+- [1] Mengatakan bahwa itu bukan urusan Anda
+= Meskipun bukan wewenang sendiri, ASN tetap membantu warga sampai jelas ke mana harus pergi. Nilai tertinggi untuk yang memastikan warga benar-benar terlayani.
+
+? Atasan meminta Anda menggantikan rekan di loket pengaduan, padahal Anda belum terbiasa. Sikap Anda ...
+- [5] Menerima tugas, mempelajari prosedur pengaduan secepatnya, dan bertanya kepada rekan bila ragu
+- [4] Menerima tugas dan berusaha melayani sebisanya
+- [3] Menerima tugas sambil meminta rekan lain mendampingi sepanjang hari
+- [2] Meminta atasan menunjuk pegawai lain yang lebih paham
+- [1] Menolak karena bukan tugas pokok Anda
+= Kesiapan melayani ditunjukkan dengan menerima tugas dan segera belajar. Bertanya saat ragu tetap menjaga kualitas layanan.
+
+? Seorang warga memberi ulasan buruk tentang kantor Anda di media sosial dengan informasi yang sebagian keliru. Sikap Anda ...
+- [5] Menanggapi dengan sopan melalui akun resmi, meluruskan informasi, dan menawarkan bantuan penyelesaian
+- [4] Melaporkan ulasan tersebut kepada pengelola media sosial kantor agar ditanggapi
+- [3] Mengabaikan karena hanya sebagian yang keliru
+- [2] Meminta teman-teman memberi ulasan positif untuk menutupinya
+- [1] Membalas dengan komentar yang menyudutkan warga tersebut
+= Keluhan publik ditanggapi secara resmi, sopan, dan solutif. Memanipulasi ulasan atau membalas dengan menyudutkan merusak citra layanan.
+
+? Anda menemukan cara memangkas satu tahap prosedur yang membuat pelayanan lebih cepat tanpa melanggar aturan. Tindakan Anda ...
+- [5] Mengusulkannya kepada atasan dengan data pendukung agar bisa diterapkan secara resmi
+- [4] Mendiskusikannya dengan rekan untuk dimatangkan
+- [3] Menerapkannya diam-diam di meja Anda sendiri
+- [2] Menunggu ada program inovasi dari kantor
+- [1] Mengabaikan karena prosedur lama sudah berjalan
+= Inovasi pelayanan sebaiknya diusulkan secara resmi agar berlaku untuk semua. Menerapkan sendiri tanpa persetujuan berisiko tidak konsisten.
+
+? Seorang warga lansia kesulitan mengisi formulir daring di kantor. Sikap Anda ...
+- [5] Mendampinginya mengisi formulir dengan sabar sambil menjelaskan langkahnya
+- [4] Mengisikan formulir untuknya dengan data yang ia sebutkan
+- [3] Memberikan panduan tertulis cara mengisi formulir
+- [2] Menyarankan ia meminta bantuan anaknya
+- [1] Memintanya menunggu sampai ada petugas yang tidak sibuk
+= Mendampingi sambil menjelaskan menyelesaikan masalah sekaligus membuat warga lebih mandiri lain kali. Mengisikan langsung juga membantu, tetapi kurang memberdayakan.
+
+? Saat istirahat makan siang, seorang warga mendatangi meja Anda karena urusannya mendesak. Anda ...
+- [5] Menanyakan kebutuhannya dan membantu bila memang mendesak, atau mengarahkan ke petugas piket
+- [4] Memintanya menunggu sebentar sampai Anda selesai makan lalu melayaninya
+- [3] Menjelaskan jam istirahat dan meminta ia kembali setelahnya
+- [2] Mengabaikannya karena sedang istirahat
+- [1] Menegur warga karena datang di jam istirahat
+= Orientasi pelayanan berarti tanggap terhadap kebutuhan mendesak warga. Pastikan ia tetap terlayani, entah oleh Anda atau petugas piket.
+
+? Rekan Anda sering bersikap ketus kepada warga yang dilayaninya. Sikap Anda ...
+- [5] Mengingatkannya secara baik-baik tentang pentingnya sikap ramah dan memberi contoh dalam melayani
+- [4] Membicarakannya dengan atasan agar diberi pembinaan
+- [3] Membantu melayani warga yang ditangani rekan tersebut bila sempat
+- [2] Membiarkan karena itu tanggung jawabnya sendiri
+- [1] Ikut bersikap ketus agar warga tidak banyak menuntut
+= Mengingatkan rekan secara langsung dan memberi teladan adalah langkah pertama yang paling baik untuk memperbaiki kualitas layanan tim.
+
+? Kantor Anda meminta masukan tentang kepuasan masyarakat. Sikap Anda terhadap hasil survei yang kurang memuaskan ...
+- [5] Menganalisis keluhan utama dan mengusulkan langkah perbaikan yang bisa segera dilakukan
+- [4] Menyampaikan hasil survei dalam rapat tim
+- [3] Menerima hasilnya sebagai bahan evaluasi tahunan
+- [2] Menganggap responden tidak memahami prosedur
+- [1] Mengusulkan agar survei tidak dipublikasikan
+= Survei kepuasan adalah alat perbaikan. Sikap terbaik adalah menindaklanjutinya dengan langkah nyata, bukan menyalahkan responden atau menutupi hasil.

@@ -1,0 +1,175 @@
+@slug twk-pancasila
+@subtes TWK
+@kelompok Pilar negara
+@judul Pancasila
+@ringkas Sejarah perumusan dari BPUPKI sampai PPKI, makna tiap sila dan lambangnya, serta kedudukan Pancasila sebagai dasar negara dan ideologi terbuka.
+@urut 4
+@materi
+## Kenapa bab ini penting
+Pancasila adalah sumber soal TWK paling banyak. Soalnya berkisar pada tiga hal: **sejarah perumusan**, **makna dan pengamalan sila**, serta **kedudukan dan fungsi** Pancasila.
+
+## Garis waktu perumusan
+| Waktu | Peristiwa |
+|---|---|
+| 29 April 1945 | BPUPKI (Dokuritsu Junbi Cosakai) dibentuk, diketuai dr. K.R.T. Radjiman Wedyodiningrat |
+| 29 Mei – 1 Juni 1945 | Sidang I BPUPKI membahas **dasar negara** |
+| 1 Juni 1945 | Soekarno berpidato dan mengusulkan nama **Pancasila** |
+| 22 Juni 1945 | Panitia Sembilan merumuskan **Piagam Jakarta** |
+| 10 – 17 Juli 1945 | Sidang II BPUPKI membahas **rancangan UUD** |
+| 7 Agustus 1945 | PPKI dibentuk, diketuai Soekarno dengan wakil Mohammad Hatta |
+| 18 Agustus 1945 | PPKI mengesahkan UUD 1945 (memuat Pancasila di Pembukaan), memilih Presiden dan Wakil Presiden |
+
+## Usulan dasar negara di Sidang I BPUPKI
+- **Mohammad Yamin (29 Mei)**: peri kebangsaan, peri kemanusiaan, peri ketuhanan, peri kerakyatan, kesejahteraan rakyat.
+- **Soepomo (31 Mei)**: persatuan, kekeluargaan, keseimbangan lahir dan batin, musyawarah, keadilan rakyat.
+- **Soekarno (1 Juni)**: kebangsaan Indonesia, internasionalisme atau perikemanusiaan, mufakat atau demokrasi, kesejahteraan sosial, ketuhanan yang berkebudayaan. Soekarno juga menawarkan **Trisila** (sosio-nasionalisme, sosio-demokrasi, ketuhanan) dan **Ekasila** (gotong royong).
+- 1 Juni ditetapkan sebagai **Hari Lahir Pancasila** melalui Keppres Nomor 24 Tahun 2016.
+
+## Piagam Jakarta dan perubahan sila pertama
+Panitia Sembilan diketuai Soekarno, beranggotakan Mohammad Hatta, A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, Achmad Soebardjo, K.H. Wahid Hasjim, dan Mohammad Yamin. Sila pertama dalam Piagam Jakarta berbunyi "Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya". Pada 18 Agustus 1945 rumusan ini diubah menjadi **"Ketuhanan Yang Maha Esa"** demi persatuan seluruh rakyat Indonesia, setelah Hatta bermusyawarah dengan tokoh-tokoh Islam.
+
+## Sila dan lambangnya
+| Sila | Lambang | Nilai inti |
+|---|---|---|
+| Ketuhanan Yang Maha Esa | Bintang | Beriman, toleransi beragama, kebebasan beribadah |
+| Kemanusiaan yang adil dan beradab | Rantai | Persamaan derajat, tenggang rasa, membela kebenaran |
+| Persatuan Indonesia | Pohon beringin | Mengutamakan persatuan, cinta tanah air |
+| Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan | Kepala banteng | Musyawarah mufakat, tidak memaksakan kehendak |
+| Keadilan sosial bagi seluruh rakyat Indonesia | Padi dan kapas | Gotong royong, adil, menghargai hasil karya orang lain |
+
+## Kedudukan dan fungsi
+- **Dasar negara**: landasan penyelenggaraan negara.
+- **Sumber dari segala sumber hukum negara** (Pasal 2 UU Nomor 12 Tahun 2011).
+- **Pandangan hidup bangsa** dan **ideologi negara**.
+- Pancasila adalah **ideologi terbuka**: nilai dasarnya tetap, tetapi penjabarannya (nilai instrumental dan nilai praksis) dapat berkembang mengikuti zaman.
+- Tap MPR Nomor XVIII/MPR/1998 menegaskan Pancasila sebagai dasar negara dan mencabut Tap MPR tentang P4.
+
+> **Trik soal pengamalan:** cocokkan kata kunci perilaku dengan sila. Ibadah dan toleransi agama = sila 1. Membela yang lemah, tenggang rasa = sila 2. Rela berkorban demi bangsa = sila 3. Musyawarah, menghormati keputusan bersama = sila 4. Gotong royong, hemat, tidak boros, menghargai karya orang = sila 5.
+@soal
+?! Panitia Sembilan berhasil merumuskan rancangan pembukaan hukum dasar yang dikenal sebagai Piagam Jakarta pada tanggal ...
+- 1 Juni 1945
+- 22 Juni 1945 *
+- 10 Juli 1945
+- 17 Agustus 1945
+- 18 Agustus 1945
+= Piagam Jakarta dirumuskan Panitia Sembilan pada 22 Juni 1945. Rumusan Pancasila di dalamnya kemudian disempurnakan dan disahkan PPKI pada 18 Agustus 1945.
+
+?! Dalam rapat warga, usulan Anda tidak dipilih karena mayoritas setuju usulan lain. Sikap yang sesuai sila keempat adalah ...
+- Meninggalkan rapat sebagai bentuk protes
+- Menerima dan ikut melaksanakan keputusan bersama dengan tanggung jawab *
+- Meminta rapat diulang sampai usulan Anda diterima
+- Tidak ikut melaksanakan keputusan
+- Mengajak warga lain menolak keputusan
+= Sila keempat menekankan musyawarah dan menghormati keputusan bersama. Keputusan yang diambil secara sah wajib diterima dan dilaksanakan dengan tanggung jawab, walaupun berbeda dengan usulan pribadi.
+
+? Ketua BPUPKI adalah ...
+- Ir. Soekarno
+- Drs. Mohammad Hatta
+- dr. K.R.T. Radjiman Wedyodiningrat *
+- Mr. Soepomo
+- Mr. Mohammad Yamin
+= BPUPKI diketuai dr. K.R.T. Radjiman Wedyodiningrat. Soekarno memimpin Panitia Sembilan dan menjadi ketua PPKI.
+
+? Istilah "Pancasila" sebagai nama dasar negara pertama kali diusulkan oleh Soekarno dalam pidatonya pada tanggal ...
+- 29 Mei 1945
+- 31 Mei 1945
+- 1 Juni 1945 *
+- 22 Juni 1945
+- 18 Agustus 1945
+= Pada 1 Juni 1945, dalam Sidang I BPUPKI, Soekarno mengusulkan lima dasar dan menamainya Pancasila. Tanggal ini ditetapkan sebagai Hari Lahir Pancasila melalui Keppres Nomor 24 Tahun 2016.
+
+? Sila pertama dalam Piagam Jakarta diubah menjadi "Ketuhanan Yang Maha Esa" dengan pertimbangan utama ...
+- Mempercepat proses sidang
+- Menjaga persatuan dan kesatuan seluruh rakyat Indonesia *
+- Mengikuti usulan pemerintah Jepang
+- Menyesuaikan dengan konstitusi negara lain
+- Mengurangi jumlah kata dalam rumusan
+= Perubahan dilakukan demi persatuan, karena rakyat Indonesia di berbagai wilayah memeluk agama yang beragam. Para tokoh Islam berbesar hati menyetujuinya, sebuah teladan mendahulukan kepentingan bangsa.
+
+? Lambang pohon beringin pada perisai Garuda Pancasila melambangkan sila ...
+- Pertama
+- Kedua
+- Ketiga *
+- Keempat
+- Kelima
+= Pohon beringin melambangkan sila ketiga, Persatuan Indonesia: tempat berteduh banyak orang dengan akar yang menjalar ke berbagai arah.
+
+? Menolong korban bencana tanpa membeda-bedakan suku dan agama merupakan pengamalan sila ...
+- Ketuhanan Yang Maha Esa
+- Kemanusiaan yang adil dan beradab *
+- Persatuan Indonesia
+- Kerakyatan yang dipimpin oleh hikmat kebijaksanaan
+- Keadilan sosial bagi seluruh rakyat Indonesia
+= Menolong sesama tanpa diskriminasi mencerminkan pengakuan persamaan derajat dan rasa kemanusiaan, yaitu nilai sila kedua.
+
+? Pancasila disebut sebagai ideologi terbuka karena ...
+- Dapat diganti dengan ideologi lain bila perlu
+- Nilai dasarnya tetap, tetapi penjabarannya dapat berkembang sesuai zaman *
+- Boleh ditafsirkan bebas oleh setiap golongan
+- Terbuka terhadap semua ideologi asing tanpa penyaringan
+- Tidak memiliki nilai yang pasti
+= Ideologi terbuka berarti nilai dasarnya tidak berubah, sedangkan nilai instrumental dan praksisnya bisa disesuaikan dengan perkembangan masyarakat tanpa meninggalkan nilai dasar.
+
+? Kedudukan Pancasila sebagai sumber dari segala sumber hukum negara ditegaskan dalam ...
+- Pasal 1 UUD 1945
+- UU Nomor 12 Tahun 2011 *
+- Keppres Nomor 24 Tahun 2016
+- UU Nomor 24 Tahun 2009
+- Perpres Nomor 87 Tahun 2016
+= Pasal 2 UU Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan menyatakan Pancasila merupakan sumber segala sumber hukum negara.
+
+? Usulan dasar negara "persatuan, kekeluargaan, keseimbangan lahir dan batin, musyawarah, dan keadilan rakyat" disampaikan oleh ...
+- Mohammad Yamin
+- Soepomo *
+- Soekarno
+- Mohammad Hatta
+- Ki Bagus Hadikusumo
+= Soepomo menyampaikan usulan itu pada 31 Mei 1945. Yamin berpidato 29 Mei, dan Soekarno 1 Juni.
+
+? PPKI mengesahkan UUD 1945 yang di dalam pembukaannya memuat rumusan Pancasila pada tanggal ...
+- 17 Agustus 1945
+- 18 Agustus 1945 *
+- 19 Agustus 1945
+- 22 Agustus 1945
+- 1 September 1945
+= Sidang PPKI 18 Agustus 1945 mengesahkan UUD 1945, memilih Soekarno dan Hatta sebagai Presiden dan Wakil Presiden, serta menetapkan bahwa presiden untuk sementara dibantu sebuah komite nasional.
+
+? Seorang pegawai selalu hidup hemat, tidak bergaya hidup mewah, dan suka membantu tetangga yang kesulitan. Perilaku ini paling sesuai dengan sila ...
+- Pertama
+- Kedua
+- Ketiga
+- Keempat
+- Kelima *
+= Hidup hemat, tidak bergaya hidup mewah, dan suka menolong termasuk butir pengamalan sila kelima yang menekankan keadilan sosial dan gotong royong.
+
+? Lambang kepala banteng pada Garuda Pancasila bermakna ...
+- Persatuan bangsa yang kokoh
+- Kekuatan rakyat yang berkumpul untuk bermusyawarah *
+- Kemakmuran rakyat
+- Hubungan antarmanusia yang saling terkait
+- Cahaya kerohanian bagi setiap manusia
+= Banteng adalah hewan sosial yang suka berkumpul, menggambarkan rakyat yang bermusyawarah, sesuai sila keempat.
+
+? Soekarno menawarkan peringkasan Pancasila menjadi Trisila. Isi Trisila adalah ...
+- Persatuan, kekeluargaan, dan musyawarah
+- Sosio-nasionalisme, sosio-demokrasi, dan ketuhanan *
+- Kebangsaan, kemanusiaan, dan keadilan
+- Gotong royong, mufakat, dan kesejahteraan
+- Ketuhanan, kerakyatan, dan keadilan sosial
+= Trisila terdiri dari sosio-nasionalisme, sosio-demokrasi, dan ketuhanan. Jika diperas lagi menjadi Ekasila, yaitu gotong royong.
+
+? Sebagai pandangan hidup bangsa, Pancasila berfungsi sebagai ...
+- Dasar pembentukan seluruh peraturan perundang-undangan
+- Pedoman dan petunjuk arah dalam kehidupan sehari-hari masyarakat *
+- Alat untuk mempertahankan kekuasaan pemerintah
+- Pengganti ajaran agama
+- Konstitusi tertulis negara
+= Sebagai pandangan hidup, Pancasila menjadi pedoman sikap dan perilaku warga dalam kehidupan sehari-hari. Fungsi sebagai dasar pembentukan hukum berkaitan dengan kedudukannya sebagai dasar negara.
+
+? Di lingkungan kerja Anda ada rekan yang berbeda agama sedang menjalankan ibadah puasa. Sikap yang mencerminkan sila pertama adalah ...
+- Tetap makan di depannya karena itu hak Anda
+- Menghormati dengan tidak makan di hadapannya bila memungkinkan *
+- Mengajaknya makan siang bersama
+- Memintanya pulang lebih awal agar tidak lemas
+- Menanyakan alasan ia berpuasa di depan rekan lain
+= Sila pertama mengajarkan saling menghormati kebebasan menjalankan ibadah. Menjaga perasaan rekan yang beribadah adalah wujud toleransi yang sederhana namun bermakna.

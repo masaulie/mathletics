@@ -1,0 +1,200 @@
+@slug tiu-analogi
+@subtes TIU
+@kelompok Verbal
+@judul Analogi kata
+@ringkas Menemukan hubungan antara dua kata lalu mencari pasangan dengan hubungan yang sama. Kuncinya: susun kalimat penghubung.
+@urut 1
+@materi
+## Bentuk soal
+Soal analogi meminta kamu melengkapi pola seperti **A : B = C : ...** atau memilih pasangan kata yang hubungannya sama dengan pasangan di soal. Yang diuji bukan arti kata, tetapi **jenis hubungannya**.
+
+## Jurus utama: kalimat penghubung
+Ubah pasangan kata menjadi satu kalimat pendek yang spesifik, lalu uji kalimat itu ke setiap opsi.
+- DOKTER : STETOSKOP → "dokter **memakai** stetoskop **untuk bekerja**".
+- PADI : BERAS → "padi **diolah menjadi** beras".
+
+Kalau lebih dari satu opsi cocok, **perketat kalimatnya** sampai hanya satu yang lolos.
+
+## Jenis hubungan yang sering keluar
+| Hubungan | Contoh |
+|---|---|
+| Profesi : alat | Petani : cangkul |
+| Profesi : tempat kerja | Guru : sekolah |
+| Pembuat : karya | Penyair : puisi |
+| Alat : fungsi | Gunting : memotong |
+| Bahan : hasil olahan | Kayu : meja |
+| Bagian : keseluruhan | Roda : mobil |
+| Anggota : kelompok | Semut : serangga |
+| Sebab : akibat | Hujan : banjir |
+| Fase muda : dewasa | Berudu : katak |
+| Sinonim | Rajin : tekun |
+| Antonim | Terang : gelap |
+| Tingkatan | Hangat : panas |
+| Masalah : solusi | Lapar : makan |
+
+## Jebakan yang perlu dihindari
+- **Urutan terbalik**: kalau soalnya bagian : keseluruhan, opsi keseluruhan : bagian itu salah.
+- **Hubungan mirip tapi beda**: "telur : ayam" (tumbuh menjadi) tidak sama dengan "biji : buah" (berada di dalam).
+- **Asosiasi bebas**: "laut : biru" hanya asosiasi, bukan hubungan yang jelas.
+
+> **Trik:** baca opsi setelah kamu punya kalimat penghubung, bukan sebelumnya. Membaca opsi dulu membuat otak tergoda mencocokkan asal-asalan.
+@soal
+?! DOKTER : STETOSKOP = PETANI : ...
+- Sawah
+- Padi
+- Cangkul *
+- Pupuk
+- Desa
+= Kalimat penghubungnya: dokter memakai stetoskop sebagai alat kerja. Alat kerja petani adalah cangkul. Sawah adalah tempat kerja, padi hasil kerja, pupuk bahan.
+
+?! Pasangan kata yang memiliki hubungan sama dengan BENIH : POHON adalah ...
+- Daun : ranting
+- Telur : ayam *
+- Biji : buah
+- Air : es
+- Akar : batang
+= Benih tumbuh menjadi pohon (fase awal menjadi makhluk dewasa). Telur menetas lalu tumbuh menjadi ayam. Biji berada di dalam buah, sedangkan air menjadi es karena perubahan wujud, bukan pertumbuhan.
+
+? PADI : BERAS = TEBU : ...
+- Manis
+- Ladang
+- Gula *
+- Batang
+- Petani
+= Padi diolah menjadi beras (bahan mentah menjadi hasil olahan). Tebu diolah menjadi gula.
+
+? KUPU-KUPU : ULAT = KATAK : ...
+- Kolam
+- Berudu *
+- Telur
+- Serangga
+- Melompat
+= Ulat adalah fase muda kupu-kupu. Fase muda katak adalah berudu. Telur memang fase awal, tetapi berudu adalah padanan yang tepat untuk ulat (larva).
+
+? GURU : SEKOLAH = DOKTER : ...
+- Pasien
+- Obat
+- Rumah sakit *
+- Stetoskop
+- Perawat
+= Hubungannya profesi dengan tempat kerjanya. Guru bekerja di sekolah, dokter bekerja di rumah sakit.
+
+? TERANG : GELAP = TINGGI : ...
+- Besar
+- Rendah *
+- Panjang
+- Luas
+- Lebar
+= Terang dan gelap adalah antonim. Lawan kata tinggi adalah rendah.
+
+? RAJIN : TEKUN = PANDAI : ...
+- Malas
+- Cerdas *
+- Lambat
+- Bodoh
+- Lelah
+= Rajin dan tekun bersinonim. Sinonim pandai adalah cerdas. Malas dan bodoh justru antonim.
+
+? RODA : MOBIL = SAYAP : ...
+- Udara
+- Pesawat *
+- Terbang
+- Bulu
+- Langit
+= Roda adalah bagian dari mobil. Sayap adalah bagian dari pesawat. Terbang adalah fungsinya dan udara adalah tempatnya, bukan keseluruhan bendanya.
+
+? HANGAT : PANAS = SEJUK : ...
+- Segar
+- Dingin *
+- Angin
+- Hujan
+- Gerah
+= Hangat adalah tingkatan suhu di bawah panas. Sejuk adalah tingkatan di bawah dingin. Ini hubungan tingkatan intensitas.
+
+? PENA : MENULIS = GUNTING : ...
+- Kertas
+- Tajam
+- Memotong *
+- Penjahit
+- Besi
+= Pena adalah alat untuk menulis. Gunting adalah alat untuk memotong. Hubungan alat dengan fungsinya.
+
+? SEMUT : SERANGGA = PAUS : ...
+- Ikan
+- Mamalia *
+- Laut
+- Raksasa
+- Karnivora
+= Semut termasuk kelas serangga. Paus termasuk kelas mamalia, bukan ikan, karena bernapas dengan paru-paru dan menyusui.
+
+? KOMPOR : PANAS = KULKAS : ...
+- Listrik
+- Dingin *
+- Dapur
+- Makanan
+- Es krim
+= Kompor menghasilkan panas, kulkas menghasilkan suhu dingin. Hubungan alat dengan efek yang dihasilkannya.
+
+? PENYAIR : PUISI = PENGARANG : ...
+- Novel *
+- Penerbit
+- Pena
+- Pembaca
+- Perpustakaan
+= Penyair menciptakan puisi, pengarang menciptakan novel. Hubungan pembuat dengan karyanya.
+
+? Pasangan kata yang memiliki hubungan sama dengan MERKURIUS : PLANET adalah ...
+- Bulan : bumi
+- Mawar : bunga *
+- Langit : awan
+- Laut : pantai
+- Sungai : air
+= Merkurius adalah salah satu anggota kelompok planet. Mawar adalah salah satu anggota kelompok bunga. Opsi lain tidak menunjukkan hubungan anggota dengan kategorinya.
+
+? Pasangan kata yang memiliki hubungan sama dengan LAMPU : GELAP adalah ...
+- Kipas : gerah *
+- Sepatu : kaki
+- Buku : pintar
+- Meja : kursi
+- Jam : waktu
+= Lampu digunakan untuk mengatasi gelap. Kipas digunakan untuk mengatasi gerah. Jam bukan untuk mengatasi waktu, melainkan mengukurnya.
+
+? Pasangan kata yang memiliki hubungan sama dengan KAYU : MEJA adalah ...
+- Jarum : baju
+- Benang : kain *
+- Kapas : putih
+- Tukang : rumah
+- Gunting : kertas
+= Kayu adalah bahan untuk membuat meja. Benang adalah bahan untuk membuat kain. Jarum adalah alat, bukan bahan, dan tukang adalah pembuat.
+
+? PILOT : PESAWAT = NAKHODA : ...
+- Laut
+- Kapal *
+- Pelabuhan
+- Awak
+- Kompas
+= Pilot mengemudikan dan memimpin pesawat. Nakhoda mengemudikan dan memimpin kapal.
+
+? BUKU : PERPUSTAKAAN = LUKISAN : ...
+- Pelukis
+- Kanvas
+- Galeri *
+- Kuas
+- Bingkai
+= Buku dikoleksi dan dipajang di perpustakaan. Lukisan dikoleksi dan dipajang di galeri.
+
+? HUJAN : BANJIR = API : ...
+- Panas
+- Kebakaran *
+- Asap
+- Kayu
+- Pemadam
+= Hujan yang berlebihan dapat menyebabkan banjir, api yang tak terkendali dapat menyebabkan kebakaran. Hubungan sebab dengan akibat yang merugikan. Panas dan asap hanya sifat atau hasil sampingan api.
+
+? HAUS : MINUM = LELAH : ...
+- Berlari
+- Istirahat *
+- Bekerja
+- Kantuk
+- Lemas
+= Haus diatasi dengan minum, lelah diatasi dengan istirahat. Kantuk dan lemas adalah gejala, bukan cara mengatasinya, sedangkan bekerja dan berlari justru menambah lelah.

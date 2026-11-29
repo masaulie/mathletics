@@ -1,0 +1,189 @@
+@slug twk-bahasa-indonesia
+@subtes TWK
+@kelompok Bahasa negara
+@judul Bahasa Indonesia
+@ringkas Kedudukan dan fungsi bahasa Indonesia, sejarahnya, kata baku, kalimat efektif, dan ejaan EYD yang sering diujikan.
+@urut 8
+@materi
+## Dua kedudukan bahasa Indonesia
+| Kedudukan | Dasar | Fungsi |
+|---|---|---|
+| **Bahasa persatuan / nasional** | Sumpah Pemuda, 28 Oktober 1928 | Lambang kebanggaan dan identitas nasional, alat pemersatu, alat penghubung antardaerah dan antarbudaya |
+| **Bahasa negara** | Pasal 36 UUD 1945 | Bahasa resmi kenegaraan, bahasa pengantar pendidikan, alat komunikasi resmi pemerintahan, bahasa pengembangan ilmu dan teknologi |
+
+UU Nomor 24 Tahun 2009 mewajibkan bahasa Indonesia digunakan antara lain dalam peraturan perundang-undangan, dokumen resmi negara, pidato resmi pejabat negara, nama bangunan dan jalan, serta komunikasi resmi di lingkungan pemerintahan.
+
+## Tonggak sejarah
+- Bahasa Indonesia berakar dari **bahasa Melayu**, yang lama menjadi lingua franca perdagangan di Nusantara.
+- **Kongres Bahasa Indonesia I** diadakan di **Solo** pada 1938.
+- Pedoman ejaan berganti dari Ejaan van Ophuijsen (1901), Ejaan Republik/Soewandi (1947), EYD (1972), PUEBI (2015), hingga **EYD Edisi V (2022)** yang berlaku sekarang.
+- Bulan Oktober diperingati sebagai **Bulan Bahasa dan Sastra**.
+
+## Kata baku yang sering muncul
+| Baku | Tidak baku |
+|---|---|
+| analisis | analisa |
+| praktik | praktek |
+| risiko | resiko |
+| kualitas | kwalitas |
+| objek | obyek |
+| apotek | apotik |
+| nasihat | nasehat |
+| izin | ijin |
+| jadwal | jadual |
+| zaman | jaman |
+| aktivitas | aktifitas |
+| hakikat | hakekat |
+| sekadar | sekedar |
+| silakan | silahkan |
+| antre | antri |
+| ekstrem | ekstrim |
+| karier | karir |
+| kuitansi | kwitansi |
+| teladan | tauladan |
+| mengubah | merubah |
+| memengaruhi | mempengaruhi |
+| mengonsumsi | mengkonsumsi |
+
+> **Aturan KPST:** kata dasar berawalan k, p, s, t luluh bila mendapat awalan me- atau pe-. Contoh: kirim jadi mengirim, pukul jadi memukul, sapu jadi menyapu, tulis jadi menulis. Karena itu "memengaruhi" dan "mengonsumsi" adalah bentuk baku.
+
+## Kalimat efektif
+Kalimat efektif mampu menyampaikan gagasan dengan tepat dan hemat. Cirinya:
+- **Kesepadanan**: punya subjek dan predikat yang jelas. Hindari kata depan di awal subjek, misalnya "Bagi peserta diharapkan hadir" (salah) menjadi "Peserta diharapkan hadir".
+- **Kehematan**: tidak ada kata mubazir. "Para hadirin" cukup "hadirin". "Sangat indah sekali" cukup "sangat indah".
+- **Kesejajaran**: bentuk kata yang setara memakai imbuhan yang setara. "Kegiatan itu meliputi pendataan, menganalisis, dan pelaporan" menjadi "pendataan, analisis, dan pelaporan".
+- **Kelogisan**: maknanya masuk akal. "Waktu dan tempat kami persilakan" menjadi "Bapak Ketua kami persilakan".
+- **Kecermatan** dan **kepaduan**.
+
+## Huruf kapital, singkat saja
+- Dipakai di awal kalimat, nama orang, nama geografi, nama agama dan kitab suci, nama lembaga resmi, dan judul.
+- Nama jabatan ditulis kapital bila diikuti nama orang atau nama instansi: "Gubernur Jawa Barat", tetapi "seorang gubernur".
+- Nama arah mata angin tidak kapital kecuali menjadi bagian nama geografi: "ke arah barat", tetapi "Jawa Barat".
+@soal
+?! Penulisan kata berikut yang baku semuanya adalah ...
+- analisa, praktek, resiko
+- analisis, praktik, risiko *
+- analisis, praktek, resiko
+- analisa, praktik, risiko
+- analisis, praktik, resiko
+= Bentuk baku menurut KBBI: analisis, praktik, dan risiko. Analisa, praktek, dan resiko adalah bentuk tidak baku.
+
+?! Kalimat berikut yang efektif adalah ...
+- Bagi para peserta diharapkan hadir tepat waktu.
+- Peserta diharapkan hadir tepat waktu. *
+- Para peserta-peserta diharapkan hadir tepat waktu.
+- Kepada peserta diharapkan untuk hadir tepat waktu.
+- Bagi peserta dimohon agar supaya hadir tepat waktu.
+= Kata depan "bagi" atau "kepada" di awal kalimat menghilangkan subjek. "Para peserta-peserta" dan "agar supaya" mubazir. Kalimat yang efektif: Peserta diharapkan hadir tepat waktu.
+
+? Kedudukan bahasa Indonesia sebagai bahasa negara ditetapkan dalam ...
+- Sumpah Pemuda 1928
+- Pasal 36 UUD 1945 *
+- Kongres Bahasa Indonesia I 1938
+- Pasal 32 UUD 1945
+- Keputusan Presiden tentang EYD
+= Pasal 36 UUD 1945 menyatakan bahasa negara ialah bahasa Indonesia. Sumpah Pemuda menetapkan bahasa Indonesia sebagai bahasa persatuan.
+
+? Kongres Bahasa Indonesia yang pertama diselenggarakan di kota ...
+- Jakarta
+- Yogyakarta
+- Solo *
+- Bandung
+- Medan
+= Kongres Bahasa Indonesia I diadakan di Solo (Surakarta) pada 1938. Kongres II diadakan di Medan pada 1954.
+
+? Bahasa Indonesia berasal dari bahasa ...
+- Jawa
+- Melayu *
+- Sunda
+- Sanskerta
+- Belanda
+= Bahasa Indonesia berakar dari bahasa Melayu yang sejak lama menjadi bahasa pergaulan (lingua franca) dan perdagangan di Nusantara.
+
+? Kata berimbuhan yang ditulis sesuai kaidah adalah ...
+- mempengaruhi
+- mengkonsumsi
+- memengaruhi *
+- menterjemahkan
+- mensukseskan
+= Menurut kaidah peluluhan KPST, kata dasar berawalan k, p, s, t luluh bila mendapat awalan me-. Bentuk bakunya memengaruhi, mengonsumsi, menerjemahkan, dan menyukseskan.
+
+? Kalimat berikut yang tidak mengandung kata mubazir adalah ...
+- Para hadirin dimohon berdiri.
+- Pemandangan itu sangat indah sekali.
+- Kami mengucapkan terima kasih atas perhatiannya.
+- Hadirin dimohon berdiri. *
+- Dia datang agar supaya tidak terlambat.
+= "Para hadirin" mubazir karena hadirin sudah jamak, "sangat ... sekali" berlebihan, dan "agar supaya" bermakna sama. "Hadirin dimohon berdiri" sudah hemat dan tepat.
+
+? Penulisan huruf kapital yang benar terdapat pada kalimat ...
+- Ia baru saja dilantik menjadi Gubernur.
+- Kami mengunjungi Gubernur Jawa Barat. *
+- Rumahnya terletak di sebelah Barat kantor.
+- Kakak membaca kitab suci Al-quran.
+- Paman tinggal di jawa tengah.
+= Jabatan ditulis kapital bila diikuti nama instansi atau orang, seperti Gubernur Jawa Barat. Arah mata angin tidak kapital kecuali bagian nama geografi, dan nama kitab suci serta nama provinsi ditulis kapital tiap katanya (Al-Qur'an, Jawa Tengah).
+
+? Pedoman ejaan bahasa Indonesia yang berlaku saat ini adalah ...
+- Ejaan van Ophuijsen
+- Ejaan Soewandi
+- PUEBI 2015
+- EYD Edisi V *
+- Ejaan Melindo
+= Sejak 2022 berlaku Ejaan Bahasa Indonesia yang Disempurnakan Edisi Kelima (EYD Edisi V), menggantikan PUEBI.
+
+? Fungsi bahasa Indonesia sebagai bahasa nasional yang lahir dari Sumpah Pemuda antara lain sebagai ...
+- Bahasa resmi kenegaraan
+- Bahasa pengantar resmi di lembaga pendidikan
+- Alat pemersatu berbagai suku bangsa yang berbeda bahasa daerahnya *
+- Bahasa pengembangan ilmu pengetahuan dan teknologi
+- Bahasa dokumen resmi negara
+= Sebagai bahasa nasional, bahasa Indonesia berfungsi sebagai lambang kebanggaan, identitas nasional, alat pemersatu, dan alat penghubung antardaerah. Fungsi lainnya termasuk fungsi sebagai bahasa negara.
+
+? Kalimat berikut yang memenuhi prinsip kesejajaran adalah ...
+- Kegiatan itu meliputi pendataan, menganalisis, dan pelaporan.
+- Kegiatan itu meliputi pendataan, analisis, dan pelaporan. *
+- Kegiatan itu meliputi mendata, analisis, dan melaporkan.
+- Kegiatan itu meliputi pendataan, dianalisis, dan dilaporkan.
+- Kegiatan itu meliputi data, menganalisis, dan pelaporan.
+= Unsur-unsur yang setara harus berbentuk sejajar. Ketiganya berupa kata benda: pendataan, analisis, pelaporan.
+
+? Kata baku yang tepat untuk melengkapi kalimat "Peserta ... masuk ruangan setelah namanya dipanggil" adalah ...
+- silahkan
+- silakan *
+- silakhan
+- sillakan
+- silaken
+= Bentuk baku menurut KBBI adalah silakan, bukan silahkan.
+
+? Kalimat yang logis (tidak rancu maknanya) adalah ...
+- Waktu dan tempat kami persilakan.
+- Bapak Kepala Dinas kami persilakan memberikan sambutan. *
+- Kepada Bapak Kepala Dinas waktu kami persilakan.
+- Untuk mempersingkat waktu, waktu kami persilakan.
+- Tempat dan waktu dipersilakan kepada beliau.
+= Yang dipersilakan adalah orang, bukan waktu dan tempat. Karena itu kalimat yang logis adalah "Bapak Kepala Dinas kami persilakan memberikan sambutan".
+
+? Menurut UU Nomor 24 Tahun 2009, bahasa Indonesia wajib digunakan dalam hal berikut, kecuali ...
+- Peraturan perundang-undangan
+- Dokumen resmi negara
+- Pidato resmi Presiden di dalam negeri
+- Percakapan pribadi antaranggota keluarga *
+- Nama bangunan dan jalan
+= Kewajiban penggunaan bahasa Indonesia berlaku untuk ranah resmi dan publik. Percakapan pribadi di keluarga tidak diatur kewajibannya, sehingga bahasa daerah tetap leluasa digunakan.
+
+? Penulisan kata berikut yang baku semuanya adalah ...
+- jadual, ijin, jaman
+- jadwal, izin, zaman *
+- jadwal, ijin, zaman
+- jadual, izin, jaman
+- jadwal, izin, jaman
+= Bentuk baku: jadwal, izin, dan zaman. Jadual, ijin, dan jaman tidak baku.
+
+? Sebagai ASN, Anda diminta menyusun surat dinas untuk instansi lain. Sikap berbahasa yang tepat adalah ...
+- Mencampur istilah asing agar terkesan profesional
+- Menggunakan bahasa Indonesia yang baik dan benar sesuai kaidah *
+- Memakai bahasa daerah agar lebih akrab
+- Menggunakan singkatan populer di media sosial
+- Menulis sesingkat mungkin tanpa memperhatikan ejaan
+= Surat dinas adalah komunikasi resmi pemerintahan, sehingga wajib menggunakan bahasa Indonesia yang baik dan benar. Ini juga wujud sikap positif terhadap bahasa negara.

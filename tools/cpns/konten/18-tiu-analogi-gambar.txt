@@ -1,0 +1,34 @@
+@slug tiu-analogi-gambar
+@subtes TIU
+@kelompok Figural
+@judul Analogi gambar
+@ringkas Gambar pertama berubah menjadi gambar kedua dengan aturan tertentu. Temukan aturannya, lalu terapkan pada gambar ketiga.
+@urut 8
+@materi
+## Bentuk soal
+Ada dua pasang gambar: **A → B** dan **C → ?**. Perubahan dari A ke B mengikuti satu aturan. Tugasmu menerapkan aturan yang sama pada C.
+
+## Jenis perubahan yang paling sering
+| Perubahan | Cara mengenali |
+|---|---|
+| Rotasi 90° searah jarum jam | Bagian atas pindah ke kanan |
+| Rotasi 90° berlawanan arah | Bagian atas pindah ke kiri |
+| Rotasi 180° | Atas jadi bawah sekaligus kiri jadi kanan |
+| Pencerminan kiri-kanan | Bagian kiri jadi kanan, atas tetap di atas |
+| Pergantian warna | Bangun kosong jadi hitam, atau sebaliknya |
+| Penambahan unsur | Jumlah titik, garis, atau sisi bertambah |
+| Gabungan | Misalnya diputar sekaligus warnanya dibalik |
+
+## Membedakan rotasi 180° dan pencerminan
+Ini jebakan paling sering. Ikuti satu **ciri kecil yang tidak simetris**, misalnya titik di dalam bangun:
+- Kalau titik pindah dari kiri atas ke kanan bawah, itu **rotasi 180°**.
+- Kalau titik pindah dari kiri atas ke kanan atas, itu **pencerminan kiri-kanan**.
+
+## Langkah kerja
+1. Bandingkan A dan B: apa yang berubah? Bentuk, arah, warna, jumlah?
+2. Rumuskan aturan sesingkat mungkin, misalnya "putar 90° searah jarum jam, warna dibalik".
+3. Terapkan ke C **di kepala atau di kertas buram**.
+4. Coret opsi yang salah satu cirinya tidak cocok. Biasanya tinggal satu.
+
+> **Trik:** putar kertas buram atau bayangkan kepala kamu miring 90°. Untuk soal rotasi, cara fisik ini sering lebih cepat daripada membayangkan.
+@soal

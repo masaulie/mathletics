@@ -4,7 +4,7 @@ $cp = current_path();
 $u = me();
 $ini = strtoupper(mb_substr(trim($u['nama'] ?? 'M'), 0, 1));
 $aktif = function (string $p) use ($cp): bool {
-    return in_array($p, ['/admin', '/belajar'], true) ? $cp === $p : str_starts_with($cp, $p);
+    return in_array($p, ['/admin', '/belajar', '/admin/cpns'], true) ? $cp === $p : str_starts_with($cp, $p);
 };
 ?>
 <aside class="sidebar <?= h($variant) ?><?= $variant === 'admin' ? ' drawer' : '' ?>" id="sidebar">
@@ -20,6 +20,14 @@ $aktif = function (string $p) use ($cp): bool {
         <a class="navi" href="<?= h(url($p)) ?>" title="<?= h($l) ?>"<?= $aktif($p) ? ' aria-current="page"' : '' ?>><span class="iw"><?= icon($i) ?></span><span class="tx"><?= h($l) ?></span></a>
       <?php endforeach; ?>
     </nav>
+    <?php if (!empty($menu2)): ?>
+    <div class="sb-label"><?= h($menu2[0]) ?></div>
+    <nav class="sb-nav" aria-label="<?= h($menu2[0]) ?>">
+      <?php foreach ($menu2[1] as [$p, $l, $i]): ?>
+        <a class="navi" href="<?= h(url($p)) ?>" title="<?= h($l) ?>"<?= $aktif($p) ? ' aria-current="page"' : '' ?>><span class="iw"><?= icon($i) ?></span><span class="tx"><?= h($l) ?></span></a>
+      <?php endforeach; ?>
+    </nav>
+    <?php endif; ?>
     <div class="sb-label">Akun</div>
     <div class="sb-nav">
       <a class="navi" href="<?= h(url('akun')) ?>" title="Akun"<?= $cp === '/akun' ? ' aria-current="page"' : '' ?>><span class="iw"><?= icon('lock') ?></span><span class="tx">Akun dan password</span></a>
