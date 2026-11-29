@@ -112,7 +112,13 @@
     if (dlg && typeof dlg.showModal === 'function') {
       var form = $('tungguForm');
       document.querySelectorAll('[data-jenjang]').forEach(function (t) {
-        t.addEventListener('click', function () { form.style.display = 'none'; dlg.showModal(); });
+        t.addEventListener('click', function () {
+          form.style.display = 'none';
+          dlg.showModal();
+          var kode = t.getAttribute('data-jenjang');
+          var pilih = kode && dlg.querySelector('.pjl button[data-kode="' + kode + '"]');
+          if (pilih) pilih.click();
+        });
       });
       var tutup = $('jenjangTutup');
       if (tutup) tutup.addEventListener('click', function () { dlg.close(); });

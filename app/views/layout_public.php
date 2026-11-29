@@ -16,6 +16,7 @@ $nama = setting('nama_usaha', 'Mathletics');
     <nav class="nav" aria-label="Menu utama">
       <a class="pillbtn opt" href="<?= h(url('paket')) ?>">Paket</a>
       <a class="pillbtn opt" href="<?= h(url('tes')) ?>">Tes gratis</a>
+      <button type="button" class="pillbtn" data-jenjang="UMUM">CPNS</button>
       <?php if ($u): ?><a class="pillbtn solid" href="<?= h(url(home_for($u))) ?>">Buka akun</a><?php else: ?><a class="pillbtn solid" href="<?= h(url('masuk')) ?>"><?= icon('out') ?>&nbsp;Masuk</a><?php endif; ?>
     </nav>
   </div>
