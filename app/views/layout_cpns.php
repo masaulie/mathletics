@@ -6,12 +6,13 @@ require __DIR__ . '/_head.php';
 $wa = setting('wa');
 $nama = setting('nama_usaha', 'Mathletics');
 $waTeks = 'Halo, saya mau tanya soal persiapan CPNS di Mathletics.';
+$badgeCpns = '<span class="cpns-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor"/></svg><span>CPNS</span></span>';
 ?>
 <body class="pub cpns">
 <?php require __DIR__ . '/_bg.php'; ?>
 <header class="liquid">
   <div class="in">
-    <a class="brand" href="<?= h(url('')) ?>" aria-label="<?= h($nama) ?> CPNS"><?= brand_mark() ?><span>Math<b>letics</b></span><em class="brand-tag">CPNS</em></a>
+    <a class="brand brand-cpns" href="<?= h(url('')) ?>" aria-label="<?= h($nama) ?> CPNS"><span>Math<b>letics</b></span><?= $badgeCpns ?></a>
     <nav class="nav" aria-label="Menu utama">
       <a class="pillbtn opt" href="#materi">Materi SKD</a>
       <a class="pillbtn opt" href="#kalkulator">Hitung nilai</a>
@@ -25,7 +26,7 @@ $waTeks = 'Halo, saya mau tanya soal persiapan CPNS di Mathletics.';
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="<?= h(url('')) ?>"><?= brand_mark() ?><span>Math<b>letics</b></span><em class="brand-tag">CPNS</em></a>
+        <a class="brand brand-cpns" href="<?= h(url('')) ?>"><span>Math<b>letics</b></span><?= $badgeCpns ?></a>
         <p class="mute foot-about">Persiapan SKD CPNS online dari tim Mathletics: materi TWK, TIU, dan TKP, latihan dengan simulasi CAT, dan pembahasan yang bisa diikuti.</p>
       </div>
       <nav aria-label="Tautan situs">
