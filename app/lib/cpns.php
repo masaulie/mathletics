@@ -127,7 +127,9 @@ function cpns_siap(): void
             foreach (cpns_tabel(is_mysql()) as $t => $sqls) {
                 if (!tabel_ada($t)) foreach ($sqls as $sql) db()->exec($sql);
             }
-            if (!(int)val('SELECT COUNT(*) FROM cpns_bab')) cpns_impor_bawaan();
+            // tambahkan bab/soal/tryout bawaan yang belum ada; data yang sudah ada (termasuk yang diubah admin) tidak ditimpa.
+            // Naikkan CPNS_SKEMA setiap kali app/data/cpns-seed.json diperbarui agar isinya ikut terpasang di hosting.
+            cpns_impor_bawaan();
             set_setting('cpns_skema', CPNS_SKEMA);
         }
         $siap = true;
