@@ -1,0 +1,4 @@
+# folder isi: tidak boleh menjalankan skrip apa pun
+<FilesMatch "\.(php\d?|phtml|phar|cgi|pl|py|sh|html?|svg)$">
+Require all denied
+</FilesMatch>

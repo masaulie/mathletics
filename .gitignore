@@ -6,3 +6,9 @@ error_log
 *.sql
 .vscode/sftp.json
 __pycache__/
+
+asas/data/*.json
+asas/gambar/*
+!asas/gambar/.htaccess
+storage/asas/
+app/data.sqlite

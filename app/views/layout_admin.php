@@ -13,6 +13,7 @@ $menu2 = ['CPNS', [
   ['/admin/cpns', 'Ringkasan CPNS', 'star'], ['/admin/cpns/peserta', 'Peserta CPNS', 'users'], ['/admin/cpns/tryout', 'Tryout CPNS', 'test'],
   ['/admin/cpns/soal', 'Bank soal CPNS', 'list'], ['/admin/cpns/bab', 'Materi CPNS', 'book'],
 ]];
+$menu3 = ['ASAS IPS 7', [['/admin/asas', 'Pantau ujian', 'clock'], ['/admin/asas/soal', 'Soal ASAS', 'list']]];
 ?>
 <body class="shell-b">
 <?php require __DIR__ . '/_bg.php'; ?>

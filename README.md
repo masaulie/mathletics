@@ -16,6 +16,12 @@ PHP 8.1 atau lebih baru + MySQL. Tanpa composer, tanpa proses build.
 - Panel admin: menu CPNS di `/admin/cpns` (peserta dan aktivasi Premium, tryout dan susun ulang otomatis, bank soal dengan gambar dan impor CSV, materi). Harga Premium diatur di Pengaturan.
 - Mengubah atau menambah konten bawaan: sunting `tools/cpns/konten/*.txt` atau generator `tools/cpns/gen.py`, jalankan `python3 tools/cpns/build.py`, lalu naikkan `CPNS_SKEMA` di `app/lib/cpns.php` agar isi baru terpasang otomatis di hosting, atau klik "Pasang soal bawaan yang belum ada" di admin. Soal yang sudah ada tidak ditimpa.
 
+## Ujian ASAS IPS 7 (asas.mathletics.id)
+- Root subdomain: `public_html/asas`. Halaman, gaya, dan soal dilayani statis; hanya `asas/api.php` yang memakai PHP (tanpa database, tanpa sesi). Data: satu berkas per siswa di `storage/asas/peserta`.
+- Panel admin: `/admin/asas` (buka/tutup ujian, pantau, buka kunci perangkat, reset, CSV) dan `/admin/asas/soal` (edit soal, kunci, hint, gambar).
+- Setelah mengubah `asas/app.css`, `asas/app.js`, atau `tools/asas/soal.txt`: jalankan `python3 tools/asas/build.py`.
+- Uji beban: `node tools/asas/uji-beban.mjs https://asas.mathletics.id 128` (buka ujian dan set menit kirim 0 dulu, kosongkan peserta setelahnya).
+
 ## Cara pasang di cPanel
 1. Cadangkan isi `public_html` lama (zip + ekspor database) dan pindahkan keluar dari `public_html`.
 2. cPanel > "Select PHP Version": pilih 8.1 atau lebih baru. Pastikan ekstensi `pdo_mysql`, `mbstring`, `fileinfo` aktif.
