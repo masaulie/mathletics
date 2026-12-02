@@ -86,7 +86,14 @@ function db(): PDO
     return $pdo;
 }
 function is_mysql(): bool { return cfg('db_driver') !== 'sqlite'; }
-function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }
+function q(string $sql, array $p = []): PDOStatement
+{
+    // Mode pratinjau admin: halaman peserta hanya boleh membaca.
+    if (defined('PRATINJAU_RO') && preg_match('/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i', $sql)) throw new RuntimeException('pratinjau');
+    $s = db()->prepare($sql);
+    $s->execute($p);
+    return $s;
+}
 function all(string $sql, array $p = []): array { return q($sql, $p)->fetchAll(); }
 function one(string $sql, array $p = []): ?array { $r = q($sql, $p)->fetch(); return $r === false ? null : $r; }
 function val(string $sql, array $p = []) { $r = q($sql, $p)->fetch(PDO::FETCH_NUM); return $r ? $r[0] : null; }
@@ -192,6 +199,17 @@ function dispatch(): void
         $re = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', $p) . '$#';
         if (!preg_match($re, $path, $mt)) continue;
         $params = array_filter($mt, 'is_string', ARRAY_FILTER_USE_KEY);
+        if (pratinjau_ro()) {
+            if ($method === 'POST') {
+                if (in_array($path, ['/keluar', '/cpns/keluar'], true)) { unset($_SESSION['pratinjau']); redirect('admin/pratinjau'); }
+                $pesan = 'Ini mode pratinjau admin, jadi aksi ini tidak dijalankan dan tidak ada yang tersimpan.';
+                if (isset($_SERVER['HTTP_X_CSRF']) || str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'json') || str_contains((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'json')) json_out(['ok' => false, 'pesan' => $pesan, 'error' => $pesan], 403);
+                http_response_code(403);
+                view('pesan', ['judul' => 'Mode pratinjau', 'isi' => $pesan], $lay);
+                return;
+            }
+            if (!defined('PRATINJAU_RO')) define('PRATINJAU_RO', true);
+        }
         if ($method === 'POST' && !csrf_ok()) {
             http_response_code(419);
             view('pesan', ['judul' => 'Sesi habis', 'isi' => 'Halaman ini sudah kedaluwarsa. Muat ulang halaman sebelumnya lalu coba lagi.'], $lay);
@@ -221,9 +239,23 @@ function json_out(array $d, int $code = 200): never
 }
 
 /* ---------- autentikasi ---------- */
+/** Admin sedang melihat halaman peserta lewat mode pratinjau (di luar /admin). */
+function pratinjau_ro(): bool
+{
+    return !empty($_SESSION['pratinjau']) && !str_starts_with(current_path(), '/admin');
+}
 function me(): ?array
 {
     static $u = false;
+    if ($u === false && pratinjau_ro()) {
+        $adm = isset($_SESSION['uid']) ? one("SELECT id FROM users WHERE id=? AND aktif=1 AND peran='admin'", [$_SESSION['uid']]) : null;
+        $pv = $adm ? one('SELECT * FROM users WHERE id=?', [(int)$_SESSION['pratinjau']['uid']]) : null;
+        if ($pv) {
+            $u = ['harus_ganti' => 0, '_pratinjau' => true] + $pv;
+            return $u;
+        }
+        unset($_SESSION['pratinjau']);
+    }
     if ($u === false) {
         $u = isset($_SESSION['uid']) ? one('SELECT * FROM users WHERE id=? AND aktif=1', [$_SESSION['uid']]) : null;
         if (!$u) unset($_SESSION['uid']);

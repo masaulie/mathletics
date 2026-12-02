@@ -3,8 +3,7 @@ $title = $p['nama'];
 $ids = array_column($soal, 'id');
 $puNama = ['lima' => '50 : 50', 'tanya' => 'Tanya Pak Aul', 'salah' => 'Temukan jawaban salah'];
 ?>
-<a href="<?= h(url('admin/asas?kelas=' . $p['kelas'])) ?>" class="mute" style="text-decoration:none">&larr; Peserta <?= h($p['kelas']) ?></a>
-<h1 style="margin-top:12px"><?= h($p['nama']) ?></h1>
+<?= ui_head(h($p['nama']), [['Ujian ASAS', 'admin/asas'], ['Peserta ' . $p['kelas'], 'admin/asas?kelas=' . $p['kelas']]]) ?>
 <p class="meta"><span><?= h($p['kelas']) ?> absen <?= (int)$p['absen'] ?></span><span>Mulai <?= date('H.i.s', $p['mulai']) ?></span><span>Simpanan terakhir <?= date('H.i.s', $p['simpan']) ?></span><span><?= $p['selesai'] ? 'Terkirim ' . date('H.i.s', $p['selesai']) . ', bukti ' . h($p['bukti']) : 'Belum terkirim' ?></span></p>
 <div class="stack">
   <div class="stats">

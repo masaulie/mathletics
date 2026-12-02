@@ -1,12 +1,12 @@
 <?php $title = 'Pengaturan'; ?>
-<h1>Pengaturan</h1>
-<div class="tabs" id="ptabs" role="tablist">
+<?= ui_head('Pengaturan', [], '', 'Semua tab tersimpan sekaligus. Perubahan langsung berlaku di situs.') ?>
+<div class="tabs" id="ptabs" data-ctabs>
   <a href="#bayar" role="tab">Usaha &amp; pembayaran</a>
   <a href="#beranda" role="tab">Beranda</a>
   <a href="#cpns" role="tab">CPNS</a>
   <a href="#lanjut" role="tab">Lanjutan</a>
 </div>
-<form class="box" method="post" action="<?= h(url('admin/pengaturan')) ?>" enctype="multipart/form-data" style="max-width:720px">
+<form class="box" method="post" action="<?= h(url('admin/pengaturan')) ?>" enctype="multipart/form-data" style="max-width:780px" data-hotkey>
   <?= csrf_field() ?>
   <input type="hidden" name="_tab" id="ptab" value="bayar">
   <section data-tab="bayar">
@@ -31,7 +31,7 @@
     <div class="field"><label for="cpns_url">Alamat situs CPNS</label><input type="url" id="cpns_url" name="cpns_url" value="<?= h(setting('cpns_url')) ?>" placeholder="https://cpns.mathletics.id/"><div class="hint">Tujuan tombol CPNS di navbar, popup, dan banner beranda. Kosongkan untuk memakai https://cpns.mathletics.id/. Kalau subdomain belum aktif, isi dengan https://mathletics.id/cpns.</div></div>
     <div class="field"><label for="cpns_durasi">Masa aktif Premium (teks)</label><input type="text" id="cpns_durasi" name="cpns_durasi" value="<?= h(setting('cpns_durasi')) ?>" placeholder="3 bulan"></div>
     <?php foreach (['bimbel' => 'Bimbel Intensif', 'mandiri' => 'Belajar Mandiri', 'tryout' => 'Paket Tryout'] as $k => $nm): $kh = $k === 'tryout' ? 'cpns_harga' : 'cpns_harga_' . $k; ?>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+    <div class="grid2">
       <div class="field"><label for="<?= $kh ?>">Harga <?= $nm ?></label><input type="text" id="<?= $kh ?>" name="<?= $kh ?>" value="<?= h(setting($kh)) ?>" placeholder="<?= h(CPNS_HARGA_BAWAAN[$k][0]) ?>"><div class="hint">Kosong = <?= h(CPNS_HARGA_BAWAAN[$k][0]) ?>.</div></div>
       <div class="field"><label for="cpns_normal_<?= $k ?>">Harga normal (dicoret)</label><input type="text" id="cpns_normal_<?= $k ?>" name="cpns_normal_<?= $k ?>" value="<?= h(setting('cpns_normal_' . $k, CPNS_HARGA_BAWAAN[$k][1])) ?>"><div class="hint">Kosongkan kalau tidak sedang diskon.</div></div>
     </div>
@@ -41,14 +41,5 @@
     <h2>Lanjutan</h2>
     <div class="field"><label for="analitik">Kode analitik (opsional)</label><textarea id="analitik" name="analitik" rows="3" spellcheck="false"><?= h(setting('analitik')) ?></textarea><div class="hint">Tempel snippet dari Google Analytics, Plausible, atau Meta Pixel. Dipasang di halaman publik saja, bukan di panel admin atau siswa. Hanya tempel kode dari sumber yang Anda percaya.</div></div>
   </section>
-  <div class="row" style="margin-top:1rem"><button class="btn" type="submit">Simpan semua</button><span class="hint" style="margin:0">Semua tab tersimpan sekaligus.</span></div>
+  <div class="actbar"><span class="hint" style="margin:0">Ctrl+S untuk menyimpan</span><span class="sp"></span><button class="btn" type="submit"><?= ico('save') ?>Simpan semua</button></div>
 </form>
-<script>
-(function(){var t=document.querySelectorAll('#ptabs a'),s=document.querySelectorAll('section[data-tab]');
-function buka(k){var ada=false,h=document.getElementById('ptab');if(h)h.value=k;s.forEach(function(x){var on=x.getAttribute('data-tab')===k;x.hidden=!on;ada=ada||on});if(!ada)return buka('bayar');
-t.forEach(function(a){var on=a.getAttribute('href')==='#'+k;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-t.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var k=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+k);buka(k)})});
-buka(location.hash.slice(1)||'bayar');
-/* field wajib/invalid di tab tersembunyi: buka tabnya dulu */
-document.addEventListener('invalid',function(e){var sec=e.target.closest&&e.target.closest('section[data-tab]');if(sec&&sec.hidden)buka(sec.getAttribute('data-tab'))},true);})();
-</script>

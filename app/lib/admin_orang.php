@@ -138,7 +138,7 @@ function h_admin_cari(): void
     if (mb_strlen($q) >= 2) {
         $like = '%' . $q . '%';
         $hpLike = '%' . hp_cari($q) . '%';
-        $hasil['orang'] = all("SELECT id, nama, hp, email, peran, aktif FROM users WHERE peran<>'admin' AND (nama LIKE ? OR hp LIKE ? OR email LIKE ?) ORDER BY id DESC LIMIT 30", [$like, $hpLike, $like]);
+        $hasil['orang'] = all("SELECT id, nama, hp, email, peran, aktif FROM users WHERE peran<>'admin' AND " . bukan_pratinjau('users') . " AND (nama LIKE ? OR hp LIKE ? OR email LIKE ?) ORDER BY id DESC LIMIT 30", [$like, $hpLike, $like]);
         $hasil['daftar'] = all('SELECT d.id, d.nama_anak, d.nama_ortu, d.hp, d.status, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.nama_anak LIKE ? OR d.nama_ortu LIKE ? OR d.hp LIKE ? ORDER BY d.id DESC LIMIT 30', [$like, $like, $hpLike]);
         $hasil['tes'] = all('SELECT pc.token, pc.nama, pc.hp, pc.selesai, pc.skor, t.judul FROM percobaan pc JOIN tes t ON t.id=pc.tes_id WHERE pc.user_id IS NULL AND (pc.nama LIKE ? OR pc.hp LIKE ?) ORDER BY pc.id DESC LIMIT 20', [$like, $hpLike]);
         $hasil['tunggu'] = all('SELECT * FROM tunggu WHERE nama LIKE ? OR hp LIKE ? ORDER BY id DESC LIMIT 20', [$like, $hpLike]);

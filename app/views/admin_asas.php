@@ -2,20 +2,21 @@
 $title = 'ASAS IPS 7';
 $lab = ['selesai' => ['Terkirim', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'kuning'], 'menunggu' => ['Menunggu kiriman', 'kuning'], 'habis' => ['Waktu habis', 'merah']];
 ?>
-<div class="row" style="justify-content:space-between"><h1>ASAS IPS 7</h1><a class="btn ghost" href="<?= h(asas_url()) ?>" target="_blank" rel="noopener">Buka halaman ujian <?= icon('arrow') ?></a></div>
+<?= ui_head('Ujian ASAS IPS 7 ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/asas/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(asas_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"')) ?>
+<?= ui_tabs(['pantau' => ['Pantau peserta', url('admin/asas'), $semua], 'soal' => ['Soal', url('admin/asas/soal'), $nSoal]], 'pantau') ?>
 <div class="stack">
-  <div class="stats">
-    <div class="stat"><div class="si"><?= icon('users') ?></div><div><b><?= $semua ?></b><span>peserta masuk</span></div></div>
-    <div class="stat"><div class="si"><?= icon('clock') ?></div><div><b><?= $hit['mengerjakan'] ?></b><span>mengerjakan</span></div></div>
-    <div class="stat"><div class="si"><?= icon('check') ?></div><div><b><?= $hit['selesai'] ?></b><span>terkirim</span></div></div>
-    <div class="stat"><div class="si"><?= icon('file') ?></div><div><b><?= $hit['menunggu'] + $hit['habis'] ?></b><span>habis, belum kirim</span></div></div>
+  <div class="kpis" style="margin:0">
+    <div class="kpi in"><span class="ki"><?= ico('users') ?></span><span><span class="kl">Peserta masuk</span><span class="kv"><?= $semua ?></span></span></div>
+    <div class="kpi wr"><span class="ki"><?= ico('clock') ?></span><span><span class="kl">Sedang mengerjakan</span><span class="kv"><?= $hit['mengerjakan'] ?></span></span></div>
+    <div class="kpi ok"><span class="ki"><?= ico('check') ?></span><span><span class="kl">Terkirim</span><span class="kv"><?= $hit['selesai'] ?></span></span></div>
+    <div class="kpi ac"><span class="ki"><?= ico('alert') ?></span><span><span class="kl">Habis, belum kirim</span><span class="kv"><?= $hit['menunggu'] + $hit['habis'] ?></span></span></div>
   </div>
   <div class="cols c2" style="align-items:start">
     <div class="box">
       <h3>Pintu ujian: <?= $set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge merah">Ditutup</span>' ?></h3>
       <p class="mute" style="font-size:.9rem"><?= $set['buka'] ? 'Siswa bisa masuk sekarang. Tutup setelah semua masuk supaya tidak ada yang iseng mendaftar.' : 'Siswa belum bisa masuk. Buka tepat saat ujian dimulai.' ?></p>
       <form method="post" action="<?= h(url('admin/asas/buka')) ?>"><?= csrf_field() ?><input type="hidden" name="buka" value="<?= $set['buka'] ? '0' : '1' ?>"><button class="btn <?= $set['buka'] ? 'ghost' : '' ?> block" type="submit"><?= $set['buka'] ? 'Tutup pintu masuk' : 'Buka ujian' ?></button></form>
-      <div class="row" style="margin-top:14px"><a class="btn dark sm grow" href="<?= h(url('admin/asas/hasil.csv')) ?>">Unduh nilai (CSV)</a><a class="btn ghost sm grow" href="<?= h(url('admin/asas/soal')) ?>">Edit <?= $nSoal ?> soal</a></div>
+
     </div>
     <details class="box">
       <summary><b>Pengaturan ujian</b> <span class="mute" style="font-size:.85rem"><?= (int)$set['durasi'] ?> menit, kirim menit ke-<?= (int)$set['kirim'] ?></span></summary>

@@ -24,6 +24,13 @@ if (!is_file(APP . '/config.php')) {
 }
 
 set_exception_handler(function (Throwable $e): void {
+    if ($e->getMessage() === 'pratinjau') {
+        if (!headers_sent()) http_response_code(403);
+        echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mode pratinjau</title>'
+            . '<body style="font-family:system-ui,sans-serif;max-width:480px;margin:12vh auto;padding:0 20px;color:#0f172a">'
+            . '<h1 style="font-size:22px">Mode pratinjau</h1><p>Halaman ini perlu menyimpan data, jadi tidak dijalankan selama pratinjau admin.</p><p><a href="javascript:history.back()">Kembali</a></p></body>';
+        return;
+    }
     error_log('[mathletics] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     if (!headers_sent()) http_response_code(500);
     echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terjadi masalah</title>'
@@ -32,6 +39,6 @@ set_exception_handler(function (Throwable $e): void {
 });
 
 boot();
-foreach (['halaman', 'auth', 'ujian', 'siswa', 'admin_kit', 'admin', 'admin_orang', 'cpns', 'cpns_admin', 'asas_admin'] as $f) require APP . '/lib/' . $f . '.php';
+foreach (['halaman', 'auth', 'ujian', 'siswa', 'admin_kit', 'admin', 'admin_orang', 'admin_pratinjau', 'cpns', 'cpns_admin', 'asas_admin'] as $f) require APP . '/lib/' . $f . '.php';
 if (is_cpns_host()) cpns_host_guard();
 dispatch();
