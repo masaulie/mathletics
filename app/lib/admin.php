@@ -498,6 +498,8 @@ function h_admin_pengaturan_simpan(): void
     set_setting('cpns_url', mb_substr($cpns, 0, 200));
     set_setting('cpns_harga', mb_substr(post('cpns_harga'), 0, 40));
     set_setting('cpns_durasi', mb_substr(post('cpns_durasi'), 0, 40));
+    set_setting('cpns_harga_bimbel', mb_substr(post('cpns_harga_bimbel'), 0, 40));
+    set_setting('cpns_harga_mandiri', mb_substr(post('cpns_harga_mandiri'), 0, 40));
     if (!empty($_FILES['qris']['name'])) {
         $p = save_upload($_FILES['qris'], 'uploads', ['image/png' => 'png', 'image/jpeg' => 'jpg'], 3 * 1024 * 1024);
         if ($p) set_setting('qris', $p);

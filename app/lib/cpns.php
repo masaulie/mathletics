@@ -356,7 +356,7 @@ function h_cpns(): void
     $babs = [];
     try {
         cpns_siap();
-        $stat = cpns_jml_per_subtes() + ['bab' => (int)val('SELECT COUNT(*) FROM cpns_bab WHERE aktif=1'), 'tryout' => (int)val("SELECT COUNT(*) FROM cpns_tryout WHERE status='aktif'")];
+        $stat = cpns_jml_per_subtes() + ['bab' => (int)val('SELECT COUNT(*) FROM cpns_bab WHERE aktif=1'), 'tryout' => (int)val("SELECT COUNT(*) FROM cpns_tryout WHERE status='aktif'"), 'premium' => (int)val("SELECT COUNT(*) FROM cpns_tryout WHERE status='aktif' AND premium=1")];
         $babs = cpns_bab_semua();
     } catch (Throwable $e) {
         error_log('[mathletics cpns] ' . $e->getMessage());

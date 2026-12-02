@@ -553,6 +553,51 @@ dialog.pj .tutup{margin-top:1rem}
 .jalur-kartu.gelap{background:linear-gradient(140deg,#0f172a 0%,#4c0519 60%,#9f1239 100%);border-color:#4c0519;color:#fff}
 .jalur-kartu.gelap p{color:rgba(255,255,255,.82)}
 
+/* ===== CPNS: kartu paket + tabel perbandingan ===== */
+.pk-grid{display:grid;gap:1.1rem;align-items:stretch;margin-top:.6rem}
+@media(min-width:640px){.pk-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.pk-grid{grid-template-columns:repeat(4,1fr)}}
+.pk-kartu{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #f1f5f9;border-radius:1.75rem;padding:.6rem;box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 36px -28px rgba(15,23,42,.35);transition:transform .35s var(--ease),box-shadow .35s ease}
+.pk-kartu:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(15,23,42,.04),0 30px 50px -28px rgba(225,29,72,.45)}
+.pk-kartu.pk-gelap{color:#fff;background:linear-gradient(165deg,#1e1b2e 0%,#3b0a1c 55%,#881337 100%);border-color:transparent;box-shadow:0 30px 60px -30px rgba(136,19,55,.8)}
+.pk-media{position:relative;overflow:hidden;border-radius:1.3rem}
+.pk-media img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s var(--ease)}
+.pk-kartu:hover .pk-media img{transform:scale(1.04)}
+.pk-pita{position:absolute;top:.7rem;left:.7rem;padding:.38rem .75rem;border-radius:999px;background:rgba(255,255,255,.95);color:var(--r600);font:800 .66rem/1 var(--f);letter-spacing:.02em;box-shadow:0 6px 14px -6px rgba(15,23,42,.35)}
+.pk-gelap .pk-pita{background:linear-gradient(135deg,#fde68a,#fbbf24);color:#78350f}
+.pk-isi{display:flex;flex-direction:column;flex:1;padding:1.1rem .9rem .9rem}
+.pk-nama{margin:0;font:800 1.15rem/1.2 var(--f);letter-spacing:-.02em;color:inherit}
+.pk-tag{margin:.25rem 0 0;font-size:.82rem;font-weight:600;color:var(--mute)}
+.pk-gelap .pk-tag{color:rgba(255,255,255,.65)}
+.pk-harga{margin:1rem 0 1.1rem;padding-bottom:1rem;border-bottom:1px solid #f1f5f9;font:800 1.75rem/1 var(--f);letter-spacing:-.04em;color:var(--ink)}
+.pk-gelap .pk-harga{color:#fff;border-bottom-color:rgba(255,255,255,.12)}
+.pk-fitur{flex:1;display:grid;align-content:start;gap:.7rem;margin:0 0 1.3rem;padding:0;list-style:none}
+.pk-fitur li{display:flex;gap:.6rem;align-items:flex-start;font-size:.87rem;font-weight:600;line-height:1.4;color:var(--ink2)}
+.pk-gelap .pk-fitur li{color:rgba(255,255,255,.92)}
+.pk-cek{flex:none;display:grid;place-items:center;width:1.25rem;height:1.25rem;margin-top:.05rem;border-radius:999px;background:var(--r50);color:var(--r600)}
+.pk-gelap .pk-cek{background:rgba(253,230,138,.18);color:#fde68a}
+.pk-cek .ic{width:12px;height:12px;stroke-width:3}
+.pk-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1rem;border-radius:1rem;background:var(--r50);color:var(--r700);font:800 .88rem var(--f);text-decoration:none;transition:background .25s ease,color .25s ease,transform .25s ease}
+.pk-btn .ic{width:18px;height:18px;transition:transform .25s ease}
+.pk-btn:hover{background:var(--r600);color:#fff}
+.pk-btn:hover .ic{transform:translateX(3px)}
+.pk-gelap .pk-btn{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;box-shadow:0 12px 24px -10px rgba(244,63,94,.7)}
+.pk-gelap .pk-btn:hover{background:#fff;color:var(--r700)}
+.pk-tabel-wrap{overflow-x:auto;background:#fff;border:1.5px solid var(--pl);border-radius:1.6rem;-webkit-overflow-scrolling:touch}
+.pk-tabel{width:100%;min-width:720px;border-collapse:collapse;font-size:.88rem}
+.pk-tabel th,.pk-tabel td{padding:.85rem 1rem;border-bottom:1px solid var(--pl);text-align:center;vertical-align:middle}
+.pk-tabel tbody th{text-align:left;font-weight:700;color:var(--ink2)}
+.pk-tabel thead th{font:800 .95rem var(--f);color:var(--ink);padding-top:1.2rem}
+.pk-tabel thead th:first-child{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.pk-tabel thead small{display:block;margin-top:.2rem;font-size:.78rem;font-weight:700;color:var(--r600)}
+.pk-tabel .pk-top{background:#fff7f8}
+.pk-tabel thead th.pk-top{box-shadow:inset 0 3px 0 var(--r500)}
+.pk-tabel .pk-teks{font-size:.78rem;font-weight:700;color:var(--mute)}
+.pk-tabel tfoot td,.pk-tabel tfoot th{border-bottom:0;padding-bottom:1.2rem}
+.pk-ya{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:999px;background:#dcfce7;color:#16a34a}
+.pk-ya .ic{width:15px;height:15px;stroke-width:2.4}
+.pk-tidak{color:var(--mute2);font-weight:700}
+
 /* ===== situs CPNS ===== */
 .brand-cpns{gap:.55rem}
 .cpns-badge{display:inline-flex;align-items:center;gap:.45rem;height:2.15rem;padding:0 .8rem 0 .4rem;border-radius:999px;
