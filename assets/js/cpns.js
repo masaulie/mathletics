@@ -274,4 +274,43 @@
       rl.querySelectorAll('.rv').forEach(function (r) { r.addEventListener('toggle', function () { if (r.open) math(r); }); });
     }
   });
+  /* ---------- beranda CPNS: carousel paket + animasi muncul ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var grid = document.querySelector('.pk-grid'), dots = document.querySelector('.pk-dots');
+    if (grid && dots) {
+      var kartu = [].slice.call(grid.children);
+      kartu.forEach(function (k, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Paket ' + (i + 1));
+        b.addEventListener('click', function () { grid.scrollTo({ left: k.offsetLeft - (grid.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' }); });
+        dots.appendChild(b);
+      });
+      var tombol = [].slice.call(dots.children), jalan = false;
+      function aktif() {
+        jalan = false;
+        var tengah = grid.scrollLeft + grid.clientWidth / 2, best = 0, jarak = 1e9;
+        kartu.forEach(function (k, i) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - tengah); if (d < jarak) { jarak = d; best = i; } });
+        kartu.forEach(function (k, i) { k.classList.toggle('aktif', i === best); tombol[i].classList.toggle('on', i === best); });
+      }
+      grid.addEventListener('scroll', function () { if (!jalan) { jalan = true; requestAnimationFrame(aktif); } }, { passive: true });
+      window.addEventListener('resize', aktif);
+      aktif();
+      grid.classList.add('siap');
+    }
+
+    if (!('IntersectionObserver' in window) || !document.querySelector('.cp-hero')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var target = document.querySelectorAll('.pk-kartu, .alurbelajar li, .cp-split, .pk-tabel-wrap, .soalcard, .calc, .skdcard, .peta-kol, .alur li, .faq details, .cp-wait, .sec-head');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    target.forEach(function (el) {
+      var sib = [].slice.call(el.parentElement.children).filter(function (x) { return x.tagName === el.tagName; });
+      el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 0.08 + 's');
+      el.classList.add('muncul');
+      io.observe(el);
+    });
+    document.documentElement.classList.add('js-anim');
+  });
 })();

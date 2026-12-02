@@ -126,6 +126,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
       </article>
       <?php endforeach; ?>
     </div>
+    <div class="pk-dots" aria-hidden="true"></div>
   </div>
 </section>
 

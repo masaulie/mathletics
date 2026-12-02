@@ -1048,3 +1048,104 @@ body.cpns.login{padding-bottom:0}
 .unggul b{display:block;font-size:1.02rem;font-weight:800;margin-bottom:.35rem}
 .unggul p{margin:0;font-size:.88rem;line-height:1.6;color:var(--mute)}
 .jalur-sec .sec-head{margin-bottom:1.2rem}
+
+/* ===== CPNS: optimasi ponsel + animasi ===== */
+.foot-grid .brand b{font-size:inherit;color:var(--r600)}
+.pk-dots{display:none}
+/* muncul saat discroll (hanya aktif kalau JS jalan) */
+.js-anim .muncul{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.js-anim .muncul.tampak{opacity:1;transform:none}
+/* kilau tombol paket unggulan */
+.pk-gelap .pk-btn{position:relative;overflow:hidden}
+.pk-gelap .pk-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:pkKilau 3.2s ease-in-out infinite}
+@keyframes pkKilau{0%,55%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.js-anim .muncul{opacity:1;transform:none}.pk-gelap .pk-btn::after{display:none}}
+
+@media(max-width:639px){
+  .sec{padding:2.2rem 0}
+  .sec-head{margin-bottom:1.2rem}
+  .sec-lead{font-size:.92rem}
+  /* navbar: badge cukup lambang, tombol tidak patah baris */
+  .brand-cpns{gap:.4rem}
+  .liquid .pillbtn{white-space:nowrap;padding:0 .85rem}
+  .liquid .cpns-badge{height:1.9rem;padding:0 .35rem}
+  .liquid .cpns-badge i,.liquid .cpns-badge span{display:none}
+  .liquid .cpns-badge img{height:1.35rem}
+  /* hero */
+  .cp-banner{border-radius:1.8rem;padding:1.6rem 1.15rem 0}
+  .cp-copy .lead{font-size:.95rem;line-height:1.65}
+  .cp-copy .cta{flex-direction:column;gap:.6rem}
+  .cp-copy .cta .btn{width:100%;justify-content:center}
+  .cp-copy .btn.white{letter-spacing:.03em;font-size:.76rem}
+  .cp-facts{gap:.9rem 1.2rem;margin-top:1.4rem}
+  .cp-facts b{font-size:1.4rem}
+
+  /* carousel geser: paket, subtes SKD, langkah belajar */
+  .pk-grid,.skd,.alurbelajar{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:.4rem 1.25rem 1rem;scroll-padding:0 1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .pk-grid::-webkit-scrollbar,.skd::-webkit-scrollbar,.alurbelajar::-webkit-scrollbar{display:none}
+  .pk-kartu,.skdcard,.alurbelajar li{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
+  .alurbelajar li{flex-basis:80%}
+  .pk-kartu:hover,.skdcard:hover{transform:none}
+  .pk-kartu{transition:transform .35s var(--ease),opacity .35s ease,box-shadow .35s ease}
+  .pk-grid.siap .pk-kartu:not(.aktif){transform:scale(.94);opacity:.7}
+  .pk-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.2rem}
+  .pk-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--r200);cursor:pointer;transition:width .3s var(--ease),background .3s ease}
+  .pk-dots button.on{width:22px;background:var(--r600)}
+  .pk-media img{aspect-ratio:16/9}
+  .pk-isi{padding:.95rem .75rem .75rem}
+  .pk-harga{margin:.75rem 0 .85rem;padding-bottom:.8rem;font-size:1.55rem}
+  .pk-fitur{gap:.55rem;margin-bottom:1rem}
+  .pk-fitur li{font-size:.84rem}
+
+  /* tabel perbandingan: nama fitur jadi baris sendiri, 4 kolom centang di bawahnya */
+  .pk-tabel-wrap{overflow:visible;border-radius:1.4rem}
+  .pk-tabel{min-width:0;display:block}
+  .pk-tabel thead,.pk-tabel tbody,.pk-tabel tfoot{display:block}
+  .pk-tabel tr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--pl)}
+  .pk-tabel th,.pk-tabel td{border-bottom:0;padding:.55rem .25rem}
+  .pk-tabel thead tr{position:sticky;top:64px;z-index:2;background:#fff;border-radius:1.4rem 1.4rem 0 0;box-shadow:0 6px 12px -10px rgba(15,23,42,.3)}
+  .pk-tabel thead th:first-child,.pk-tabel tfoot th{display:none}
+  .pk-tabel thead th{padding:.8rem .2rem .6rem;font-size:.72rem;line-height:1.2}
+  .pk-tabel thead small{font-size:.64rem}
+  .pk-tabel tbody th{grid-column:1/-1;padding:.75rem .9rem 0;font-size:.82rem}
+  .pk-tabel tbody td{padding:.45rem .2rem .7rem}
+  .pk-tabel .pk-top{background:transparent}
+  .pk-tabel thead th.pk-top{background:#fff7f8}
+  .pk-tabel .pk-teks{font-size:.68rem}
+  .pk-ya{width:1.4rem;height:1.4rem}
+  .pk-tabel tfoot tr{border-bottom:0;padding:.4rem .3rem .3rem;gap:.3rem}
+  .pk-tabel tfoot td{padding:.3rem 0}
+  .pk-tabel tfoot .btn.sm{min-height:36px;padding:.3rem;font-size:.72rem}
+
+  /* langkah belajar & subtes lebih ringkas */
+  .alurbelajar li{padding:1.2rem}
+  .alurbelajar li::after{font-size:2rem}
+  .skdcard{padding:1.2rem;gap:.9rem}
+  .cp-split{padding:1.1rem;border-radius:1.8rem;gap:1.3rem}
+
+  /* peta materi: chip digeser satu baris */
+  .peta-kol{padding:1.1rem 0 1.1rem 1.1rem;overflow:hidden}
+  .peta-chips{flex-wrap:nowrap;overflow-x:auto;padding:0 1.1rem .3rem 0;scrollbar-width:none}
+  .peta-chips::-webkit-scrollbar{display:none}
+  .peta-chips a{white-space:nowrap;flex:none}
+
+  /* alur seleksi jadi timeline */
+  .alur{gap:0;position:relative}
+  .alur li{background:none;border:0;border-radius:1.1rem;padding:.55rem .6rem .9rem;position:relative}
+  .alur li:not(:last-child)::before{content:"";position:absolute;left:calc(.6rem + 1.2rem - 1px);top:3rem;bottom:-.4rem;width:2px;background:var(--r100)}
+  .alur li.fokus{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1px solid var(--r200)}
+
+  /* kalkulator */
+  .calc-out{gap:.35rem}
+  .co{padding:.6rem .2rem;border-radius:.9rem}
+}
+.foot-grid .brand{color:var(--ink)}
+.pk-pita{left:auto;right:.7rem}
+.cp-split .ticks{margin-bottom:1.4rem}
+@media(max-width:639px){
+  .cp-wait{border-radius:1.8rem}
+  .cp-wait-art img{min-height:0;aspect-ratio:16/9;height:auto}
+  .cp-wait-form{padding:1.6rem 1.2rem}
+  .cp-wait-form .cta-row{display:flex;flex-direction:column;gap:.6rem}
+  .cp-wait-form .cta-row .btn{width:100%;justify-content:center}
+}
