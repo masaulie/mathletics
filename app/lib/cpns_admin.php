@@ -29,7 +29,6 @@ function h_admin_cpns(): void
         's' => $s, 'soal' => cpns_jml_per_subtes(), 'bab' => (int)val('SELECT COUNT(*) FROM cpns_bab'),
         'sesi' => all('SELECT se.*, t.judul, u.nama FROM cpns_sesi se JOIN cpns_tryout t ON t.id=se.tryout_id JOIN users u ON u.id=se.user_id WHERE se.selesai IS NOT NULL ORDER BY se.id DESC LIMIT 8'),
         'baru' => all("SELECT * FROM users WHERE peran='peserta' ORDER BY id DESC LIMIT 6"),
-        'err' => flashes(),
     ], 'admin');
 }
 
@@ -44,7 +43,7 @@ function h_admin_cpns_impor(): void
 /* ---------- bab materi ---------- */
 function h_admin_cpns_bab(): void
 {
-    view('admin_cpns_bab', ['babs' => cpns_bab_semua(true), 'jml' => cpns_jml_soal(), 'err' => flashes()], 'admin');
+    view('admin_cpns_bab', ['babs' => cpns_bab_semua(true), 'jml' => cpns_jml_soal()], 'admin');
 }
 
 function h_admin_cpns_bab_form(array $a): void
@@ -52,7 +51,7 @@ function h_admin_cpns_bab_form(array $a): void
     $b = $a['id'] === 'baru' ? ['id' => 0, 'subtes' => qs('subtes', 'TWK'), 'kelompok' => '', 'slug' => '', 'judul' => '', 'ringkas' => '', 'materi' => '', 'urut' => 99, 'aktif' => 1]
         : one('SELECT * FROM cpns_bab WHERE id=?', [(int)$a['id']]);
     if (!$b) { not_found_admin(); return; }
-    view('admin_cpns_bab_form', ['b' => $b, 'err' => flashes(), 'math' => true], 'admin');
+    view('admin_cpns_bab_form', ['b' => $b, 'math' => true], 'admin');
 }
 
 function h_admin_cpns_bab_simpan(array $a): void
@@ -92,7 +91,7 @@ function h_admin_cpns_soal(): void
     $where = implode(' AND ', $w);
     $total = (int)val("SELECT COUNT(*) FROM cpns_soal s JOIN cpns_bab b ON b.id=s.bab_id WHERE $where", $p);
     $rows = all("SELECT s.*, b.judul AS bab_judul, b.subtes FROM cpns_soal s JOIN cpns_bab b ON b.id=s.bab_id WHERE $where ORDER BY " . cpns_urut_sql('b.subtes') . ', b.urut, s.id LIMIT 50 OFFSET ' . (($hal - 1) * 50), $p);
-    view('admin_cpns_soal', ['rows' => $rows, 'total' => $total, 'hal' => $hal, 'sub' => $sub, 'bab' => $bab, 'cari' => $cari, 'babs' => cpns_bab_semua(true), 'jmlSub' => cpns_jml_per_subtes(), 'err' => flashes(), 'math' => true], 'admin');
+    view('admin_cpns_soal', ['rows' => $rows, 'total' => $total, 'hal' => $hal, 'sub' => $sub, 'bab' => $bab, 'cari' => $cari, 'babs' => cpns_bab_semua(true), 'jmlSub' => cpns_jml_per_subtes(), 'math' => true], 'admin');
 }
 
 function h_admin_cpns_soal_form(array $a): void
@@ -106,7 +105,7 @@ function h_admin_cpns_soal_form(array $a): void
         $sub = (string)val('SELECT subtes FROM cpns_bab WHERE id=?', [$s['bab_id']]);
         $pratinjau = cpns_soal_js($s, $sub, true);
     }
-    view('admin_cpns_soal_form', ['s' => $s, 'babs' => cpns_bab_semua(true), 'pratinjau' => $pratinjau, 'err' => flashes(), 'math' => true], 'admin');
+    view('admin_cpns_soal_form', ['s' => $s, 'babs' => cpns_bab_semua(true), 'pratinjau' => $pratinjau, 'math' => true], 'admin');
 }
 
 function h_admin_cpns_soal_simpan(array $a): void
@@ -156,51 +155,42 @@ function h_admin_cpns_soal_hapus(array $a): void
 
 function h_admin_cpns_soal_templat(): void
 {
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="templat-soal-cpns.csv"');
-    echo "\xEF\xBB\xBF";
-    $o = fopen('php://output', 'w');
-    fputcsv($o, ['bab', 'tingkat', 'soal', 'a', 'b', 'c', 'd', 'e', 'kunci', 'skor', 'pembahasan'], ',', '"', '');
-    fputcsv($o, ['tiu-berhitung', '2', 'Hasil dari $25\\% \\times 480$ adalah ...', '100', '110', '120', '125', '140', 'C', '', '$\\frac{1}{4} \\times 480 = 120$.'], ',', '"', '');
-    fputcsv($o, ['tkp-pelayanan-publik', '2', 'Seorang warga datang mengeluh pelayanan lambat. Sikap Anda ...', 'Mendengarkan lalu membantu menyelesaikan', 'Meminta menunggu', 'Menyuruh ke loket lain', 'Mengabaikan', 'Menjelaskan aturan saja', '', '5,3,2,1,4', 'Mendengarkan dan menyelesaikan masalah adalah sikap pelayanan terbaik.'], ',', '"', '');
-    fclose($o);
-    exit;
+    csv_out('templat-soal-cpns.csv', ['bab', 'tingkat', 'soal', 'a', 'b', 'c', 'd', 'e', 'kunci', 'skor', 'pembahasan'], [
+        ['tiu-berhitung', '2', 'Hasil dari $25\\% \\times 480$ adalah ...', '100', '110', '120', '125', '140', 'C', '', '$\\frac{1}{4} \\times 480 = 120$.'],
+        ['tkp-pelayanan-publik', '2', 'Seorang warga datang mengeluh pelayanan lambat. Sikap Anda ...', 'Mendengarkan lalu membantu menyelesaikan', 'Meminta menunggu', 'Menyuruh ke loket lain', 'Mengabaikan', 'Menjelaskan aturan saja', '', '5,3,2,1,4', 'Mendengarkan dan menyelesaikan masalah adalah sikap pelayanan terbaik.'],
+    ], ',');
 }
 
 function h_admin_cpns_soal_impor(): void
 {
-    $f = $_FILES['csv'] ?? null;
-    if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 4 * 1024 * 1024 || !is_uploaded_file($f['tmp_name'])) {
+    $baris = csv_baca($_FILES['csv'] ?? null, 4 * 1024 * 1024, 11);
+    if ($baris === null) {
         flash('error', 'Pilih berkas CSV (maksimal 4 MB).');
         redirect('admin/cpns/soal');
     }
-    $isi = (string)preg_replace('/^\xEF\xBB\xBF/', '', (string)file_get_contents($f['tmp_name']));
-    $baris1 = strtok($isi, "\n") ?: '';
-    $delim = substr_count($baris1, ';') > substr_count($baris1, ',') ? ';' : ',';
-    $h = fopen('php://temp', 'r+');
-    fwrite($h, $isi);
-    rewind($h);
-    fgetcsv($h, 0, $delim, '"', '');
     $bab = [];
     foreach (all('SELECT id, slug, subtes FROM cpns_bab') as $r) $bab[$r['slug']] = $r;
     $ok = 0;
     $gagal = [];
-    $n = 1;
-    while (($r = fgetcsv($h, 0, $delim, '"', '')) !== false) {
-        $n++;
-        if (count(array_filter($r, fn($x) => trim((string)$x) !== '')) === 0) continue;
-        $r = array_pad(array_map(fn($x) => trim((string)$x), $r), 11, '');
-        [$slug, $tk, $teks, $oa, $ob, $oc, $od, $oe, $kunci, $skor, $bahas] = $r;
-        $b = $bab[$slug] ?? null;
-        $kunci = strtoupper($kunci);
-        $skorOk = (bool)preg_match('/^[1-5](,[1-5]){4}$/', str_replace(' ', '', $skor));
-        if (!$b || $teks === '' || in_array('', [$oa, $ob, $oc, $od, $oe], true) || ($b['subtes'] === 'TKP' ? !$skorOk : !in_array($kunci, ['A', 'B', 'C', 'D', 'E'], true))) {
-            $gagal[] = $n;
-            continue;
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        foreach ($baris as $n => [$slug, $tk, $teks, $oa, $ob, $oc, $od, $oe, $kunci, $skor, $bahas]) {
+            $b = $bab[$slug] ?? null;
+            $kunci = strtoupper($kunci);
+            $skorOk = (bool)preg_match('/^[1-5](,[1-5]){4}$/', str_replace(' ', '', $skor));
+            if (!$b || $teks === '' || in_array('', [$oa, $ob, $oc, $od, $oe], true) || ($b['subtes'] === 'TKP' ? !$skorOk : !in_array($kunci, ['A', 'B', 'C', 'D', 'E'], true))) {
+                $gagal[] = $n;
+                continue;
+            }
+            ins('INSERT INTO cpns_soal (bab_id, tingkat, teks, opsi_a, opsi_b, opsi_c, opsi_d, opsi_e, kunci, skor, pembahasan, contoh, aktif, dibuat) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,1,?)',
+                [$b['id'], min(3, max(1, (int)$tk ?: 2)), $teks, $oa, $ob, $oc, $od, $oe, $b['subtes'] === 'TKP' ? null : $kunci, $b['subtes'] === 'TKP' ? str_replace(' ', '', $skor) : null, $bahas, now()]);
+            $ok++;
         }
-        ins('INSERT INTO cpns_soal (bab_id, tingkat, teks, opsi_a, opsi_b, opsi_c, opsi_d, opsi_e, kunci, skor, pembahasan, contoh, aktif, dibuat) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,1,?)',
-            [$b['id'], min(3, max(1, (int)$tk ?: 2)), $teks, $oa, $ob, $oc, $od, $oe, $b['subtes'] === 'TKP' ? null : $kunci, $b['subtes'] === 'TKP' ? str_replace(' ', '', $skor) : null, $bahas, now()]);
-        $ok++;
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
     }
     audit('cpns_impor_csv', "$ok soal");
     flash($ok ? 'ok' : 'error', "$ok soal diimpor." . ($gagal ? ' Baris dilewati (cek bab, kelima opsi, kunci/skor): ' . implode(', ', array_slice($gagal, 0, 30)) . (count($gagal) > 30 ? ', ...' : '') : ''));
@@ -211,7 +201,7 @@ function h_admin_cpns_soal_impor(): void
 function h_admin_cpns_tryout(): void
 {
     $rows = all('SELECT t.*, (SELECT COUNT(*) FROM cpns_tryout_soal ts WHERE ts.tryout_id=t.id) AS jml, (SELECT COUNT(*) FROM cpns_sesi se WHERE se.tryout_id=t.id AND se.selesai IS NOT NULL) AS dikerjakan, (SELECT AVG(se.total) FROM cpns_sesi se WHERE se.tryout_id=t.id AND se.selesai IS NOT NULL) AS rata FROM cpns_tryout t ORDER BY t.urut, t.id');
-    view('admin_cpns_tryout', ['rows' => $rows, 'err' => flashes()], 'admin');
+    view('admin_cpns_tryout', ['rows' => $rows], 'admin');
 }
 
 function h_admin_cpns_tryout_form(array $a): void
@@ -225,7 +215,7 @@ function h_admin_cpns_tryout_form(array $a): void
         foreach (all('SELECT b.subtes, COUNT(*) AS n FROM cpns_tryout_soal ts JOIN cpns_soal s ON s.id=ts.soal_id JOIN cpns_bab b ON b.id=s.bab_id WHERE ts.tryout_id=? GROUP BY b.subtes', [$t['id']]) as $r) $kom[$r['subtes']] = (int)$r['n'];
         $sesi = all('SELECT se.*, u.nama, u.hp FROM cpns_sesi se JOIN users u ON u.id=se.user_id WHERE se.tryout_id=? ORDER BY se.id DESC LIMIT 200', [$t['id']]);
     }
-    view('admin_cpns_tryout_form', ['t' => $t, 'kom' => $kom, 'sesi' => $sesi, 'stok' => cpns_jml_per_subtes(), 'err' => flashes()], 'admin');
+    view('admin_cpns_tryout_form', ['t' => $t, 'kom' => $kom, 'sesi' => $sesi, 'stok' => cpns_jml_per_subtes()], 'admin');
 }
 
 function h_admin_cpns_tryout_simpan(array $a): void
@@ -290,72 +280,19 @@ function h_admin_cpns_tryout_susun(array $a): void
     redirect('admin/cpns/tryout/' . $t['id']);
 }
 
-/* ---------- peserta ---------- */
+/* ---------- peserta (profil, Premium, reset, aktif ada di admin_orang.php) ---------- */
 function h_admin_cpns_peserta(): void
 {
     $cari = qs('q');
-    $w = "u.peran='peserta'";
+    $akses = qs('akses');
+    $w = ["u.peran='peserta'"];
     $p = [];
-    if ($cari !== '') { $w .= ' AND (u.nama LIKE ? OR u.hp LIKE ? OR u.email LIKE ?)'; $p = ['%' . $cari . '%', '%' . normalize_hp($cari) . '%', '%' . $cari . '%']; }
-    $rows = all("SELECT u.*, pr.sampai, (SELECT COUNT(*) FROM cpns_sesi se WHERE se.user_id=u.id AND se.selesai IS NOT NULL) AS tryout, (SELECT COUNT(*) FROM cpns_latihan l WHERE l.user_id=u.id) AS latihan, (SELECT MAX(se.total) FROM cpns_sesi se WHERE se.user_id=u.id) AS terbaik FROM users u LEFT JOIN cpns_premium pr ON pr.user_id=u.id WHERE $w ORDER BY u.id DESC LIMIT 300", $p);
-    view('admin_cpns_peserta', ['rows' => $rows, 'cari' => $cari, 'err' => flashes()], 'admin');
-}
-
-function h_admin_cpns_peserta_detail(array $a): void
-{
-    $u = one("SELECT * FROM users WHERE id=? AND peran<>'admin'", [(int)$a['id']]);
-    if (!$u) { not_found_admin(); return; }
-    $prog = [];
-    foreach (all('SELECT b.subtes, b.judul, COUNT(*) AS n, SUM(l.nilai) AS nilai FROM cpns_latihan l JOIN cpns_soal s ON s.id=l.soal_id JOIN cpns_bab b ON b.id=s.bab_id WHERE l.user_id=? GROUP BY b.id, b.subtes, b.judul ORDER BY ' . cpns_urut_sql('b.subtes') . ', b.judul', [$u['id']]) as $r) $prog[] = $r;
-    view('admin_cpns_peserta_detail', [
-        'u' => $u, 'prem' => one('SELECT * FROM cpns_premium WHERE user_id=?', [$u['id']]), 'prog' => $prog,
-        'sesi' => all('SELECT se.*, t.judul FROM cpns_sesi se JOIN cpns_tryout t ON t.id=se.tryout_id WHERE se.user_id=? ORDER BY se.id DESC LIMIT 50', [$u['id']]),
-        'err' => flashes(), 'kred' => $_SESSION['kred_cpns'] ?? null,
-    ], 'admin');
-    unset($_SESSION['kred_cpns']);
-}
-
-function h_admin_cpns_premium(array $a): void
-{
-    $id = (int)$a['id'];
-    if (!val("SELECT COUNT(*) FROM users WHERE id=? AND peran<>'admin'", [$id])) redirect('admin/cpns/peserta');
-    if (post('aksi') === 'cabut') {
-        q('DELETE FROM cpns_premium WHERE user_id=?', [$id]);
-        flash('ok', 'Premium dicabut.');
-    } else {
-        $sampai = post('sampai');
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $sampai) || !strtotime($sampai)) {
-            $bulan = max(1, min(24, (int)post('bulan', '3')));
-            $sampai = date('Y-m-d', strtotime("+$bulan months"));
-        }
-        $cat = mb_substr(post('catatan'), 0, 160);
-        if (val('SELECT COUNT(*) FROM cpns_premium WHERE user_id=?', [$id])) q('UPDATE cpns_premium SET sampai=?, catatan=?, diubah=? WHERE user_id=?', [$sampai, $cat, now(), $id]);
-        else q('INSERT INTO cpns_premium (user_id, sampai, catatan, diubah) VALUES (?,?,?,?)', [$id, $sampai, $cat, now()]);
-        flash('ok', 'Premium aktif sampai ' . tgl($sampai) . '.');
-    }
-    audit('cpns_premium', '#' . $id);
-    redirect('admin/cpns/peserta/' . $id);
-}
-
-function h_admin_cpns_reset(array $a): void
-{
-    $u = one("SELECT * FROM users WHERE id=? AND peran<>'admin'", [(int)$a['id']]);
-    if (!$u) redirect('admin/cpns/peserta');
-    $pw = temp_password();
-    q('UPDATE users SET sandi=?, harus_ganti=1 WHERE id=?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
-    $_SESSION['kred_cpns'] = $pw;
-    audit('cpns_reset_sandi', '#' . $u['id']);
-    redirect('admin/cpns/peserta/' . $u['id']);
-}
-
-function h_admin_cpns_aktif(array $a): void
-{
-    $u = one("SELECT * FROM users WHERE id=? AND peran<>'admin'", [(int)$a['id']]);
-    if (!$u) redirect('admin/cpns/peserta');
-    q('UPDATE users SET aktif=? WHERE id=?', [(int)$u['aktif'] ? 0 : 1, $u['id']]);
-    flash('ok', (int)$u['aktif'] ? 'Akun dinonaktifkan.' : 'Akun diaktifkan lagi.');
-    audit('cpns_aktif', '#' . $u['id']);
-    redirect('admin/cpns/peserta/' . $u['id']);
+    if ($cari !== '') { $w[] = '(u.nama LIKE ? OR u.hp LIKE ? OR u.email LIKE ?)'; array_push($p, '%' . $cari . '%', '%' . hp_cari($cari) . '%', '%' . $cari . '%'); }
+    if ($akses === 'premium') { $w[] = 'pr.sampai >= ?'; $p[] = date('Y-m-d'); }
+    if ($akses === 'gratis') { $w[] = '(pr.sampai IS NULL OR pr.sampai < ?)'; $p[] = date('Y-m-d'); }
+    $pg = paginate('u.*, pr.sampai, (SELECT COUNT(*) FROM cpns_sesi se WHERE se.user_id=u.id AND se.selesai IS NOT NULL) AS tryout, (SELECT COUNT(*) FROM cpns_latihan l WHERE l.user_id=u.id) AS latihan, (SELECT MAX(se.total) FROM cpns_sesi se WHERE se.user_id=u.id) AS terbaik',
+        'users u LEFT JOIN cpns_premium pr ON pr.user_id=u.id WHERE ' . implode(' AND ', $w), $p, 'u.id DESC');
+    view('admin_cpns_peserta', ['pg' => $pg, 'cari' => $cari, 'akses' => $akses], 'admin');
 }
 
 $AC = ['mw_admin_cpns'];
@@ -375,7 +312,3 @@ route('GET', '/admin/cpns/tryout/{id}', 'h_admin_cpns_tryout_form', $AC);
 route('POST', '/admin/cpns/tryout/{id}', 'h_admin_cpns_tryout_simpan', $AC);
 route('POST', '/admin/cpns/tryout/{id}/susun', 'h_admin_cpns_tryout_susun', $AC);
 route('GET', '/admin/cpns/peserta', 'h_admin_cpns_peserta', $AC);
-route('GET', '/admin/cpns/peserta/{id}', 'h_admin_cpns_peserta_detail', $AC);
-route('POST', '/admin/cpns/peserta/{id}/premium', 'h_admin_cpns_premium', $AC);
-route('POST', '/admin/cpns/peserta/{id}/reset', 'h_admin_cpns_reset', $AC);
-route('POST', '/admin/cpns/peserta/{id}/aktif', 'h_admin_cpns_aktif', $AC);

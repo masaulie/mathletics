@@ -276,19 +276,33 @@
   });
   /* ---------- beranda CPNS: carousel paket + animasi muncul ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.pk-lihat').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var buka = b.closest('.pk-kartu').classList.toggle('buka');
-        b.setAttribute('aria-expanded', buka ? 'true' : 'false');
-        b.firstChild.textContent = buka ? 'Tutup detail' : 'Lihat detail';
-      });
-    });
+    /* harga turun dari harga normal ke harga paket */
+    function angka(t) { return parseInt(String(t).replace(/\D/g, ''), 10) || 0; }
+    function rupiah(n) { return 'Rp' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function hitungHarga(k) {
+      var b = k.querySelector('.pk-harga b'), s = k.querySelector('.pk-coret:not(.kosong) s');
+      if (!b || !s) return;
+      var akhir = angka(b.textContent), awal = angka(s.textContent), teks = b.textContent;
+      if (!akhir || awal <= akhir) return;
+      var tunda = parseFloat(getComputedStyle(k).getPropertyValue('--d')) * 1000 || 0, mulai = null, lama = 1100;
+      b.textContent = rupiah(awal);
+      setTimeout(function () {
+        b.classList.add('hitung');
+        requestAnimationFrame(function langkah(t) {
+          if (mulai === null) mulai = t;
+          var x = Math.min(1, (t - mulai) / lama), e = 1 - Math.pow(1 - x, 3);
+          b.textContent = rupiah(Math.round((awal - (awal - akhir) * e) / 1000) * 1000);
+          if (x < 1) requestAnimationFrame(langkah);
+          else { b.textContent = teks; setTimeout(function () { b.classList.remove('hitung'); }, 500); }
+        });
+      }, tunda + 450);
+    }
 
     if (!('IntersectionObserver' in window) || !document.querySelector('.cp-hero')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var target = document.querySelectorAll('.pk-kartu, .alurbelajar li, .cp-split, .pk-tabel-wrap, .soalcard, .calc, .skdcard, .peta-kol, .alur li, .faq details, .cp-wait, .sec-head');
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); if (e.target.classList.contains('pk-kartu')) hitungHarga(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     target.forEach(function (el) {
       var sib = [].slice.call(el.parentElement.children).filter(function (x) { return x.tagName === el.tagName; });

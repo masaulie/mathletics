@@ -4,7 +4,6 @@ $qs = fn(array $x) => url('admin/cpns/soal?' . http_build_query(array_filter(['s
 $halMaks = max(1, (int)ceil($total / 50));
 ?>
 <div class="row" style="justify-content:space-between"><h1>Bank soal CPNS</h1><a class="btn" href="<?= h(url('admin/cpns/soal/baru' . ($bab ? '?bab=' . $bab : ''))) ?>">Soal baru</a></div>
-<?= flash_html($err) ?>
 <div class="tabs">
   <a href="<?= h(url('admin/cpns/soal')) ?>"<?= !$sub && !$bab ? ' aria-current="page"' : '' ?>>Semua (<?= array_sum($jmlSub) ?>)</a>
   <?php foreach (CPNS_URUT as $k): ?><a href="<?= h(url('admin/cpns/soal?subtes=' . $k)) ?>"<?= $sub === $k && !$bab ? ' aria-current="page"' : '' ?>><?= $k ?> (<?= $jmlSub[$k] ?>)</a><?php endforeach; ?>

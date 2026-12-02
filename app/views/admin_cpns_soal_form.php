@@ -6,7 +6,6 @@ $skor = array_pad(array_map('intval', explode(',', (string)($s['skor'] ?: '5,4,3
 ?>
 <a href="<?= h(url('admin/cpns/soal' . ($s['bab_id'] ? '?bab=' . (int)$s['bab_id'] : ''))) ?>" class="mute" style="text-decoration:none">&larr; Bank soal CPNS</a>
 <h1 style="margin-top:12px"><?= h($title) ?></h1>
-<?= flash_html($err) ?>
 <div class="cols c2" style="align-items:start">
 <form class="box" method="post" action="<?= h(url('admin/cpns/soal/' . ($s['id'] ?: 'baru'))) ?>" enctype="multipart/form-data" id="soalForm">
   <?= csrf_field() ?>

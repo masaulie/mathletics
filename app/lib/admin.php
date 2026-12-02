@@ -12,24 +12,42 @@ function not_found_admin(): void
     view('pesan', ['judul' => 'Data tidak ditemukan', 'isi' => 'Data yang kamu cari tidak ada atau sudah dihapus.'], 'admin');
 }
 
-/* ---------- ringkasan ---------- */
+/* ---------- ringkasan: inbox tindakan dari semua produk ---------- */
 function h_admin(): void
 {
-    $tiga = date('Y-m-d H:i:s', time() - 3 * 86400);
+    $hari = fn(int $n) => date('Y-m-d H:i:s', time() - $n * 86400);
+    $cpns = tabel_ada('cpns_premium');
+    $bayarCpns = tabel_ada('cpns_bayar');
     $s = [
-        'menunggu' => (int)val("SELECT COUNT(*) FROM pendaftaran WHERE status='menunggu_konfirmasi'"),
+        'menunggu' => admin_hitung()['bayar'],
         'belum_bayar' => (int)val("SELECT COUNT(*) FROM pendaftaran WHERE status='menunggu_bayar'"),
         'siswa' => (int)val("SELECT COUNT(*) FROM users WHERE peran='siswa' AND aktif=1"),
-        'diag7' => (int)val('SELECT COUNT(*) FROM percobaan pc JOIN tes t ON t.id=pc.tes_id WHERE t.publik=1 AND pc.selesai IS NOT NULL AND pc.selesai > ?', [date('Y-m-d H:i:s', time() - 7 * 86400)]),
+        'peserta' => (int)val("SELECT COUNT(*) FROM users WHERE peran='peserta'"),
+        'premium' => $cpns ? (int)val('SELECT COUNT(*) FROM cpns_premium WHERE sampai >= ?', [date('Y-m-d')]) : 0,
+        'diag7' => (int)val('SELECT COUNT(*) FROM percobaan pc JOIN tes t ON t.id=pc.tes_id WHERE t.publik=1 AND pc.selesai IS NOT NULL AND pc.selesai > ?', [$hari(7)]),
         'tunggu' => (int)val('SELECT COUNT(*) FROM tunggu'),
-        'omzet' => (int)val("SELECT COALESCE(SUM(p.harga),0) FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='lunas'"),
+        'omzet_bimbel' => (int)val("SELECT COALESCE(SUM(p.harga),0) FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='lunas'"),
+        'omzet_cpns' => $bayarCpns ? (int)val('SELECT COALESCE(SUM(nominal),0) FROM cpns_bayar') : 0,
+        'omzet30' => (int)val("SELECT COALESCE(SUM(p.harga),0) FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='lunas' AND d.diperbarui > ?", [$hari(30)])
+            + ($bayarCpns ? (int)val('SELECT COALESCE(SUM(nominal),0) FROM cpns_bayar WHERE waktu > ?', [$hari(30)]) : 0),
     ];
-    $pasif = all("SELECT id, nama, hp, terakhir_masuk FROM users WHERE peran='siswa' AND aktif=1 AND (terakhir_masuk IS NULL OR terakhir_masuk < ?) ORDER BY terakhir_masuk LIMIT 8", [$tiga]);
-    $baru = all("SELECT d.*, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='menunggu_konfirmasi' ORDER BY d.diperbarui LIMIT 8");
-    $paket = all("SELECT * FROM paket WHERE status='aktif' AND kuota IS NOT NULL");
-    foreach ($paket as &$p) $p['terpakai'] = kuota_terpakai((int)$p['id']);
-    unset($p);
-    view('admin_ringkasan', compact('s', 'pasif', 'baru', 'paket'), 'admin');
+    $kuota = kuota_terpakai_semua();
+    $paket = [];
+    foreach (all("SELECT id, nama, kuota FROM paket WHERE status='aktif' AND kuota IS NOT NULL AND kuota > 0") as $p) {
+        $p['terpakai'] = $kuota[(int)$p['id']] ?? 0;
+        $paket[] = $p;
+    }
+    $asas = function_exists('asas_set') ? asas_set() : [];
+    view('admin_ringkasan', [
+        's' => $s,
+        'konfirmasi' => all("SELECT d.id, d.nama_anak, d.diperbarui, p.nama AS paket_nama, p.harga FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='menunggu_konfirmasi' ORDER BY d.diperbarui LIMIT 10"),
+        // belum bayar lebih dari sehari tapi masih segar (< 7 hari): saatnya diingatkan lewat WA
+        'ingatkan' => all("SELECT d.id, d.nama_anak, d.nama_ortu, d.hp, d.token, d.dibuat, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='menunggu_bayar' AND d.dibuat < ? AND d.dibuat > ? ORDER BY d.dibuat DESC LIMIT 8", [$hari(1), $hari(7)]),
+        'berakhir' => $cpns ? all('SELECT u.id, u.nama, u.hp, pr.sampai FROM cpns_premium pr JOIN users u ON u.id=pr.user_id WHERE pr.sampai >= ? AND pr.sampai <= ? ORDER BY pr.sampai LIMIT 8', [date('Y-m-d'), date('Y-m-d', time() + 7 * 86400)]) : [],
+        'pasif' => all("SELECT id, nama, hp, terakhir_masuk FROM users WHERE peran='siswa' AND aktif=1 AND (terakhir_masuk IS NULL OR terakhir_masuk < ?) ORDER BY terakhir_masuk LIMIT 8", [$hari(3)]),
+        'paket' => $paket,
+        'asasBuka' => !empty($asas['buka']),
+    ], 'admin');
 }
 
 /* ---------- pendaftaran dan pembayaran ---------- */
@@ -38,10 +56,34 @@ function h_admin_pendaftaran(): void
     $st = qs('status', 'menunggu_konfirmasi');
     $valid = ['menunggu_konfirmasi', 'menunggu_bayar', 'lunas', 'ditolak', 'semua'];
     if (!in_array($st, $valid, true)) $st = 'menunggu_konfirmasi';
-    $rows = $st === 'semua'
-        ? all('SELECT d.*, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id ORDER BY d.id DESC LIMIT 200')
-        : all('SELECT d.*, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status=? ORDER BY d.id DESC LIMIT 200', [$st]);
-    view('admin_pendaftaran', ['rows' => $rows, 'st' => $st], 'admin');
+    [$dari, $p] = pendaftaran_saring($st, qs('q'));
+    $pg = paginate('d.*, p.nama AS paket_nama', $dari, $p, 'd.id DESC');
+    $jml = [];
+    foreach (all('SELECT status, COUNT(*) AS n FROM pendaftaran GROUP BY status') as $r) $jml[$r['status']] = (int)$r['n'];
+    view('admin_pendaftaran', ['pg' => $pg, 'st' => $st, 'cari' => qs('q'), 'jml' => $jml], 'admin');
+}
+
+/** Bagian FROM/WHERE daftar pendaftaran, dipakai tampilan dan ekspor CSV. */
+function pendaftaran_saring(string $st, string $cari): array
+{
+    $w = ['1=1'];
+    $p = [];
+    if ($st !== 'semua') { $w[] = 'd.status=?'; $p[] = $st; }
+    if ($cari !== '') {
+        $w[] = '(d.nama_anak LIKE ? OR d.nama_ortu LIKE ? OR d.hp LIKE ?)';
+        array_push($p, '%' . $cari . '%', '%' . $cari . '%', '%' . hp_cari($cari) . '%');
+    }
+    return ['pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE ' . implode(' AND ', $w), $p];
+}
+
+function h_admin_pendaftaran_csv(): void
+{
+    $st = in_array(qs('status'), ['menunggu_konfirmasi', 'menunggu_bayar', 'lunas', 'ditolak'], true) ? qs('status') : 'semua';
+    [$dari, $p] = pendaftaran_saring($st, qs('q'));
+    $rows = array_map(fn($r) => [$r['id'], $r['nama_anak'], $r['kelas'], $r['nama_ortu'], $r['hp'], $r['email'], $r['paket_nama'], $r['harga'], status_label($r['status'])[0], $r['dibuat'], $r['diperbarui']],
+        all("SELECT d.*, p.nama AS paket_nama, p.harga FROM $dari ORDER BY d.id DESC", $p));
+    audit('ekspor_pendaftaran', count($rows) . ' baris');
+    csv_out('pendaftaran-' . date('Ymd') . '.csv', ['ID', 'Nama anak', 'Kelas', 'Orang tua', 'WhatsApp', 'Email', 'Paket', 'Harga', 'Status', 'Daftar', 'Diperbarui'], $rows);
 }
 
 function h_admin_pendaftaran_detail(array $a): void
@@ -50,7 +92,10 @@ function h_admin_pendaftaran_detail(array $a): void
     if (!$r) { not_found_admin(); return; }
     $kred = $_SESSION['kred'] ?? null;
     unset($_SESSION['kred']);
-    view('admin_pendaftaran_detail', ['r' => $r, 'kred' => $kred, 'err' => flashes()], 'admin');
+    // pendaftaran lain dari nomor yang sama: membantu melihat orang tua yang mendaftarkan lebih dari satu paket/anak
+    $lain = all('SELECT d.id, d.nama_anak, d.status, p.nama AS paket_nama FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.hp=? AND d.id<>? ORDER BY d.id DESC LIMIT 10', [$r['hp'], $r['id']]);
+    $akun = $r['user_id'] ? one('SELECT id, nama, peran FROM users WHERE id=?', [$r['user_id']]) : one('SELECT id, nama, peran FROM users WHERE hp=?', [$r['hp']]);
+    view('admin_pendaftaran_detail', ['r' => $r, 'kred' => $kred, 'lain' => $lain, 'akun' => $akun], 'admin');
 }
 
 function h_admin_bukti(array $a): void
@@ -58,12 +103,6 @@ function h_admin_bukti(array $a): void
     $r = one('SELECT bukti FROM pendaftaran WHERE id=?', [(int)$a['id']]);
     if (!$r || !$r['bukti']) { http_response_code(404); exit('Tidak ada bukti.'); }
     send_file($r['bukti']);
-}
-
-function buat_kredensial(string $nama, string $hp, string $pw): array
-{
-    $teks = "Halo, akun belajar {$nama} di Mathletics sudah aktif.\nMasuk di " . abs_url('masuk') . "\nNomor HP: {$hp}\nPassword awal: {$pw}\n(Kamu akan diminta menggantinya saat masuk pertama.)";
-    return ['nama' => $nama, 'hp' => $hp, 'pw' => $pw, 'wa' => wa_link($hp, $teks)];
 }
 
 function h_admin_konfirmasi(array $a): void
@@ -113,54 +152,41 @@ function h_admin_tolak(array $a): void
     redirect('admin/pendaftaran/' . $r['id']);
 }
 
-/* ---------- siswa ---------- */
+/* ---------- siswa (detail, reset, aktif ada di admin_orang.php) ---------- */
+function siswa_saring(string $cari, int $paket): array
+{
+    $w = ["u.peran='siswa'"];
+    $p = [];
+    if ($cari !== '') { $w[] = '(u.nama LIKE ? OR u.hp LIKE ?)'; array_push($p, '%' . $cari . '%', '%' . hp_cari($cari) . '%'); }
+    if ($paket) { $w[] = 'u.id IN (SELECT user_id FROM akses WHERE paket_id=?)'; $p[] = $paket; }
+    return ['users u WHERE ' . implode(' AND ', $w), $p];
+}
+
 function h_admin_siswa(): void
 {
     $cari = qs('q');
-    $rows = $cari !== ''
-        ? all("SELECT * FROM users WHERE peran='siswa' AND (nama LIKE ? OR hp LIKE ?) ORDER BY id DESC LIMIT 200", ['%' . $cari . '%', '%' . $cari . '%'])
-        : all("SELECT * FROM users WHERE peran='siswa' ORDER BY id DESC LIMIT 200");
-    view('admin_siswa', ['rows' => $rows, 'cari' => $cari], 'admin');
+    $paket = (int)qs('paket');
+    [$dari, $p] = siswa_saring($cari, $paket);
+    $pg = paginate('u.*, (SELECT COUNT(*) FROM akses a WHERE a.user_id=u.id) AS jml_paket', $dari, $p, 'u.id DESC');
+    view('admin_siswa', ['pg' => $pg, 'cari' => $cari, 'paket' => $paket, 'pakets' => all('SELECT id, nama FROM paket ORDER BY id')], 'admin');
 }
 
-function h_admin_siswa_detail(array $a): void
+function h_admin_siswa_csv(): void
 {
-    $u = one("SELECT * FROM users WHERE id=? AND peran='siswa'", [(int)$a['id']]);
-    if (!$u) { not_found_admin(); return; }
-    $kred = $_SESSION['kred'] ?? null;
-    unset($_SESSION['kred']);
-    view('admin_siswa_detail', [
-        'u' => $u, 'kred' => $kred, 'err' => flashes(),
-        'paket' => all('SELECT p.nama FROM akses a JOIN paket p ON p.id=a.paket_id WHERE a.user_id=?', [$u['id']]),
-        'percobaan' => all('SELECT pc.*, t.judul FROM percobaan pc JOIN tes t ON t.id=pc.tes_id WHERE pc.user_id=? ORDER BY pc.id DESC LIMIT 20', [$u['id']]),
-    ], 'admin');
-}
-
-function h_admin_siswa_reset(array $a): void
-{
-    $u = one("SELECT * FROM users WHERE id=? AND peran='siswa'", [(int)$a['id']]);
-    if (!$u) redirect('admin/siswa');
-    $pw = temp_password();
-    q('UPDATE users SET sandi=?, harus_ganti=1 WHERE id=?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
-    audit('reset_password', $u['nama']);
-    $_SESSION['kred'] = buat_kredensial($u['nama'], (string)$u['hp'], $pw);
-    redirect('admin/siswa/' . $u['id']);
-}
-
-function h_admin_siswa_aktif(array $a): void
-{
-    $u = one("SELECT * FROM users WHERE id=? AND peran='siswa'", [(int)$a['id']]);
-    if (!$u) redirect('admin/siswa');
-    q('UPDATE users SET aktif=? WHERE id=?', [(int)$u['aktif'] === 1 ? 0 : 1, $u['id']]);
-    audit('ubah_status_siswa', $u['nama']);
-    redirect('admin/siswa/' . $u['id']);
+    [$dari, $p] = siswa_saring(qs('q'), (int)qs('paket'));
+    $gc = is_mysql() ? "GROUP_CONCAT(pk.nama SEPARATOR ', ')" : "GROUP_CONCAT(pk.nama, ', ')";
+    $rows = array_map(fn($r) => [$r['id'], $r['nama'], $r['hp'], $r['paket'] ?? '', (int)$r['aktif'] ? 'aktif' : 'nonaktif', $r['dibuat'], $r['terakhir_masuk']],
+        all("SELECT u.*, (SELECT $gc FROM akses a JOIN paket pk ON pk.id=a.paket_id WHERE a.user_id=u.id) AS paket FROM $dari ORDER BY u.id DESC", $p));
+    audit('ekspor_siswa', count($rows) . ' baris');
+    csv_out('siswa-' . date('Ymd') . '.csv', ['ID', 'Nama', 'Nomor HP', 'Paket', 'Status', 'Dibuat', 'Terakhir masuk'], $rows);
 }
 
 /* ---------- paket ---------- */
 function h_admin_paket(): void
 {
-    $rows = all('SELECT p.*, j.nama AS jenjang FROM paket p JOIN jenjang j ON j.id=p.jenjang_id ORDER BY p.id');
-    foreach ($rows as &$r) $r['terpakai'] = kuota_terpakai((int)$r['id']);
+    $kuota = kuota_terpakai_semua();
+    $rows = all('SELECT p.*, j.nama AS jenjang, (SELECT COUNT(*) FROM akses a WHERE a.paket_id=p.id) AS pemegang, (SELECT COUNT(*) FROM pertemuan pt WHERE pt.paket_id=p.id) AS jml_pertemuan, (SELECT COUNT(*) FROM tes t WHERE t.paket_id=p.id) AS jml_tes FROM paket p JOIN jenjang j ON j.id=p.jenjang_id ORDER BY p.id');
+    foreach ($rows as &$r) $r['terpakai'] = $kuota[(int)$r['id']] ?? 0;
     unset($r);
     view('admin_paket', ['rows' => $rows], 'admin');
 }
@@ -170,7 +196,7 @@ function h_admin_paket_form(array $a): void
     $p = $a['id'] === 'baru' ? ['id' => 0, 'jenjang_id' => (int)val("SELECT id FROM jenjang WHERE kode='SMP'"), 'slug' => '', 'nama' => '', 'ringkas' => '', 'deskripsi' => '', 'tipe' => 'kelas', 'harga' => 0, 'harga_normal' => '', 'kuota' => '', 'status' => 'draft', 'jadwal' => '']
         : one('SELECT * FROM paket WHERE id=?', [(int)$a['id']]);
     if (!$p) { not_found_admin(); return; }
-    view('admin_paket_form', ['p' => $p, 'jenjang' => all('SELECT * FROM jenjang ORDER BY urut'), 'err' => flashes()], 'admin');
+    view('admin_paket_form', ['p' => $p, 'jenjang' => all('SELECT * FROM jenjang ORDER BY urut')], 'admin');
 }
 
 function h_admin_paket_simpan(array $a): void
@@ -211,7 +237,7 @@ function h_admin_pertemuan(): void
     $pakets = all("SELECT id, nama FROM paket WHERE tipe='kelas' OR id IN (SELECT DISTINCT paket_id FROM pertemuan) ORDER BY id");
     if (!$paketId && $pakets) $paketId = (int)$pakets[0]['id'];
     $rows = $paketId ? all('SELECT pt.*, (SELECT COUNT(*) FROM berkas b WHERE b.pertemuan_id=pt.id) AS jml FROM pertemuan pt WHERE pt.paket_id=? ORDER BY pt.urut', [$paketId]) : [];
-    view('admin_pertemuan', ['rows' => $rows, 'pakets' => $pakets, 'paketId' => $paketId, 'err' => flashes()], 'admin');
+    view('admin_pertemuan', ['rows' => $rows, 'pakets' => $pakets, 'paketId' => $paketId], 'admin');
 }
 
 function h_admin_pertemuan_tambah(): void
@@ -227,7 +253,7 @@ function h_admin_pertemuan_form(array $a): void
 {
     $pt = one('SELECT * FROM pertemuan WHERE id=?', [(int)$a['id']]);
     if (!$pt) { not_found_admin(); return; }
-    view('admin_pertemuan_form', ['pt' => $pt, 'berkas' => all('SELECT * FROM berkas WHERE pertemuan_id=? ORDER BY id', [$pt['id']]), 'err' => flashes()], 'admin');
+    view('admin_pertemuan_form', ['pt' => $pt, 'berkas' => all('SELECT * FROM berkas WHERE pertemuan_id=? ORDER BY id', [$pt['id']])], 'admin');
 }
 
 function tautan_valid(string $u): bool { return (bool)preg_match('#^https?://[^\s]+$#i', $u); }
@@ -300,8 +326,9 @@ function h_admin_soal(): void
     $p = [];
     if ($topik) { $w[] = 's.topik_id=?'; $p[] = $topik; }
     if ($cari !== '') { $w[] = 's.teks LIKE ?'; $p[] = '%' . $cari . '%'; }
-    $rows = all('SELECT s.*, t.nama AS topik_nama FROM soal s JOIN topik t ON t.id=s.topik_id WHERE ' . implode(' AND ', $w) . ' ORDER BY s.id DESC LIMIT 300', $p);
-    view('admin_soal', ['rows' => $rows, 'topiks' => all('SELECT t.*, (SELECT COUNT(*) FROM soal s WHERE s.topik_id=t.id) AS jml FROM topik t ORDER BY t.id'), 'topik' => $topik, 'cari' => $cari, 'err' => flashes(), 'math' => true], 'admin');
+    $pg = paginate('s.*, t.nama AS topik_nama', 'soal s JOIN topik t ON t.id=s.topik_id WHERE ' . implode(' AND ', $w), $p, 's.id DESC');
+    $topiks = all('SELECT t.*, COUNT(s.id) AS jml FROM topik t LEFT JOIN soal s ON s.topik_id=t.id GROUP BY t.id, t.jenjang_id, t.nama ORDER BY t.id');
+    view('admin_soal', ['pg' => $pg, 'topiks' => $topiks, 'topik' => $topik, 'cari' => $cari, 'math' => true], 'admin');
 }
 
 function h_admin_soal_form(array $a): void
@@ -309,7 +336,7 @@ function h_admin_soal_form(array $a): void
     $s = $a['id'] === 'baru' ? ['id' => 0, 'topik_id' => (int)qs('topik'), 'tingkat' => 2, 'teks' => '', 'a' => '', 'b' => '', 'c' => '', 'd' => '', 'kunci' => 'A', 'pembahasan' => '', 'aktif' => 1]
         : one('SELECT * FROM soal WHERE id=?', [(int)$a['id']]);
     if (!$s) { not_found_admin(); return; }
-    view('admin_soal_form', ['s' => $s, 'topiks' => all('SELECT * FROM topik ORDER BY id'), 'err' => flashes(), 'math' => true], 'admin');
+    view('admin_soal_form', ['s' => $s, 'topiks' => all('SELECT * FROM topik ORDER BY id'), 'math' => true], 'admin');
 }
 
 function h_admin_soal_simpan(array $a): void
@@ -351,48 +378,38 @@ function h_admin_topik_tambah(): void
 
 function h_admin_soal_templat(): void
 {
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="templat-soal.csv"');
-    echo "\xEF\xBB\xBF";
-    $o = fopen('php://output', 'w');
-    fputcsv($o, ['topik', 'tingkat', 'soal', 'a', 'b', 'c', 'd', 'kunci', 'pembahasan'], ',', '"', '');
-    fputcsv($o, ['Aljabar', '2', 'Jika $2x+3=11$, nilai $x$ adalah ...', '2', '3', '4', '5', 'C', '$2x=8$, jadi $x=4$.'], ',', '"', '');
-    fclose($o);
-    exit;
+    csv_out('templat-soal.csv', ['topik', 'tingkat', 'soal', 'a', 'b', 'c', 'd', 'kunci', 'pembahasan'],
+        [['Aljabar', '2', 'Jika $2x+3=11$, nilai $x$ adalah ...', '2', '3', '4', '5', 'C', '$2x=8$, jadi $x=4$.']], ',');
 }
 
 function h_admin_soal_impor(): void
 {
-    $f = $_FILES['csv'] ?? null;
-    if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 2 * 1024 * 1024 || !is_uploaded_file($f['tmp_name'])) {
+    $baris = csv_baca($_FILES['csv'] ?? null, 2 * 1024 * 1024, 9);
+    if ($baris === null) {
         flash('error', 'Pilih berkas CSV (maksimal 2 MB).');
         redirect('admin/soal');
     }
-    $isi = file_get_contents($f['tmp_name']);
-    $isi = preg_replace('/^\xEF\xBB\xBF/', '', (string)$isi);
-    $baris = preg_split('/\r\n|\n|\r/', (string)$isi);
-    $delim = substr_count((string)($baris[0] ?? ''), ';') > substr_count((string)($baris[0] ?? ''), ',') ? ';' : ',';
-    $h = fopen('php://temp', 'r+');
-    fwrite($h, $isi);
-    rewind($h);
-    $head = fgetcsv($h, 0, $delim, '"', '');
     $ok = 0;
     $gagal = [];
-    $n = 1;
     $smp = (int)val("SELECT id FROM jenjang WHERE kode='SMP'");
-    while (($r = fgetcsv($h, 0, $delim, '"', '')) !== false) {
-        $n++;
-        if (count($r) === 1 && trim((string)$r[0]) === '') continue;
-        $r = array_pad(array_map('trim', $r), 9, '');
-        [$tp, $tg, $teks, $oa, $ob, $oc, $od, $k, $pb] = $r;
-        $k = strtoupper($k);
-        if ($tp === '' || $teks === '' || $oa === '' || $ob === '' || $oc === '' || $od === '' || !in_array($k, ['A', 'B', 'C', 'D'], true)) { $gagal[] = $n; continue; }
-        $tid = (int)val('SELECT id FROM topik WHERE LOWER(nama)=LOWER(?)', [$tp]);
-        if (!$tid) $tid = ins('INSERT INTO topik (jenjang_id, nama) VALUES (?,?)', [$smp, mb_substr($tp, 0, 80)]);
-        ins('INSERT INTO soal (topik_id, tingkat, teks, a, b, c, d, kunci, pembahasan, aktif, contoh) VALUES (?,?,?,?,?,?,?,?,?,1,0)', [$tid, min(3, max(1, (int)$tg ?: 2)), $teks, $oa, $ob, $oc, $od, $k, $pb ?: null]);
-        $ok++;
+    $topikId = [];
+    foreach (all('SELECT id, nama FROM topik') as $t) $topikId[mb_strtolower($t['nama'])] = (int)$t['id'];
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        foreach ($baris as $n => [$tp, $tg, $teks, $oa, $ob, $oc, $od, $k, $pb]) {
+            $k = strtoupper($k);
+            if ($tp === '' || $teks === '' || $oa === '' || $ob === '' || $oc === '' || $od === '' || !in_array($k, ['A', 'B', 'C', 'D'], true)) { $gagal[] = $n; continue; }
+            $kunciTopik = mb_strtolower($tp);
+            $tid = $topikId[$kunciTopik] ??= ins('INSERT INTO topik (jenjang_id, nama) VALUES (?,?)', [$smp, mb_substr($tp, 0, 80)]);
+            ins('INSERT INTO soal (topik_id, tingkat, teks, a, b, c, d, kunci, pembahasan, aktif, contoh) VALUES (?,?,?,?,?,?,?,?,?,1,0)', [$tid, min(3, max(1, (int)$tg ?: 2)), $teks, $oa, $ob, $oc, $od, $k, $pb ?: null]);
+            $ok++;
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
     }
-    fclose($h);
     audit('impor_soal', $ok . ' soal');
     flash($gagal ? 'info' : 'ok', $ok . ' soal diimpor.' . ($gagal ? ' Baris dilewati karena tidak lengkap: ' . implode(', ', array_slice($gagal, 0, 20)) . '.' : ''));
     redirect('admin/soal');
@@ -412,7 +429,7 @@ function h_admin_tes_form(array $a): void
     if (!$t) { not_found_admin(); return; }
     $dipilih = array_map('intval', array_column(all('SELECT soal_id FROM tes_soal WHERE tes_id=?', [(int)$t['id']]), 'soal_id'));
     $soal = all('SELECT s.id, s.teks, s.tingkat, s.contoh, t.nama AS topik_nama FROM soal s JOIN topik t ON t.id=s.topik_id WHERE s.aktif=1 ORDER BY t.id, s.id');
-    view('admin_tes_form', ['t' => $t, 'dipilih' => $dipilih, 'soal' => $soal, 'pakets' => all('SELECT id, nama FROM paket ORDER BY id'), 'err' => flashes(), 'math' => true], 'admin');
+    view('admin_tes_form', ['t' => $t, 'dipilih' => $dipilih, 'soal' => $soal, 'pakets' => all('SELECT id, nama FROM paket ORDER BY id'), 'math' => true], 'admin');
 }
 
 function h_admin_tes_simpan(array $a): void
@@ -436,8 +453,11 @@ function h_admin_tes_simpan(array $a): void
         q('DELETE FROM tes_soal WHERE tes_id=?', [$id]);
         // urutan mengikuti urutan topik lalu id, agar konsisten dengan daftar yang dilihat admin
         $urut = 0;
-        foreach (all('SELECT s.id FROM soal s WHERE s.aktif=1 ORDER BY s.topik_id, s.id') as $s) {
-            if (in_array((int)$s['id'], $pilih, true)) ins('INSERT INTO tes_soal (tes_id, soal_id, urut) VALUES (?,?,?)', [$id, $s['id'], ++$urut]);
+        foreach (array_chunk($pilih, 500) as $potong) {
+            $ph = implode(',', array_fill(0, count($potong), '?'));
+            foreach (all("SELECT id FROM soal WHERE aktif=1 AND id IN ($ph) ORDER BY topik_id, id", $potong) as $s) {
+                q('INSERT INTO tes_soal (tes_id, soal_id, urut) VALUES (?,?,?)', [$id, $s['id'], ++$urut]);
+            }
         }
         $pdo->commit();
     } catch (Throwable $e) {
@@ -453,26 +473,32 @@ function h_admin_tes_hasil(array $a): void
 {
     $t = one('SELECT * FROM tes WHERE id=?', [(int)$a['id']]);
     if (!$t) { not_found_admin(); return; }
-    view('admin_tes_hasil', ['t' => $t, 'rows' => all('SELECT * FROM percobaan WHERE tes_id=? ORDER BY id DESC LIMIT 300', [$t['id']])], 'admin');
+    view('admin_tes_hasil', ['t' => $t, 'pg' => paginate('pc.*, u.peran', 'percobaan pc LEFT JOIN users u ON u.id=pc.user_id WHERE pc.tes_id=?', [$t['id']], 'pc.id DESC')], 'admin');
 }
 
 /* ---------- daftar tunggu dan pengaturan ---------- */
 function h_admin_tunggu(): void
 {
-    view('admin_tunggu', ['rows' => all('SELECT * FROM tunggu ORDER BY id DESC LIMIT 500')], 'admin');
+    view('admin_tunggu', ['pg' => paginate('*', 'tunggu', [], 'id DESC')], 'admin');
+}
+
+function h_admin_tunggu_csv(): void
+{
+    csv_out('daftar-tunggu-' . date('Ymd') . '.csv', ['Jenjang', 'Nama', 'WhatsApp', 'Tanggal'], all('SELECT jenjang_kode, nama, hp, dibuat FROM tunggu ORDER BY id DESC'));
 }
 
 function h_admin_pengaturan(): void
 {
-    view('admin_pengaturan', ['err' => flashes()], 'admin');
+    view('admin_pengaturan', [], 'admin');
 }
 
 function h_admin_pengaturan_simpan(): void
 {
+    $kembali = 'admin/pengaturan' . (in_array(post('_tab'), ['bayar', 'beranda', 'cpns', 'lanjut'], true) ? '#' . post('_tab') : '');
     $wa = normalize_hp(post('wa'));
     if ($wa !== '' && !valid_hp($wa)) {
         flash('error', 'Nomor WhatsApp tidak valid. Contoh: 6281234567890.');
-        redirect('admin/pengaturan');
+        redirect($kembali);
     }
     set_setting('wa', $wa);
     set_setting('nama_usaha', mb_substr(post('nama_usaha', 'Mathletics'), 0, 60) ?: 'Mathletics');
@@ -480,7 +506,7 @@ function h_admin_pengaturan_simpan(): void
     $tka = post('tka_tanggal');
     if ($tka !== '' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tka) || !strtotime($tka))) {
         flash('error', 'Format tanggal TKA tidak valid.');
-        redirect('admin/pengaturan');
+        redirect($kembali);
     }
     set_setting('tka_tanggal', $tka);
     set_setting('tka_label', mb_substr(post('tka_label'), 0, 60));
@@ -493,13 +519,14 @@ function h_admin_pengaturan_simpan(): void
     $cpns = post('cpns_url');
     if ($cpns !== '' && !preg_match('#^https?://[^\s"<>]+$#i', $cpns)) {
         flash('error', 'Alamat situs CPNS harus diawali https://');
-        redirect('admin/pengaturan');
+        redirect($kembali);
     }
     set_setting('cpns_url', mb_substr($cpns, 0, 200));
     set_setting('cpns_harga', mb_substr(post('cpns_harga'), 0, 40));
     set_setting('cpns_durasi', mb_substr(post('cpns_durasi'), 0, 40));
     set_setting('cpns_harga_bimbel', mb_substr(post('cpns_harga_bimbel'), 0, 40));
     set_setting('cpns_harga_mandiri', mb_substr(post('cpns_harga_mandiri'), 0, 40));
+    foreach (['bimbel', 'mandiri', 'tryout'] as $k) set_setting('cpns_normal_' . $k, mb_substr(post('cpns_normal_' . $k), 0, 40));
     if (!empty($_FILES['qris']['name'])) {
         $p = save_upload($_FILES['qris'], 'uploads', ['image/png' => 'png', 'image/jpeg' => 'jpg'], 3 * 1024 * 1024);
         if ($p) set_setting('qris', $p);
@@ -507,20 +534,19 @@ function h_admin_pengaturan_simpan(): void
     }
     audit('simpan_pengaturan');
     flash('ok', 'Pengaturan disimpan.');
-    redirect('admin/pengaturan');
+    redirect($kembali);
 }
 
 $A = ['mw_admin'];
 route('GET', '/admin', 'h_admin', $A);
 route('GET', '/admin/pendaftaran', 'h_admin_pendaftaran', $A);
+route('GET', '/admin/pendaftaran.csv', 'h_admin_pendaftaran_csv', $A);
 route('GET', '/admin/pendaftaran/{id}', 'h_admin_pendaftaran_detail', $A);
 route('POST', '/admin/pendaftaran/{id}/konfirmasi', 'h_admin_konfirmasi', $A);
 route('POST', '/admin/pendaftaran/{id}/tolak', 'h_admin_tolak', $A);
 route('GET', '/admin/bukti/{id}', 'h_admin_bukti', $A);
 route('GET', '/admin/siswa', 'h_admin_siswa', $A);
-route('GET', '/admin/siswa/{id}', 'h_admin_siswa_detail', $A);
-route('POST', '/admin/siswa/{id}/reset', 'h_admin_siswa_reset', $A);
-route('POST', '/admin/siswa/{id}/aktif', 'h_admin_siswa_aktif', $A);
+route('GET', '/admin/siswa.csv', 'h_admin_siswa_csv', $A);
 route('GET', '/admin/paket', 'h_admin_paket', $A);
 route('GET', '/admin/paket/{id}', 'h_admin_paket_form', $A);
 route('POST', '/admin/paket/{id}', 'h_admin_paket_simpan', $A);
@@ -543,5 +569,6 @@ route('GET', '/admin/tes/{id}', 'h_admin_tes_form', $A);
 route('POST', '/admin/tes/{id}', 'h_admin_tes_simpan', $A);
 route('GET', '/admin/tes/{id}/hasil', 'h_admin_tes_hasil', $A);
 route('GET', '/admin/tunggu', 'h_admin_tunggu', $A);
+route('GET', '/admin/tunggu.csv', 'h_admin_tunggu_csv', $A);
 route('GET', '/admin/pengaturan', 'h_admin_pengaturan', $A);
 route('POST', '/admin/pengaturan', 'h_admin_pengaturan_simpan', $A);

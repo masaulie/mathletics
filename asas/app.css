@@ -61,7 +61,7 @@ body[data-fase=ujian] .latar i{animation-play-state:paused}
 .isian{margin-bottom:.9rem}
 .isian label{display:block;font-size:.82rem;font-weight:700;color:var(--ink2);margin-bottom:.3rem}
 .isian input,.isian select{width:100%;min-height:54px;padding:.6rem 1rem;border:1.5px solid #f1d5dc;border-radius:1rem;background:#fff;font-weight:700;font-size:1rem;outline:none;transition:border .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
-.isian select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center/20px}
+.isian select{background:#fff ur l("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center/20px}
 .isian input::placeholder{color:var(--mute2);font-weight:600;font-size:.88rem}
 .isian input:focus,.isian select:focus{border-color:var(--r500);box-shadow:0 0 0 4px rgba(244,63,94,.12)}
 .isian.salah input,.isian.salah select{border-color:var(--r600);animation:geleng .4s}

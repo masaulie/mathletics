@@ -6,7 +6,9 @@ PHP 8.1 atau lebih baru + MySQL. Tanpa composer, tanpa proses build.
 - Publik: beranda dengan popup pilih jenjang (hanya SMP aktif, jenjang lain masuk daftar tunggu), katalog dan detail paket, pendaftaran + unggah bukti bayar, tes diagnostik gratis dengan hasil per topik.
 - Login satu halaman, dua peran (Siswa / Admin), ganti password, batas percobaan login.
 - Panel siswa: Hari ini, Materi per pertemuan, Jadwal, Tes dan riwayat.
-- Panel admin: ringkasan, konfirmasi pembayaran (membuat akun siswa otomatis), siswa, paket dan kuota, materi (unggah PDF atau tautan slide), bank soal (form + impor CSV), tes, daftar tunggu, pengaturan (WhatsApp, rekening, QRIS).
+- Panel admin: ringkasan berbentuk inbox tindakan (bukti bayar menunggu, pengingat bayar via WA, Premium CPNS hampir habis, siswa pasif, kuota), konfirmasi pembayaran (membuat akun siswa otomatis), siswa, paket dan kuota, materi (unggah PDF atau tautan slide), bank soal (form + impor CSV), tes, daftar tunggu, log aktivitas, pengaturan bertab (WhatsApp, rekening, QRIS, beranda, CPNS).
+- Profil terpadu `/admin/orang/{id}` untuk siswa maupun peserta CPNS: paket, riwayat pendaftaran, tes, Premium beserta riwayat pembayarannya, tryout, latihan, dan aktivitas admin. Pencarian global di topbar (nama, nomor HP, email, `#ID` pendaftaran). Daftar memakai paginasi dan bisa diunduh sebagai CSV.
+- Perkakas bersama panel admin ada di `app/lib/admin_kit.php` (menu, paginasi, CSV, migrasi). Indeks dan tabel `cpns_bayar` dipasang otomatis saat admin membuka panel; naikkan `ADMIN_SKEMA` bila menambah migrasi baru.
 - Belum ada (rilis 2): XP, streak, level, lencana, peta belajar, laporan otomatis, akun orang tua.
 
 ## Platform CPNS (cpns.mathletics.id)

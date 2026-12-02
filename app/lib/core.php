@@ -257,6 +257,7 @@ function mw_admin(): void
 {
     mw_login();
     if (me()['peran'] !== 'admin') redirect(home_for(me()));
+    if (function_exists('admin_siap')) admin_siap();
 }
 function audit(string $aksi, string $objek = ''): void
 {

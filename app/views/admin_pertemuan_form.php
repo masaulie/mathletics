@@ -1,7 +1,6 @@
 <?php $title = $pt['judul']; $jn = ['modul' => 'Modul', 'worksheet' => 'Worksheet', 'kunci' => 'Kunci', 'slide' => 'Slide', 'lain' => 'Lainnya']; ?>
 <a href="<?= h(url('admin/pertemuan?paket=' . $pt['paket_id'])) ?>" class="mute" style="text-decoration:none">&larr; Semua pertemuan</a>
 <h1 style="margin-top:12px"><?= h($pt['judul']) ?></h1>
-<?= flash_html($err) ?>
 <div class="cols c2" style="align-items:start">
   <form class="box" method="post" action="<?= h(url('admin/pertemuan/' . $pt['id'])) ?>">
     <?= csrf_field() ?>

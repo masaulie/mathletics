@@ -342,6 +342,18 @@ function mw_cpns(): void
         redirect(cu('akun'));
     }
 }
+/** Harga paket CPNS: [harga, harga normal (dicoret), persen diskon]. Bawaan dipakai kalau admin belum mengisi. */
+const CPNS_HARGA_BAWAAN = ['bimbel' => ['Rp399.000', 'Rp799.000'], 'mandiri' => ['Rp149.000', 'Rp299.000'], 'tryout' => ['Rp49.000', 'Rp99.000']];
+function cpns_harga(string $k): array
+{
+    [$hb, $nb] = CPNS_HARGA_BAWAAN[$k];
+    $harga = setting($k === 'tryout' ? 'cpns_harga' : 'cpns_harga_' . $k) ?: $hb;
+    $normal = setting('cpns_normal_' . $k, $nb);
+    $a = (int)preg_replace('/\D/', '', $harga);
+    $b = (int)preg_replace('/\D/', '', $normal);
+    if ($b <= $a) $normal = '';
+    return [$harga, $normal, $normal !== '' && $a > 0 ? (int)floor((1 - $a / $b) * 100) : 0];
+}
 function cpns_wa_premium(): string
 {
     $wa = setting('wa');

@@ -1,6 +1,5 @@
 <?php $title = 'Materi'; ?>
 <h1>Materi per pertemuan</h1>
-<?= flash_html($err) ?>
 <form method="get" class="row" style="margin-bottom:16px">
   <select name="paket" style="max-width:320px" onchange="this.form.submit()"><?php foreach ($pakets as $p): ?><option value="<?= (int)$p['id'] ?>" <?= (int)$p['id'] === $paketId ? 'selected' : '' ?>><?= h($p['nama']) ?></option><?php endforeach; ?></select>
 </form>

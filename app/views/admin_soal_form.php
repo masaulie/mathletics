@@ -1,7 +1,6 @@
 <?php $title = $s['id'] ? 'Ubah soal' : 'Soal baru'; ?>
 <a href="<?= h(url('admin/soal')) ?>" class="mute" style="text-decoration:none">&larr; Bank soal</a>
 <h1 style="margin-top:12px"><?= h($title) ?></h1>
-<?= flash_html($err) ?>
 <form class="box" method="post" action="<?= h(url('admin/soal/' . ($s['id'] ?: 'baru'))) ?>" style="max-width:720px">
   <?= csrf_field() ?>
   <p class="hint">Rumus ditulis di antara tanda dolar, misalnya <code>$\frac{2}{3}+x^2$</code>.</p>

@@ -1,7 +1,6 @@
 <?php $title = $p['id'] ? 'Ubah paket' : 'Paket baru'; ?>
 <a href="<?= h(url('admin/paket')) ?>" class="mute" style="text-decoration:none">&larr; Semua paket</a>
 <h1 style="margin-top:12px"><?= h($title) ?></h1>
-<?= flash_html($err) ?>
 <form class="box" method="post" action="<?= h(url('admin/paket/' . ($p['id'] ?: 'baru'))) ?>" style="max-width:640px">
   <?= csrf_field() ?>
   <div class="field"><label for="nama">Nama paket</label><input type="text" id="nama" name="nama" value="<?= h($p['nama']) ?>" required></div>

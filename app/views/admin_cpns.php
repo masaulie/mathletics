@@ -1,6 +1,5 @@
 <?php $title = 'CPNS'; $totalSoal = array_sum($soal); ?>
 <div class="row" style="justify-content:space-between"><h1>CPNS</h1><a class="btn ghost" href="<?= h(cpns_url()) ?>" target="_blank" rel="noopener">Buka situs CPNS <?= icon('arrow') ?></a></div>
-<?= flash_html($err) ?>
 <div class="stack">
   <div class="stats">
     <a class="stat" href="<?= h(url('admin/cpns/peserta')) ?>"><div class="si"><?= icon('users') ?></div><div><b><?= $s['peserta'] ?></b><span>peserta (+<?= $s['baru7'] ?> minggu ini)</span></div></a>
@@ -25,7 +24,7 @@
     <div class="box">
       <h3>Peserta baru</h3>
       <?php foreach ($baru as $u): ?>
-        <a class="item" href="<?= h(url('admin/cpns/peserta/' . $u['id'])) ?>"><span class="t"><b><?= h($u['nama']) ?></b><small><?= h($u['hp']) ?> &middot; daftar <?= h(tgl($u['dibuat'])) ?></small></span><?= icon('arrow') ?></a>
+        <a class="item" href="<?= h(url('admin/orang/' . $u['id'])) ?>"><span class="t"><b><?= h($u['nama']) ?></b><small><?= h($u['hp']) ?> &middot; daftar <?= h(tgl($u['dibuat'])) ?></small></span><?= icon('arrow') ?></a>
       <?php endforeach; ?>
       <?php if (!$baru): ?><p class="mute" style="margin:0">Belum ada peserta.</p><?php endif; ?>
     </div>

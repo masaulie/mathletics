@@ -1,7 +1,6 @@
 <?php $title = $t['id'] ? 'Ubah tes' : 'Tes baru'; ?>
 <a href="<?= h(url('admin/tes')) ?>" class="mute" style="text-decoration:none">&larr; Semua tes</a>
 <h1 style="margin-top:12px"><?= h($title) ?></h1>
-<?= flash_html($err) ?>
 <form method="post" action="<?= h(url('admin/tes/' . ($t['id'] ?: 'baru'))) ?>" style="max-width:720px" class="stack">
   <?= csrf_field() ?>
   <div class="box">

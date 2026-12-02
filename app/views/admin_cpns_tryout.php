@@ -1,6 +1,5 @@
 <?php $title = 'Tryout CPNS'; ?>
 <div class="row" style="justify-content:space-between"><h1>Tryout CPNS</h1><a class="btn" href="<?= h(url('admin/cpns/tryout/baru')) ?>">Tryout baru</a></div>
-<?= flash_html($err) ?>
 <div class="box scroll">
 <table class="tbl res">
   <thead><tr><th>Tryout</th><th>Jenis</th><th>Soal</th><th>Durasi</th><th>Akses</th><th>Dikerjakan</th><th>Rata-rata</th><th></th></tr></thead>

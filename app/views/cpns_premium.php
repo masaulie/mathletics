@@ -2,7 +2,7 @@
 $title = 'Premium CPNS: Semua Tryout SKD Lengkap';
 $desc = 'Akses Premium Mathletics CPNS membuka semua tryout SKD lengkap 110 soal dengan simulasi CAT dan rapor per bab.';
 $u = me();
-$harga = setting('cpns_harga');
+[$harga, $normal, $diskon] = cpns_harga('tryout');
 $durasi = setting('cpns_durasi');
 ?>
 <section class="pagehead">
@@ -17,7 +17,8 @@ $durasi = setting('cpns_durasi');
     <div class="plan">
       <article class="plan-card unggul">
         <span class="plan-nama">Premium CPNS</span>
-        <b class="plan-harga num"><?= h($harga ?: 'Tanya admin') ?></b>
+        <?php if ($normal): ?><span class="pk-coret"><s><?= h($normal) ?></s><?php if ($diskon): ?><em>-<?= (int)$diskon ?>%</em><?php endif; ?></span><?php endif; ?>
+        <b class="plan-harga"><?= h($harga) ?></b>
         <?php if ($durasi): ?><p>Aktif <?= h($durasi) ?></p><?php endif; ?>
         <ul class="bullets">
           <li>Semua tryout SKD lengkap 110 soal</li>

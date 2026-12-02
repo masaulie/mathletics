@@ -9,22 +9,22 @@ $title = 'Bimbel CPNS Online Gratis: Materi, Latihan, dan Tryout SKD 2026';
 $desc = 'Belajar SKD CPNS 2026 dari nol sampai siap tes: materi TWK, TIU, TKP lengkap, ' . $soalLabel . ' soal berpembahasan, kalkulator nilai, dan tryout simulasi CAT 110 soal 100 menit. Daftar gratis.';
 
 $jmlPremium = (int)($stat['premium'] ?? 0);
-$hargaTryout = setting('cpns_harga') ?: 'Tanya admin';
-$hargaMandiri = setting('cpns_harga_mandiri') ?: 'Tanya admin';
-$hargaBimbel = setting('cpns_harga_bimbel') ?: 'Tanya admin';
+[$hargaBimbel, $normalBimbel, $diskonBimbel] = cpns_harga('bimbel');
+[$hargaMandiri, $normalMandiri, $diskonMandiri] = cpns_harga('mandiri');
+[$hargaTryout, $normalTryout, $diskonTryout] = cpns_harga('tryout');
 $waPaket = fn(string $n): string => $wa ? wa_link($wa, 'Halo Mathletics, saya mau ambil paket ' . $n . ' CPNS.' . ($u ? ' Akun saya: ' . $u['nama'] . '.' : '')) : cu('premium');
 $jmlTryout = $jmlPremium ? $jmlPremium . ' tryout SKD Premium' : 'Tryout SKD Premium';
 $paket = [
-    ['nama' => 'Bimbel Intensif', 'tag' => 'Belajar ditemani mentor', 'harga' => $hargaBimbel, 'img' => 'paket-bimbel.svg', 'top' => true, 'gelap' => true, 'pita' => 'Paling lengkap',
+    ['nama' => 'Bimbel Intensif', 'tag' => 'Belajar ditemani mentor', 'harga' => $hargaBimbel, 'normal' => $normalBimbel, 'diskon' => $diskonBimbel, 'img' => 'paket-bimbel.svg', 'top' => true, 'gelap' => true, 'pita' => 'Paling lengkap',
      'fitur' => ['Kelas live via Zoom bareng mentor', $jmlTryout, 'Buku digital SKD', 'Akses semua materi', 'Bank soal + pembahasan'],
      'cta' => 'Gabung bimbel', 'ctaHp' => 'Gabung', 'href' => $waPaket('Bimbel Intensif')],
-    ['nama' => 'Belajar Mandiri', 'tag' => 'Belajar sendiri, ritme sendiri', 'harga' => $hargaMandiri, 'img' => 'paket-mandiri.svg', 'top' => false, 'gelap' => false, 'pita' => 'Paling hemat',
+    ['nama' => 'Belajar Mandiri', 'tag' => 'Belajar sendiri, ritme sendiri', 'harga' => $hargaMandiri, 'normal' => $normalMandiri, 'diskon' => $diskonMandiri, 'img' => 'paket-mandiri.svg', 'top' => false, 'gelap' => false, 'pita' => 'Paling hemat',
      'fitur' => ['Akses semua materi', 'Bank soal + pembahasan', $jmlTryout],
      'cta' => 'Ambil paket Mandiri', 'ctaHp' => 'Pilih paket', 'href' => $waPaket('Belajar Mandiri')],
-    ['nama' => 'Paket Tryout', 'tag' => 'Fokus latihan simulasi', 'harga' => $hargaTryout, 'img' => 'paket-tryout.svg', 'top' => false, 'gelap' => false, 'pita' => '',
+    ['nama' => 'Paket Tryout', 'tag' => 'Fokus latihan simulasi', 'harga' => $hargaTryout, 'normal' => $normalTryout, 'diskon' => $diskonTryout, 'img' => 'paket-tryout.svg', 'top' => false, 'gelap' => false, 'pita' => '',
      'fitur' => [$jmlTryout, 'Simulasi CAT 100 menit', 'Rapor per subtes dan per bab'],
      'cta' => 'Ambil paket Tryout', 'ctaHp' => 'Pilih paket', 'href' => cu('premium')],
-    ['nama' => 'Gratis', 'tag' => 'Kenalan dulu dengan SKD', 'harga' => 'Rp0', 'img' => 'paket-gratis.svg', 'top' => false, 'gelap' => false, 'pita' => '',
+    ['nama' => 'Gratis', 'tag' => 'Kenalan dulu dengan SKD', 'harga' => 'Rp0', 'normal' => '', 'diskon' => 0, 'img' => 'paket-gratis.svg', 'top' => false, 'gelap' => false, 'pita' => '',
      'fitur' => ['Materi dasar TWK, TIU, TKP', 'Contoh soal per bab', 'Tryout SKD gratis'],
      'cta' => $u ? 'Buka dasbor' : 'Daftar gratis', 'ctaHp' => $u ? 'Dasbor' : 'Daftar', 'href' => cu($u ? 'dashboard' : 'daftar')],
 ];
@@ -119,8 +119,10 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
         <div class="pk-isi">
           <h3 class="pk-nama"><?= h($pk['nama']) ?></h3>
           <p class="pk-tag"><?= h($pk['tag']) ?></p>
-          <div class="pk-harga"><?= h($pk['harga']) ?></div>
-          <button type="button" class="pk-lihat" aria-expanded="false">Lihat detail<?= icon('chev') ?></button>
+          <div class="pk-harga">
+            <?php if ($pk['normal']): ?><span class="pk-coret"><s><?= h($pk['normal']) ?></s><?php if ($pk['diskon']): ?><em>-<?= (int)$pk['diskon'] ?>%</em><?php endif; ?></span><?php else: ?><span class="pk-coret kosong" aria-hidden="true"><s>Rp0</s><em>-0%</em></span><?php endif; ?>
+            <b><?= h($pk['harga']) ?></b>
+          </div>
           <ul class="pk-fitur">
             <?php foreach ($pk['fitur'] as $f): ?><li><span class="pk-cek"><?= icon('check') ?></span><?= h($f) ?></li><?php endforeach; ?>
           </ul>
@@ -190,7 +192,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
     <div class="pk-tabel-wrap">
       <table class="pk-tabel">
         <thead>
-          <tr><th scope="col">Fitur</th><?php foreach ($paket as $pk): ?><th scope="col"<?= $pk['top'] ? ' class="pk-top"' : '' ?>><?= h($pk['nama']) ?><small><?= h($pk['harga']) ?></small></th><?php endforeach; ?></tr>
+          <tr><th scope="col">Fitur</th><?php foreach ($paket as $pk): ?><th scope="col"<?= $pk['top'] ? ' class="pk-top"' : '' ?>><?= h($pk['nama']) ?><?php if ($pk['normal']): ?><s class="pk-coret-k"><?= h($pk['normal']) ?></s><?php endif; ?><small><?= h($pk['harga']) ?></small></th><?php endforeach; ?></tr>
         </thead>
         <tbody>
           <?php foreach ($banding as [$fitur, $ada]): ?>

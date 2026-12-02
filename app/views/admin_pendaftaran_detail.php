@@ -1,7 +1,6 @@
 <?php $title = 'Pendaftaran'; ?>
 <a href="<?= h(url('admin/pendaftaran')) ?>" class="mute" style="text-decoration:none">&larr; Semua pendaftaran</a>
 <h1 style="margin-top:12px"><?= h($r['nama_anak']) ?> <?= badge($r['status']) ?></h1>
-<?= flash_html($err) ?>
 <?php if ($kred): ?>
 <div class="kred">
   <b>Akun siswa dibuat.</b> Password awal hanya tampil sekali di halaman ini:
@@ -22,8 +21,12 @@
       <tr><td class="mute">Email</td><td><?= h($r['email'] ?: '-') ?></td></tr>
       <tr><td class="mute">Daftar</td><td><?= h(tgl($r['dibuat'], true)) ?></td></tr>
       <?php if ($r['catatan']): ?><tr><td class="mute">Catatan</td><td><?= h($r['catatan']) ?></td></tr><?php endif; ?>
-      <?php if ($r['user_id']): ?><tr><td class="mute">Akun siswa</td><td><a href="<?= h(url('admin/siswa/' . $r['user_id'])) ?>">Buka akun</a></td></tr><?php endif; ?>
+      <?php if ($akun): ?><tr><td class="mute">Akun</td><td><a href="<?= h(url('admin/orang/' . $akun['id'])) ?>"><?= h($akun['nama']) ?></a> <span class="badge"><?= h(peran_label($akun['peran'])) ?></span><?= $r['user_id'] ? '' : '<div class="hint">Nomor ini sudah punya akun. Konfirmasi akan menambahkan paket ke akun tersebut.</div>' ?></td></tr><?php endif; ?>
     </tbody></table>
+    <?php if ($lain): ?>
+      <h3 style="margin-top:1.2rem">Pendaftaran lain dari nomor ini</h3>
+      <?php foreach ($lain as $x): ?><a class="item" href="<?= h(url('admin/pendaftaran/' . $x['id'])) ?>"><span class="t"><b><?= h($x['nama_anak']) ?></b><small><?= h($x['paket_nama']) ?> &middot; #<?= (int)$x['id'] ?></small></span><?= badge($x['status']) ?></a><?php endforeach; ?>
+    <?php endif; ?>
   </div>
   <div class="box stack">
     <h3>Bukti pembayaran</h3>

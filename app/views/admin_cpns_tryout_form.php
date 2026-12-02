@@ -1,7 +1,6 @@
 <?php $title = $t['id'] ? $t['judul'] : 'Tryout baru'; ?>
 <a href="<?= h(url('admin/cpns/tryout')) ?>" class="mute" style="text-decoration:none">&larr; Tryout CPNS</a>
 <h1 style="margin-top:12px"><?= h($title) ?></h1>
-<?= flash_html($err) ?>
 <div class="cols c2" style="align-items:start">
 <form class="box" method="post" action="<?= h(url('admin/cpns/tryout/' . ($t['id'] ?: 'baru'))) ?>">
   <?= csrf_field() ?>
@@ -39,7 +38,7 @@
     <thead><tr><th>Peserta</th><th>Mulai</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Status</th></tr></thead>
     <tbody>
     <?php foreach ($sesi as $r): ?>
-      <tr><td data-l="Peserta"><a href="<?= h(url('admin/cpns/peserta/' . $r['user_id'])) ?>"><?= h($r['nama']) ?></a></td><td data-l="Mulai"><?= h(tgl($r['mulai'], true)) ?></td>
+      <tr><td data-l="Peserta"><a href="<?= h(url('admin/orang/' . $r['user_id'])) ?>"><?= h($r['nama']) ?></a></td><td data-l="Mulai"><?= h(tgl($r['mulai'], true)) ?></td>
       <td data-l="TWK"><?= $r['skor_twk'] ?? '-' ?></td><td data-l="TIU"><?= $r['skor_tiu'] ?? '-' ?></td><td data-l="TKP"><?= $r['skor_tkp'] ?? '-' ?></td><td data-l="Total"><b><?= $r['total'] ?? '-' ?></b></td>
       <td data-l="Status"><?= !$r['selesai'] ? '<span class="badge kuning">Mengerjakan</span>' : ($r['lulus'] === null ? '<span class="badge">Selesai</span>' : ((int)$r['lulus'] ? '<span class="badge hijau">Lolos</span>' : '<span class="badge merah">Belum lolos</span>')) ?></td></tr>
     <?php endforeach; ?>
