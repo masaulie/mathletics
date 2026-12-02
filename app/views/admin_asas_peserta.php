@@ -11,7 +11,7 @@ $puNama = ['lima' => '50 : 50', 'tanya' => 'Tanya Pak Aul', 'salah' => 'Temukan 
     <div class="stat"><div class="si"><?= icon('star') ?></div><div><b><?= h((string)$n['nilai']) ?></b><span>nilai<?= $st === 'selesai' ? '' : ' sementara' ?></span></div></div>
     <div class="stat"><div class="si"><?= icon('check') ?></div><div><b><?= $n['benar'] ?></b><span>benar penuh</span></div></div>
     <div class="stat"><div class="si"><?= icon('list') ?></div><div><b><?= $n['isi'] ?>/<?= count($soal) ?></b><span>terjawab</span></div></div>
-    <div class="stat"><div class="si"><?= icon('grid') ?></div><div><b><?= count($p['pu']) ?>/3</b><span><?php $u = []; foreach ($p['pu'] as $k => $x) $u[] = $puNama[$k] . ' no ' . ((int)array_search($x['s'], $ids, true) + 1); echo h(implode(', ', $u) ?: 'power-up dipakai'); ?></span></div></div>
+    <div class="stat"><div class="si"><?= icon('grid') ?></div><div><b><?= count($p['pu']) ?>/3</b><span><?php $u = []; foreach ($p['pu'] as $k => $x) $u[] = $puNama[$k] . ' no ' . ((int)array_search($x['s'], $ids, true) + 1); echo h(implode(', ', $u) ?: 'Kekuatan dipakai'); ?></span></div></div>
   </div>
   <div class="box row">
     <?php foreach ([['lepas', 'Buka kunci perangkat', 'ghost', 'Izinkan siswa ini masuk dari perangkat lain?', true], ['lanjut', 'Batalkan kiriman', 'ghost', 'Batalkan kiriman supaya siswa bisa melanjutkan?', (bool)$p['selesai']], ['hapus', 'Reset peserta ini', 'danger', 'Reset data peserta ini? Siswa harus mulai dari awal.', true]] as [$ak, $l, $c, $q, $ada]): if (!$ada) continue; ?>

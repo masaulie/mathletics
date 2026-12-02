@@ -195,7 +195,7 @@
   });
 
   /* ---------- tiga popup pembuka ---------- */
-  function titik(n) { return '<div class="titik">' + [0, 1, 2].map(function (i) { return '<i' + (i === n ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'; }
+  function titik(n) { return '<div class="titik">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i === n ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'; }
   function pembuka(d) {
     var L = lapis('');
     function isi(n, html, lanjut) {
@@ -212,10 +212,17 @@
     function dua() {
       var J = [['perisai', 'Jawab dengan kemampuan sendiri. Nilai jujur lebih membanggakan.'], ['mata', 'Tidak menyontek dan tidak memberi contekan.'], ['hp', 'Tidak membuka aplikasi, catatan, atau mesin pencari lain.'], ['hati', 'Allah Maha Melihat. Pak Aul percaya sama kamu.']];
       isi(1, '<h2>Janji kejujuran</h2><ul class="janji">' + J.map(function (x, i) { return '<li style="--n:' + i + '"><span class="w">' + ic(x[0]) + '</span><span>' + x[1] + '</span></li>'; }).join('') + '</ul><div class="tmb"><button type="button" class="btn besar">' + ic('perisai') + '<span>Saya siap jujur</span></button></div>',
-        function (b) { b.disabled = true; var r = b.getBoundingClientRect(); ledak(r.left + r.width / 2, r.top, 60, 'bulat'); getar([20, 40, 20]); setTimeout(function () { ganti(tiga); }, tenang ? 0 : 450); });
+        function (b) { b.disabled = true; var r = b.getBoundingClientRect(); ledak(r.left + r.width / 2, r.top, 60, 'bulat'); getar([20, 40, 20]); setTimeout(function () { ganti(kenal); }, tenang ? 0 : 450); });
+    }
+    function kenal() {
+      var K = [['belah', '50 : 50', 'Dua jawaban salah langsung hilang. Khusus soal dengan satu jawaban.'], ['lampu', 'Tanya Pak Aul', 'Pak Aul datang memberi petunjuk cara berpikir, bukan jawabannya.'], ['kaca', 'Temukan jawaban salah', 'Satu jawaban salah dicap SALAH. Bisa untuk semua jenis soal.']];
+      isi(2, '<div class="kk-ikon"><span class="fab-mini">' + ic('petir') + '</span></div><h2>Kenali Kekuatanmu</h2><p>Kamu punya 3 Kekuatan, masing-masing hanya bisa dipakai <b>satu kali</b>.</p><ul class="janji kk">' + K.map(function (x, i) { return '<li style="--n:' + i + '"><span class="w">' + ic(x[0]) + '</span><span><b>' + x[1] + '</b><br>' + x[2] + '</span></li>'; }).join('') + '</ul>' +
+        '<ol class="langkah"><li style="--n:3"><span>Buka soal yang sulit, lalu ketuk tombol <b>Kekuatan</b> ' + ic('petir') + ' di pojok kanan bawah.</span></li><li style="--n:4"><span>Pilih Kekuatan, lalu <b>ketuk sekali lagi</b> untuk memakainya di soal itu.</span></li><li style="--n:5"><span>Kalau semua sudah terpakai, tombolnya akan menghilang.</span></li></ol>' +
+        '<div class="tmb"><button type="button" class="btn besar">' + ic('petir') + '<span>Paham, lanjut!</span></button></div>',
+        function (b) { b.disabled = true; var r = b.getBoundingClientRect(); ledak(r.left + r.width / 2, r.top, 70, 'bulat'); getar([20, 30, 20]); setTimeout(function () { ganti(tiga); }, tenang ? 0 : 450); });
     }
     function tiga() {
-      isi(2, '<div class="aul-pentas">' + AUL + '</div><h2>Semoga sukses!</h2><p>Waktu ' + '90 menit, baca soal pelan-pelan, dan pakai power-up dengan cerdas. Pak Aul bangga sama usahamu.</p><div class="tmb"><button type="button" class="btn besar">' + ic('hormat') + '<span>Siap, Pak Aul!</span></button></div>', mulai);
+      isi(3, '<div class="aul-pentas">' + AUL + '</div><h2>Semoga sukses!</h2><p>Waktu ' + '90 menit, baca soal pelan-pelan, dan pakai Kekuatan dengan cerdas. Pak Aul bangga sama usahamu.</p><div class="tmb"><button type="button" class="btn besar">' + ic('hormat') + '<span>Siap, Pak Aul!</span></button></div>', mulai);
     }
     function mulai(b) {
       b.disabled = true; b.classList.add('tunggu'); b.innerHTML = '<span>Menyiapkan ruang ujian</span>'; getar(30);
@@ -428,13 +435,22 @@
     L.querySelector('[data-a=y]').addEventListener('click', function () { buang(KUNCI); buang(KUNCI_D); buang(KUNCI_Q); location.reload(); });
   });
 
-  /* ---------- power-up ---------- */
+  /* ---------- Kekuatan (power-up) ---------- */
   var JENIS = [
     { k: 'lima', n: '50 : 50', t: 'Dua jawaban salah disingkirkan', i: 'belah' },
     { k: 'tanya', n: 'Tanya Pak Aul', t: 'Petunjuk berpikir dari Pak Aul', i: 'lampu' },
     { k: 'salah', n: 'Temukan jawaban salah', t: 'Satu jawaban salah ditandai', i: 'kaca' }
   ];
-  function nPower() { var n = 3 - Object.keys(S.pu).length; $('nPower').textContent = n; $('bPower').classList.toggle('habis', n <= 0); }
+  function nPower(anim) {   // semua Kekuatan habis: tombol pergi dengan animasi
+    var n = 3 - Object.keys(S.pu).length, f = $('bPower'); $('nPower').textContent = n;
+    if (n > 0) { f.hidden = false; f.classList.remove('pergi'); return; }
+    if (f.hidden || f.classList.contains('pergi')) return;
+    if (!anim || tenang) { f.hidden = true; return; }
+    f.classList.add('pergi'); getar([20, 40, 80]);
+    var r = f.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    setTimeout(function () { ledak(x, y, 60, 'bulat'); ledak(x, y, 30, 'serpih'); }, 700);
+    setTimeout(function () { f.hidden = true; f.classList.remove('pergi'); roti('Semua Kekuatan sudah kamu pakai. Sekarang andalkan kemampuanmu sendiri, semangat!', 4000); }, 1250);
+  }
   function noSoal(id) { for (var i = 0; i < urut.length; i++) if (soal(i).id === id) return i + 1; return '-'; }
   var sibuk = false;
   $('bPower').addEventListener('click', function () {
@@ -447,7 +463,7 @@
       var l = k === 'lima' ? 'salah' : k === 'salah' ? 'lima' : ''; if (l && S.pu[l] && S.pu[l].s === s.id) return 'Tidak bisa digabung di soal yang sama';
       return '';
     }
-    var L = lapis('<div class="pu"><div class="pu-kep"><div><h2>Power-up</h2><small>Dipakai untuk soal nomor ' + (cur + 1) + '. Masing-masing hanya sekali.</small></div><button type="button" class="bulat kecil" aria-label="Tutup">' + ic('silang') + '</button></div><div class="pu-daftar">' + JENIS.map(function (p, i) {
+    var L = lapis('<div class="pu"><div class="pu-kep"><div><h2>Kekuatan</h2><small>Dipakai untuk soal nomor ' + (cur + 1) + '. Masing-masing hanya sekali.</small></div><button type="button" class="bulat kecil" aria-label="Tutup">' + ic('silang') + '</button></div><div class="pu-daftar">' + JENIS.map(function (p, i) {
       var a = alasan(p.k); return '<button type="button" class="pk" style="--n:' + i + '" data-k="' + p.k + '"' + (a ? ' disabled' : '') + '><span class="w">' + (p.k === 'tanya' ? '<svg class="wajah" ' + WAJAH : ic(p.i)) + '</span><span><b>' + p.n + '</b><span class="k">' + (a || p.t) + '</span></span><span class="sisa">' + (S.pu[p.k] ? '0x' : '1x') + '</span></button>';
     }).join('') + '</div></div>', 'bawah', { tutup: true });
     L.bolehEsc = true;
@@ -467,16 +483,16 @@
       var j = a[0]; tutup(L);
       if (!j.ok) {
         sibuk = false; if (tolakSesi(j.kode)) return;
-        roti({ pgk: '50 : 50 hanya untuk soal dengan satu jawaban.', dobel: 'Tidak bisa digabung dengan power-up lain di soal ini.', habis: 'Waktu ujian sudah habis.', tanpa_hint: 'Soal ini belum punya petunjuk.' }[j.kode] || 'Power-up belum bisa dipakai.'); return;
+        roti({ pgk: '50 : 50 hanya untuk soal dengan satu jawaban.', dobel: 'Tidak bisa digabung dengan Kekuatan lain di soal ini.', habis: 'Waktu ujian sudah habis.', tanpa_hint: 'Soal ini belum punya petunjuk.' }[j.kode] || 'Kekuatan belum bisa dipakai.'); return;
       }
-      S.pu = j.pu; persis(); nPower();
+      S.pu = j.pu; persis(); $('nPower').textContent = 3 - Object.keys(S.pu).length;
       var p = S.pu[k];
-      if (!p || p.s !== s.id) { sibuk = false; gambarUlang(); return; }
+      if (!p || p.s !== s.id) { sibuk = false; gambarUlang(); nPower(true); return; }
       var i = noSoal(s.id) - 1; if (i !== cur) { cur = i; gambar(0); }
       return tunda(tenang ? 0 : 250).then(function () { return k === 'lima' ? aksiLima(p) : k === 'salah' ? aksiSalah(p) : bicara(p.h); }).then(function () {
-        sibuk = false; bersihkan(s); gambarUlang();
+        sibuk = false; bersihkan(s); gambarUlang(); setTimeout(function () { nPower(true); }, 500);
       });
-    }).catch(function () { sibuk = false; tutup(L); roti('Koneksi terputus. Power-up belum terpakai, coba lagi sebentar.', 4000); });
+    }).catch(function () { sibuk = false; tutup(L); roti('Koneksi terputus. Kekuatan belum terpakai, coba lagi sebentar.', 4000); });
   }
   function bersihkan(s) {   // jawaban yang telanjur dipilih tapi disingkirkan power-up
     var g = gugur(s), j = S.j[s.id] || '', n = j.split('').filter(function (x) { return !g[x]; }).join('');

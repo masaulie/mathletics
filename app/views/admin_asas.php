@@ -38,12 +38,12 @@ $lab = ['selesai' => ['Terkirim', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'ku
     <label class="check"><input type="checkbox" id="segar"><span>Segarkan tiap 30 detik</span></label>
   </div>
   <div class="box"><div class="scroll"><table class="tbl res">
-    <thead><tr><th>Kelas</th><th>Nama</th><th>Status</th><th>Terjawab</th><th>Power-up</th><th>Nilai</th><th></th></tr></thead>
+    <thead><tr><th>Kelas</th><th>Nama</th><th>Status</th><th>Terjawab</th><th>Kekuatan</th><th>Nilai</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($rows as $r): [$t, $c] = $lab[$r['st']]; ?>
       <tr><td data-l="Kelas"><?= h($r['kelas']) ?> / <?= (int)$r['absen'] ?></td><td data-l="Nama"><?= h($r['nama']) ?></td>
       <td data-l="Status"><span><span class="badge <?= $c ?>"><?= $t ?></span> <small class="mute"><?= $r['st'] === 'mengerjakan' ? 'sisa ' . ceil($r['sisa'] / 60) . ' mnt' : ($r['selesai'] ? date('H.i', $r['selesai']) . ($r['telat'] > 60 ? ', telat ' . ceil($r['telat'] / 60) . ' mnt' : '') : '') ?><?= $r['kunci'] === null ? ' · kunci dibuka' : '' ?></small></span></td>
-      <td data-l="Terjawab"><?= (int)$r['isi'] ?>/<?= $nSoal ?></td><td data-l="Power-up"><?= count($r['pu']) ?>/3</td><td data-l="Nilai" class="num"><?= h((string)$r['nilai']) ?></td>
+      <td data-l="Terjawab"><?= (int)$r['isi'] ?>/<?= $nSoal ?></td><td data-l="Kekuatan"><?= count($r['pu']) ?>/3</td><td data-l="Nilai" class="num"><?= h((string)$r['nilai']) ?></td>
       <td data-l="Detail"><a href="<?= h(url('admin/asas/peserta/' . $r['id'])) ?>">Detail</a></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
