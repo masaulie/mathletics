@@ -5,14 +5,14 @@ $jenjangInfo = ['SD' => 'Kelas 1 sampai 6', 'SMP' => 'Kelas 7 sampai 9 &middot; 
 <dialog class="pj" id="jenjangDlg" aria-labelledby="pjH">
   <div class="in">
     <div class="pj-step" data-step="awal">
-      <div class="pj-logo"><?= brand_mark() ?><span>Math<b>letics</b></span></div>
+      <div class="pj-logo"><span>Math<b>letics</b></span></div>
       <h2 id="pjH">Mau jago di mana dulu?</h2>
       <p class="mute">Pilih tujuanmu, kami siapkan materi, latihan, dan tryout yang pas. Satu klik, langsung mulai.</p>
       <div class="pj-pilih">
         <button type="button" class="pj-kartu" data-ke="sekolah">
           <span class="pj-media">
             <img src="<?= h(asset('img/sekolah.svg')) ?>" alt="" width="640" height="480">
-            <span class="pj-badge"><?= brand_mark() ?>Math<b>letics</b></span>
+            <span class="pj-badge">Math<b>letics</b></span>
           </span>
           <span class="pj-teks"><b>Sekolah</b><small>SD &middot; SMP &middot; SMA</small></span>
           <span class="pj-cta">Mulai belajar<?= icon('arrow') ?></span>
@@ -20,7 +20,7 @@ $jenjangInfo = ['SD' => 'Kelas 1 sampai 6', 'SMP' => 'Kelas 7 sampai 9 &middot; 
         <a class="pj-kartu gelap" href="<?= h(cpns_url()) ?>" data-pilih="cpns">
           <span class="pj-media">
             <img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="" width="480" height="360">
-            <span class="pj-badge"><?= brand_mark() ?>Math<b>letics</b></span>
+            <span class="pj-badge">Math<b>letics</b></span>
           </span>
           <span class="pj-teks"><b><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">CPNS</b><small>Materi &middot; latihan &middot; tryout SKD</small></span>
           <span class="pj-cta">Gas tryout<?= icon('arrow') ?></span>
