@@ -17,16 +17,16 @@ $jmlTryout = $jmlPremium ? $jmlPremium . ' tryout SKD Premium' : 'Tryout SKD Pre
 $paket = [
     ['nama' => 'Bimbel Intensif', 'tag' => 'Belajar ditemani mentor', 'harga' => $hargaBimbel, 'img' => 'paket-bimbel.svg', 'top' => true, 'gelap' => true, 'pita' => 'Paling lengkap',
      'fitur' => ['Kelas live via Zoom bareng mentor', $jmlTryout, 'Buku digital SKD', 'Akses semua materi', 'Bank soal + pembahasan'],
-     'cta' => 'Gabung bimbel', 'href' => $waPaket('Bimbel Intensif')],
+     'cta' => 'Gabung bimbel', 'ctaHp' => 'Gabung', 'href' => $waPaket('Bimbel Intensif')],
     ['nama' => 'Belajar Mandiri', 'tag' => 'Belajar sendiri, ritme sendiri', 'harga' => $hargaMandiri, 'img' => 'paket-mandiri.svg', 'top' => false, 'gelap' => false, 'pita' => 'Paling hemat',
      'fitur' => ['Akses semua materi', 'Bank soal + pembahasan', $jmlTryout],
-     'cta' => 'Ambil paket Mandiri', 'href' => $waPaket('Belajar Mandiri')],
+     'cta' => 'Ambil paket Mandiri', 'ctaHp' => 'Pilih paket', 'href' => $waPaket('Belajar Mandiri')],
     ['nama' => 'Paket Tryout', 'tag' => 'Fokus latihan simulasi', 'harga' => $hargaTryout, 'img' => 'paket-tryout.svg', 'top' => false, 'gelap' => false, 'pita' => '',
      'fitur' => [$jmlTryout, 'Simulasi CAT 100 menit', 'Rapor per subtes dan per bab'],
-     'cta' => 'Ambil paket Tryout', 'href' => cu('premium')],
+     'cta' => 'Ambil paket Tryout', 'ctaHp' => 'Pilih paket', 'href' => cu('premium')],
     ['nama' => 'Gratis', 'tag' => 'Kenalan dulu dengan SKD', 'harga' => 'Rp0', 'img' => 'paket-gratis.svg', 'top' => false, 'gelap' => false, 'pita' => '',
      'fitur' => ['Materi dasar TWK, TIU, TKP', 'Contoh soal per bab', 'Tryout SKD gratis'],
-     'cta' => $u ? 'Buka dasbor' : 'Daftar gratis', 'href' => cu($u ? 'dashboard' : 'daftar')],
+     'cta' => $u ? 'Buka dasbor' : 'Daftar gratis', 'ctaHp' => $u ? 'Dasbor' : 'Daftar', 'href' => cu($u ? 'dashboard' : 'daftar')],
 ];
 $banding = [
     ['Kelas live via Zoom bareng mentor', [true, false, false, false]],
@@ -70,14 +70,16 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
       <div class="cp-copy">
         <span class="eyebrow eyebrow-w eyebrow-logo"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">SKD CPNS 2026 &middot; Sistem CAT BKN</span>
         <h1>Lolos SKD itu bukan soal hafalan. <span class="gold">Tapi soal latihan yang tepat.</span></h1>
-        <p class="lead">Pelajari TWK, TIU, dan TKP dengan materi yang runtut, kerjakan <?= h($soalLabel) ?> soal berpembahasan, lalu uji dirimu di tryout yang rasanya seperti hari H. Semua dari HP, mulai hari ini, gratis.</p>
+        <p class="lead hp-lead">Materi TWK, TIU, TKP, <?= h($soalLabel) ?> soal berpembahasan, dan tryout ala CAT. Mulai gratis dari HP.</p>
+        <p class="lead hp-no">Pelajari TWK, TIU, dan TKP dengan materi yang runtut, kerjakan <?= h($soalLabel) ?> soal berpembahasan, lalu uji dirimu di tryout yang rasanya seperti hari H. Semua dari HP, mulai hari ini, gratis.</p>
         <div class="cta">
           <?php if ($u): ?>
             <a class="btn white" href="<?= h(cu('dashboard')) ?>">Lanjut belajar <?= icon('arrow') ?></a>
           <?php else: ?>
-            <a class="btn white" href="<?= h(cu('daftar')) ?>">Daftar gratis, mulai belajar <?= icon('arrow') ?></a>
+            <a class="btn white" href="<?= h(cu('daftar')) ?>">Daftar gratis<span class="hp-no">, mulai belajar</span> <?= icon('arrow') ?></a>
           <?php endif; ?>
-          <a class="btn glassbtn" href="<?= h(cu('materi')) ?>">Intip materinya dulu</a>
+          <a class="btn glassbtn hp-no" href="<?= h(cu('materi')) ?>">Intip materinya dulu</a>
+          <a class="btn glassbtn hp-ya" href="#paket">Lihat paket</a>
         </div>
         <ul class="cp-facts" aria-label="Ringkasan">
           <li><b class="num"><?= h($soalLabel) ?></b><span>soal berpembahasan</span></li>
@@ -118,15 +120,15 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
           <h3 class="pk-nama"><?= h($pk['nama']) ?></h3>
           <p class="pk-tag"><?= h($pk['tag']) ?></p>
           <div class="pk-harga"><?= h($pk['harga']) ?></div>
+          <button type="button" class="pk-lihat" aria-expanded="false">Lihat detail<?= icon('chev') ?></button>
           <ul class="pk-fitur">
             <?php foreach ($pk['fitur'] as $f): ?><li><span class="pk-cek"><?= icon('check') ?></span><?= h($f) ?></li><?php endforeach; ?>
           </ul>
-          <a class="pk-btn" href="<?= h($pk['href']) ?>"<?= $luar ? ' rel="noopener"' : '' ?>><?= h($pk['cta']) ?><?= icon('arrow') ?></a>
+          <a class="pk-btn" href="<?= h($pk['href']) ?>"<?= $luar ? ' rel="noopener"' : '' ?>><span class="hp-no"><?= h($pk['cta']) ?></span><span class="hp-ya"><?= h($pk['ctaHp']) ?></span><?= icon('arrow') ?></a>
         </div>
       </article>
       <?php endforeach; ?>
     </div>
-    <div class="pk-dots" aria-hidden="true"></div>
   </div>
 </section>
 

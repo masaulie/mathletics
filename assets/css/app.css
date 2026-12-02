@@ -1051,7 +1051,7 @@ body.cpns.login{padding-bottom:0}
 
 /* ===== CPNS: optimasi ponsel + animasi ===== */
 .foot-grid .brand b{font-size:inherit;color:var(--r600)}
-.pk-dots{display:none}
+.pk-lihat,.hp-ya,.hp-lead{display:none}
 /* muncul saat discroll (hanya aktif kalau JS jalan) */
 .js-anim .muncul{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .js-anim .muncul.tampak{opacity:1;transform:none}
@@ -1081,21 +1081,11 @@ body.cpns.login{padding-bottom:0}
   .cp-facts b{font-size:1.4rem}
 
   /* carousel geser: paket, subtes SKD, langkah belajar */
-  .pk-grid,.skd,.alurbelajar{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:.4rem 1.25rem 1rem;scroll-padding:0 1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  .pk-grid::-webkit-scrollbar,.skd::-webkit-scrollbar,.alurbelajar::-webkit-scrollbar{display:none}
-  .pk-kartu,.skdcard,.alurbelajar li{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
+  .skd,.alurbelajar{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:.4rem 1.25rem 1rem;scroll-padding:0 1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .skd::-webkit-scrollbar,.alurbelajar::-webkit-scrollbar{display:none}
+  .skdcard,.alurbelajar li{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
   .alurbelajar li{flex-basis:80%}
   .pk-kartu:hover,.skdcard:hover{transform:none}
-  .pk-kartu{transition:transform .35s var(--ease),opacity .35s ease,box-shadow .35s ease}
-  .pk-grid.siap .pk-kartu:not(.aktif){transform:scale(.94);opacity:.7}
-  .pk-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.2rem}
-  .pk-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--r200);cursor:pointer;transition:width .3s var(--ease),background .3s ease}
-  .pk-dots button.on{width:22px;background:var(--r600)}
-  .pk-media img{aspect-ratio:16/9}
-  .pk-isi{padding:.95rem .75rem .75rem}
-  .pk-harga{margin:.75rem 0 .85rem;padding-bottom:.8rem;font-size:1.55rem}
-  .pk-fitur{gap:.55rem;margin-bottom:1rem}
-  .pk-fitur li{font-size:.84rem}
 
   /* tabel perbandingan: nama fitur jadi baris sendiri, 4 kolom centang di bawahnya */
   .pk-tabel-wrap{overflow:visible;border-radius:1.4rem}
@@ -1149,3 +1139,58 @@ body.cpns.login{padding-bottom:0}
   .cp-wait-form .cta-row{display:flex;flex-direction:column;gap:.6rem}
   .cp-wait-form .cta-row .btn{width:100%;justify-content:center}
 }
+
+/* ===== CPNS ponsel: hero ringkas + paket grid 2 kolom ===== */
+@media(max-width:639px){
+  .hp-no{display:none}
+  .btn.hp-ya{display:inline-flex}
+  .cp-hero{padding:.6rem 0 .4rem}
+  .cp-banner{padding:1.3rem 1.1rem 1.2rem;border-radius:1.6rem;gap:0}
+  .cp-art{display:none}
+  .cp-copy .eyebrow{font-size:.68rem;margin-bottom:.6rem}
+  .cp-copy h1{font-size:1.6rem;line-height:1.15;margin-bottom:.55rem}
+  .cp-copy .lead{font-size:.86rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cp-copy .cta{flex-direction:row;gap:.5rem;margin-top:1rem}
+  .cp-copy .cta .btn{flex:1;width:auto;min-height:44px;padding:0 .8rem;font-size:.74rem}
+  .cp-copy .btn.white{letter-spacing:.02em}
+  .cp-facts{grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1.1rem;padding-top:.9rem}
+  .cp-facts b{font-size:1.1rem}
+  .cp-facts span{font-size:.5rem;letter-spacing:.04em;margin-top:.25rem}
+
+  #paket .sec-head{margin-bottom:.9rem}
+  #paket .sec-lead{font-size:.84rem}
+  .pk-grid{grid-template-columns:1fr 1fr;gap:.6rem;align-items:start;margin-top:0}
+  .pk-kartu{padding:.35rem;border-radius:1.15rem}
+  .pk-kartu:hover{transform:none}
+  .pk-media{border-radius:.85rem}
+  .pk-media img{aspect-ratio:4/3}
+  .pk-kartu:hover .pk-media img{transform:none}
+  .pk-pita{top:.4rem;right:.4rem;padding:.28rem .5rem;font-size:.54rem}
+  .pk-isi{padding:.6rem .45rem .45rem}
+  .pk-nama{font-size:.9rem}
+  .pk-tag{font-size:.68rem;line-height:1.35;min-height:2.7em}
+  .pk-harga{margin:.5rem 0 .6rem;padding-bottom:0;border:0;font-size:1.08rem;letter-spacing:-.03em}
+  .pk-btn{min-height:38px;padding:.45rem .5rem;border-radius:.75rem;font-size:.74rem;gap:.3rem}
+  .pk-btn .ic{width:14px;height:14px}
+  .pk-kartu:not(.pk-gelap) .pk-btn{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff}
+  .pk-lihat{display:flex;align-items:center;justify-content:center;gap:.2rem;width:100%;margin:0 0 .45rem;padding:.25rem;border:0;background:none;color:var(--r600);font:800 .7rem var(--f);cursor:pointer}
+  .pk-gelap .pk-lihat{color:#fde68a}
+  .pk-lihat .ic{width:14px;height:14px;transform:rotate(-90deg);transition:transform .25s ease}
+  .pk-kartu.buka .pk-lihat .ic{transform:rotate(90deg)}
+  .pk-isi{display:flex;flex-direction:column}
+  .pk-lihat{order:4}
+  .pk-fitur{order:5;display:none;gap:.4rem;margin:0 0 .5rem}
+  .pk-btn{order:6}
+  .pk-kartu.buka .pk-fitur{display:grid}
+  .pk-fitur li{font-size:.7rem;gap:.35rem;line-height:1.35}
+  .pk-cek{width:.95rem;height:.95rem}
+  .pk-cek .ic{width:9px;height:9px}
+}
+@media(max-width:639px){
+  .cp-copy .lead.hp-lead{display:block;-webkit-line-clamp:unset}
+  span.hp-ya{display:inline}
+  .cp-copy .cta .btn{white-space:nowrap}
+  .cp-copy .btn.white{text-transform:none;letter-spacing:0;font-size:.82rem}
+  .cp-copy .btn.glassbtn{font-size:.82rem}
+}
+@media(max-width:639px){.cp-copy .lead.hp-no{display:none}}

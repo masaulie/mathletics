@@ -276,28 +276,13 @@
   });
   /* ---------- beranda CPNS: carousel paket + animasi muncul ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-    var grid = document.querySelector('.pk-grid'), dots = document.querySelector('.pk-dots');
-    if (grid && dots) {
-      var kartu = [].slice.call(grid.children);
-      kartu.forEach(function (k, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Paket ' + (i + 1));
-        b.addEventListener('click', function () { grid.scrollTo({ left: k.offsetLeft - (grid.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' }); });
-        dots.appendChild(b);
+    document.querySelectorAll('.pk-lihat').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var buka = b.closest('.pk-kartu').classList.toggle('buka');
+        b.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        b.firstChild.textContent = buka ? 'Tutup detail' : 'Lihat detail';
       });
-      var tombol = [].slice.call(dots.children), jalan = false;
-      function aktif() {
-        jalan = false;
-        var tengah = grid.scrollLeft + grid.clientWidth / 2, best = 0, jarak = 1e9;
-        kartu.forEach(function (k, i) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - tengah); if (d < jarak) { jarak = d; best = i; } });
-        kartu.forEach(function (k, i) { k.classList.toggle('aktif', i === best); tombol[i].classList.toggle('on', i === best); });
-      }
-      grid.addEventListener('scroll', function () { if (!jalan) { jalan = true; requestAnimationFrame(aktif); } }, { passive: true });
-      window.addEventListener('resize', aktif);
-      aktif();
-      grid.classList.add('siap');
-    }
+    });
 
     if (!('IntersectionObserver' in window) || !document.querySelector('.cp-hero')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
