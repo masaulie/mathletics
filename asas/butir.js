@@ -13,9 +13,10 @@
     b.addEventListener('click', fn); return b;
   }
   function tanya(t) { return '<p class="tanya">' + esc(t) + '</p>'; }
-  function ceritaBlok(s) { return (s.cerita ? '<div class="cerita-lab">' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : '') + langkahBlok(s); }
-  /** Petunjuk langkah demi langkah (lab sandi dan spreadsheet). */
-  function langkahBlok(s, judul) { return s.langkah ? '<div class="langkah"><b>' + ic('lampu') + (judul || 'Cara mengerjakan') + '</b><ol>' + s.langkah.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : ''; }
+  function ceritaBlok(s) {
+    return (s.cerita ? '<div class="cerita-lab">' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : '') +
+      (s.tugas ? '<div class="tugas"><b>' + ic('cek') + 'Tugasmu</b><ol>' + s.tugas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : '');
+  }
   /** Tombol Simpan jawaban untuk butir isian: menyimpan ke server sekarang dan menutup papan ketik HP. */
   function tombolSimpan(c) {
     var b = tombol('btn simpan-jawab', ic('simpan') + '<span>Simpan jawaban</span>', function () {
@@ -108,7 +109,7 @@
     var ui = c.ui(), kol = s.kolom, bar = s.baris, isian = {}, angka = {};
     s.isian.forEach(function (a) { isian[a] = true; });
     (s.angka || []).forEach(function (a) { angka[a] = true; });
-    w.innerHTML = '<p class="judul-lab">' + esc(s.judul) + '</p>' + tanya(s.tanya) + '<div class="panduan">' + ic('lampu') + '<span><b>Panduan:</b> ' + esc(s.panduan) + '</span></div>' + (s.langkah ? '<details class="langkah-wadah" open><summary>Panduan langkah demi langkah</summary>' + langkahBlok({ langkah: ['Cara mengetik rumus: ketuk sel kuning, lalu pakai tombol yang muncul di bawah. Ketuk sel lain di tabel untuk memasukkan alamatnya. Tekan Selesai bila sudah.'].concat(s.langkah) }, 'Ikuti langkah ini') + '</details>' : '') +
+    w.innerHTML = '<p class="judul-lab">' + esc(s.judul) + '</p>' + tanya(s.tanya) + '<div class="panduan">' + ic('lampu') + '<span><b>Panduan:</b> ' + esc(s.panduan) + '</span></div>' +
       '<div class="lembar-info"><span><i class="sw-data"></i>Data (terkunci)</span><span><i class="sw-isian"></i>Sel isian</span></div>';
     var wrap = el('div', 'lembar-wrap'), t = el('table', 'lembar'), sel = {};
     var cg = '<colgroup><col class="c-no"></colgroup>', k;

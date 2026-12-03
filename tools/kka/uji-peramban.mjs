@@ -71,31 +71,26 @@ const teksSel = a => p.textContent(`td[data-a=${a}]`);
 await ke(p, 26);
 await tap(p, 'td[data-a=B2]');
 cek(await p.isHidden('.rumus-bar'), 'sel data terkunci (bar rumus tidak terbuka)');
-await rumus('B8', ['=', '(', '@B6', '-', 'SUM', '@B2', ':', '@B5', ')', ')', '/', '@B7']);
-cek(await teksSel('B8') === '5.000', 'butir 26: B8 menampilkan 5.000');
+await rumus('B6', ['=', 'SUM', '@B2', ':', '@B5', ')']);
+cek(await teksSel('B6') === '30.000', 'butir 26: B6 menampilkan 30.000');
 await ke(p, 27);
 await rumus('D2', ['=', '@B2', '*', '@C2']);
-await rumus('D3', ['=', '@B3', '*', '@C3']);
-await rumus('B5', ['=', '@B4', '-', '@D2', '-', '@D3']);
-cek(await teksSel('B5') === '28.000', 'butir 27: B5 menampilkan 28.000');
+cek(await teksSel('D2') === '12.000', 'butir 27: D2 menampilkan 12.000');
 await ke(p, 28);
-await rumus('B7', ['=', 'AVERAGE', '@B2', ':', '@B5', ')']);
-const rata1 = await teksSel('B7');
-await rumus('B5', ['9', '0']);
-cek(rata1 === '76,67' && await teksSel('B7') === '80', 'butir 28: B7 berubah dari 76,67 menjadi 80 setelah B5 diisi');
+await rumus('B6', ['=', 'AVERAGE', '@B2', ':', '@B5', ')']);
+cek(await teksSel('B6') === '80', 'butir 28: B6 menampilkan 80');
 await ke(p, 29);
-for (const r of [2, 3, 4]) await rumus('E' + r, ['=', '(', `@C${r}`, '-', `@B${r}`, ')', '*', `@D${r}`]);
-await rumus('B5', ['=', 'MAX', '@E2', ':', '@E4', ')', '-', 'MIN', '@E2', ':', '@E4', ')']);
-cek(await teksSel('B5') === '15.000', 'butir 29: B5 menampilkan 15.000');
+await rumus('B5', ['=', 'MAX', '@B2', ':', '@B4', ')']);
+cek(await teksSel('B5') === '30.000', 'butir 29: B5 menampilkan 30.000');
 await ke(p, 30);
-await rumus('B7', ['=', '(', 'SUM', '@B2', ':', '@B6', ')', '-', 'MAX', '@B2', ':', '@B6', ')', '-', 'MIN', '@B2', ':', '@B6', ')', ')', '/', '3']);
-cek(await teksSel('B7') === '60', 'butir 30: B7 menampilkan 60');
+await rumus('B4', ['=', '@B3', '-', '@B2']);
+cek(await teksSel('B4') === '28.000', 'butir 30: B4 menampilkan 28.000');
 // pesan kesalahan sederhana
-await tap(p, 'td[data-a=B7]'); await tap(p, '.papan .pk[aria-label="Ketik /"]'); await tap(p, '.papan .pk[aria-label="Ketik 0"]');
-cek(await teksSel('B7') === '#DIV/0!' && (await p.textContent('.lembar-pesan')).includes('pembagian dengan nol'), 'pesan galat bagi nol');
+await tap(p, 'td[data-a=B4]'); await tap(p, '.papan .pk[aria-label="Ketik /"]'); await tap(p, '.papan .pk[aria-label="Ketik 0"]');
+cek(await teksSel('B4') === '#DIV/0!' && (await p.textContent('.lembar-pesan')).includes('pembagian dengan nol'), 'pesan galat bagi nol');
 await tap(p, '.papan .pk[aria-label="Hapus satu karakter"]'); await tap(p, '.papan .pk[aria-label="Hapus satu karakter"]');
 await p.locator('.rb-ok').click();
-cek(await teksSel('B7') === '60', 'hapus karakter memulihkan rumus');
+cek(await teksSel('B4') === '28.000', 'hapus karakter memulihkan rumus');
 
 // lab sandi
 await ke(p, 31); await p.locator('.roda-kendali .btn', { hasText: 'Putar kanan' }).click(); await p.fill('.isian-jawab input', 'jaga data');
@@ -115,8 +110,8 @@ for (const i of [5, 5, 5, 9, 4, 4, 9, 2, 2, 12, 6, 6, 6, 6, 9, 3, 3, 3, 9, 1, 9,
 cek((await p.textContent('.hp-tulis')).trim() === '666-55-33/7777-444-2-7', 'butir 33: kode 666-55-33/7777-444-2-7');
 await ke(p, 34); await p.fill('.isian-jawab input', 'FAKTA');
 await ke(p, 35);
-for (const h of ['Z', 'N', 'Z', 'M']) await p.locator(`.cm[aria-label="Huruf ${h}"]`).first().click();
-cek(await p.textContent('.cermin-isi') === 'ZNZM', 'butir 35: sandi cermin ZNZM');
+for (const h of 'PZGZHZMWR') await p.locator(`.cm[aria-label="Huruf ${h}"]`).first().click();
+cek(await p.textContent('.cermin-isi') === 'PZGZHZMWR', 'butir 35: sandi cermin PZGZHZMWR');
 
 // studio
 await ke(p, 36);
@@ -147,14 +142,14 @@ cek(await p.textContent('#nIsi') === '40', 'semua 40 butir bertanda sudah dijawa
 await ke(p, 35);
 await p.click('#bReset'); await p.click('[data-a=y]');
 cek(await p.textContent('#nIsi') === '39' && (await p.textContent('.cermin-isi')) === '...', 'reset butir mengosongkan butir 35');
-for (const h of ['Z', 'N', 'Z', 'M']) await p.locator(`.cm[aria-label="Huruf ${h}"]`).first().click();
+for (const h of 'PZGZHZMWR') await p.locator(`.cm[aria-label="Huruf ${h}"]`).first().click();
 
 /* muat ulang: jawaban dan posisi harus pulih */
 await p.reload(); await p.waitForSelector('.kartu');
 cek(await p.textContent('#nIsi') === '40', 'muat ulang: 40 jawaban pulih');
 cek((await p.textContent('.kartu .no')) === '35', 'muat ulang: kembali ke butir terakhir dibuka');
 await ke(p, 26);
-cek(await teksSel('B8') === '5.000', 'muat ulang: rumus spreadsheet pulih');
+cek(await teksSel('B6') === '30.000', 'muat ulang: rumus spreadsheet pulih');
 
 /* simpan ke server */
 await p.click('#bSimpan'); await p.waitForTimeout(1500);
@@ -189,8 +184,8 @@ console.log('Siswa 2: angka ketikan manual, lalu waktu habis');
 const ctx2 = await b.newContext(HP), q = await halaman(ctx2);
 await masuk(q, 'Siti Aminah', 12, '9C'); await q.waitForSelector('.kartu');
 await q.evaluate(() => document.querySelector('#kisi button[data-i="25"]').click());
-await q.locator('td[data-a=B8]').click();
-for (const x of ['5', '0', '0', '0']) await q.locator(`.papan .pk[aria-label="Ketik ${x}"]`).click();
+await q.locator('td[data-a=B6]').click();
+for (const x of ['3', '0', '0', '0', '0']) await q.locator(`.papan .pk[aria-label="Ketik ${x}"]`).click();
 await q.locator('.rb-ok').click();
 await q.evaluate(() => document.querySelector('#kisi button[data-i="0"]').click());
 await q.locator('.op[data-h=C]').click();
@@ -201,7 +196,7 @@ await q.click('#bSimpan');
 await q.waitForSelector('#v-selesai:not([hidden])', { timeout: 20000 });
 const s2 = nilaiServer('9C-12');
 cek(!!s2.p.selesai, 'waktu habis: jawaban terkumpul otomatis');
-cek(s2.n.per['26'] === 0 && s2.p.j['26'].B8 === '5000', 'angka 5000 yang diketik manual di butir 26 tidak diberi poin');
+cek(s2.n.per['26'] === 0 && s2.p.j['26'].B6 === '30000', 'angka 30000 (hasil benar) yang diketik manual di butir 26 tidak diberi poin');
 cek(s2.n.nilai === 2.5, `siswa 2 nilai ${s2.n.nilai} (harap 2,5: hanya butir 1)`);
 
 await b.close();

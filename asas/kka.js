@@ -265,11 +265,20 @@
     };
   }
   var butirAktif = null;
+  function caraPop(s) {
+    var L = pop('<div class="pop-ikon">' + ic('lampu') + '</div><h2>Cara mengerjakan</h2><ol class="cara-ol">' + s.langkah.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      '<div class="tmb"><button type="button" class="btn" data-a="ok">Mengerti</button></div>', { tutup: true });
+    L.querySelector('[data-a=ok]').addEventListener('click', function () { tutup(L); });
+  }
   function gambar(arah) {
     var pg = $('panggung'), s = soal(), b = bagianDari(s.no);
     if (butirAktif && butirAktif.lepas) butirAktif.lepas();
     var k = el('article', 'kartu t-' + s.tipe + (s.gaya ? ' g-' + s.gaya : ''));
     k.innerHTML = '<div class="kartu-kep"><span class="no">' + s.no + '</span><span class="no-t">dari ' + N.soal.length + ' butir</span><span class="lencana">Bagian ' + esc(b.kode) + ' · ' + esc(b.judul) + '</span></div>';
+    if (s.langkah) {   // petunjuk dalam tombol sendiri, dibuka sebagai popup
+      var cb = el('button', 'cara-btn', ic('lampu') + '<span>Cara mengerjakan</span>' + ic('panah')); cb.type = 'button';
+      cb.addEventListener('click', function () { caraPop(s); }); k.appendChild(cb);
+    }
     var isi = el('div', 'isi-butir'); k.appendChild(isi);
     butirAktif = KKAButir.gambar(s, isi, konteks(s)) || null;
     pg.innerHTML = ''; pg.appendChild(k);

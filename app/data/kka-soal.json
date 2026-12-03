@@ -807,11 +807,11 @@
   {
    "no": 26,
    "tipe": "sheet",
-   "judul": "Target kas",
-   "tanya": "Jika kekurangan kas dibagi rata, berapa iuran tiap siswa tambahan?",
-   "panduan": "Hitung total, lalu kekurangan, lalu bagi.",
+   "judul": "Total kas kelas",
+   "tanya": "Berapa total iuran kas keempat siswa?",
+   "panduan": "Jumlahkan iuran B2 sampai B5. Tulis rumusnya di B6.",
    "kolom": 2,
-   "baris": 8,
+   "baris": 6,
    "lebar": [
     11,
     7
@@ -827,22 +827,18 @@
     "B3": 10000,
     "B4": 5000,
     "B5": 10000,
-    "A6": "Target",
-    "B6": 50000,
-    "A7": "Siswa tambahan",
-    "B7": 4,
-    "A8": "Iuran per siswa tambahan"
+    "A6": "Total iuran"
    },
    "isian": [
-    "B8"
+    "B6"
    ],
    "jawab": [
-    "B8"
+    "B6"
    ],
    "kunci": {
-    "B8": {
-     "ref": "=(B6-SUM(B2:B5))/B7",
-     "harap": 5000
+    "B6": {
+     "ref": "=SUM(B2:B5)",
+     "harap": 30000
     }
    },
    "uji": [
@@ -850,39 +846,35 @@
      "B2": 6000,
      "B3": 9000,
      "B4": 7000,
-     "B5": 10000,
-     "B6": 72000,
-     "B7": 5
+     "B5": 12000
     },
     {
      "B2": 4000,
      "B3": 12000,
      "B4": 3000,
-     "B5": 9000,
-     "B6": 42000,
-     "B7": 2
+     "B5": 9000
     }
    ],
    "langkah": [
-    "Pikirkan dulu: kekurangan = target − total iuran. Lalu kekurangan dibagi rata ke siswa tambahan.",
-    "Total iuran adalah jumlah B2 sampai B5, ditulis SUM(B2:B5).",
-    "Kekurangan ditulis B6 − SUM(B2:B5). Bagi hasilnya dengan banyak siswa tambahan di B7.",
-    "Ketuk sel kuning B8, lalu tekan berurutan: =  (  B6  -  SUM  B2  :  B5  )  )  /  B7. Ketuk nama sel di tabel untuk memasukkannya.",
-    "Rumusnya harus terbaca =(B6-SUM(B2:B5))/B7. Tekan Selesai. Hasilnya muncul di B8."
+    "Ketuk sel kuning. Tombol rumus muncul di bawah. Ketuk sel di tabel untuk memasukkan alamatnya, lalu tekan Selesai.",
+    "Ketuk B6.",
+    "Tekan =, lalu SUM.",
+    "Ketuk B2, tekan :, ketuk B5, lalu tekan ).",
+    "Rumusnya =SUM(B2:B5). Tekan Selesai."
    ]
   },
   {
    "no": 27,
    "tipe": "sheet",
-   "judul": "Kembalian",
-   "tanya": "Berapa uang kembaliannya?",
-   "panduan": "Hitung total tiap barang, lalu kurangkan dari uang dibayar.",
+   "judul": "Harga belanja",
+   "tanya": "Berapa total harga roti yang dibeli?",
+   "panduan": "Total = harga x jumlah. Tulis rumusnya di D2.",
    "kolom": 4,
-   "baris": 5,
+   "baris": 2,
    "lebar": [
-    9,
     7,
-    6,
+    7,
+    7,
     7
    ],
    "sel": {
@@ -892,60 +884,45 @@
     "D1": "Total",
     "A2": "Roti",
     "B2": 3000,
-    "C2": 4,
-    "A3": "Susu",
-    "B3": 5000,
-    "C3": 2,
-    "A4": "Uang dibayar",
-    "B4": 50000,
-    "A5": "Kembalian"
+    "C2": 4
    },
    "isian": [
-    "D2",
-    "D3",
-    "B5"
+    "D2"
    ],
    "jawab": [
-    "B5"
+    "D2"
    ],
    "kunci": {
-    "B5": {
-     "ref": "=B4-(B2*C2+B3*C3)",
-     "harap": 28000
+    "D2": {
+     "ref": "=B2*C2",
+     "harap": 12000
     }
    },
    "uji": [
     {
-     "B2": 2000,
-     "C2": 5,
-     "B3": 6000,
-     "C3": 3,
-     "B4": 40000
+     "B2": 2500,
+     "C2": 6
     },
     {
-     "B2": 4000,
-     "C2": 2,
-     "B3": 3000,
-     "C3": 6,
-     "B4": 30000
+     "B2": 4500,
+     "C2": 2
     }
    ],
    "langkah": [
-    "Total tiap barang = harga × jumlah.",
-    "Ketuk D2, lalu tekan: =  B2  *  C2. Tekan Selesai. D2 berisi total roti.",
-    "Ketuk D3, lalu tekan: =  B3  *  C3. Tekan Selesai. D3 berisi total susu.",
-    "Kembalian = uang dibayar − (total roti + total susu).",
-    "Ketuk B5, lalu tekan: =  B4  -  (  D2  +  D3  ). Rumusnya =B4-(D2+D3). Tekan Selesai."
+    "Ketuk sel kuning. Tombol rumus muncul di bawah. Ketuk sel di tabel untuk memasukkan alamatnya, lalu tekan Selesai.",
+    "Ketuk D2.",
+    "Tekan =, ketuk B2, tekan *, lalu ketuk C2.",
+    "Rumusnya =B2*C2. Tekan Selesai."
    ]
   },
   {
    "no": 28,
    "tipe": "sheet",
-   "judul": "Kejar rata-rata",
-   "tanya": "Berapa nilai keempat agar rata-ratanya tepat 80?",
-   "panduan": "Coba isi B5 dan amati B7.",
+   "judul": "Rata-rata nilai",
+   "tanya": "Berapa rata-rata keempat nilai ulangan?",
+   "panduan": "Gunakan AVERAGE untuk B2 sampai B5. Tulis rumusnya di B6.",
    "kolom": 2,
-   "baris": 7,
+   "baris": 6,
    "lebar": [
     9,
     7
@@ -960,28 +937,18 @@
     "B2": 75,
     "B3": 85,
     "B4": 70,
-    "A6": "Target",
-    "B6": 80,
-    "A7": "Rata-rata"
+    "B5": 90,
+    "A6": "Rata-rata"
    },
    "isian": [
-    "B5",
-    "B7"
-   ],
-   "angka": [
-    "B5"
+    "B6"
    ],
    "jawab": [
-    "B5",
-    "B7"
+    "B6"
    ],
    "kunci": {
-    "B5": {
-     "nilai": 90
-    },
-    "B7": {
+    "B6": {
      "ref": "=AVERAGE(B2:B5)",
-     "fungsi": "AVERAGE",
      "harap": 80
     }
    },
@@ -989,61 +956,48 @@
     {
      "B2": 60,
      "B3": 90,
-     "B4": 75
+     "B4": 75,
+     "B5": 83
     },
     {
      "B2": 100,
      "B3": 50,
-     "B4": 65
+     "B4": 65,
+     "B5": 85
     }
    ],
    "langkah": [
-    "Ketuk B7, lalu tekan: =  AVERAGE  B2  :  B5  ). Rumusnya =AVERAGE(B2:B5). Tekan Selesai.",
-    "Agar rata-rata 4 nilai tepat 80, jumlah keempat nilai harus 4 × 80 = 320.",
-    "Tiga nilai yang ada berjumlah 75 + 85 + 70. Nilai keempat = 320 dikurangi jumlah itu.",
-    "Ketuk B5 dan ketik angka hasil hitunganmu (cukup angka, tanpa =). Tekan Selesai.",
-    "Periksa B7. Jika sudah tepat 80, jawabanmu benar. Jika belum, ubah angka di B5."
+    "Ketuk sel kuning. Tombol rumus muncul di bawah. Ketuk sel di tabel untuk memasukkan alamatnya, lalu tekan Selesai.",
+    "Ketuk B6.",
+    "Tekan =, lalu AVERAGE.",
+    "Ketuk B2, tekan :, ketuk B5, lalu tekan ).",
+    "Rumusnya =AVERAGE(B2:B5). Tekan Selesai."
    ]
   },
   {
    "no": 29,
    "tipe": "sheet",
-   "judul": "Untung jualan",
-   "tanya": "Berapa selisih untung terbesar dan terkecil?",
-   "panduan": "(jual - modal) x terjual, lalu MAX - MIN.",
-   "kolom": 5,
+   "judul": "Untung terbesar",
+   "tanya": "Berapa untung terbesar dari ketiga produk?",
+   "panduan": "Gunakan MAX untuk B2 sampai B4. Tulis rumusnya di B5.",
+   "kolom": 2,
    "baris": 5,
    "lebar": [
-    8,
-    6,
-    7,
-    6,
+    10,
     7
    ],
    "sel": {
     "A1": "Produk",
-    "B1": "Modal",
-    "C1": "Harga Jual",
-    "D1": "Terjual",
-    "E1": "Untung",
-    "A2": "A",
-    "B2": 2000,
-    "C2": 3000,
-    "D2": 20,
-    "A3": "B",
-    "B3": 4000,
-    "C3": 6000,
-    "D3": 15,
-    "A4": "C",
-    "B4": 1000,
-    "C4": 1500,
-    "D4": 30,
-    "A5": "Selisih untung"
+    "B1": "Untung",
+    "A2": "Keripik",
+    "A3": "Donat",
+    "A4": "Es teh",
+    "B2": 20000,
+    "B3": 30000,
+    "B4": 15000,
+    "A5": "Untung terbesar"
    },
    "isian": [
-    "E2",
-    "E3",
-    "E4",
     "B5"
    ],
    "jawab": [
@@ -1051,103 +1005,78 @@
    ],
    "kunci": {
     "B5": {
-     "ref": "=MAX((C2-B2)*D2;(C3-B3)*D3;(C4-B4)*D4)-MIN((C2-B2)*D2;(C3-B3)*D3;(C4-B4)*D4)",
-     "harap": 15000
+     "ref": "=MAX(B2:B4)",
+     "harap": 30000
     }
    },
    "uji": [
     {
-     "B2": 3000,
-     "C2": 4000,
-     "D2": 10,
-     "B3": 5000,
-     "C3": 8000,
-     "D3": 10,
-     "B4": 2000,
-     "C4": 2500,
-     "D4": 10
+     "B2": 40000,
+     "B3": 10000,
+     "B4": 25000
     },
     {
-     "B2": 1000,
-     "C2": 2000,
-     "D2": 25,
-     "B3": 2000,
-     "C3": 5000,
-     "D3": 20,
-     "B4": 500,
-     "C4": 1000,
-     "D4": 20
+     "B2": 5000,
+     "B3": 8000,
+     "B4": 12000
     }
    ],
    "langkah": [
-    "Untung tiap produk = (harga jual − modal) × terjual.",
-    "Ketuk E2, lalu tekan: =  (  C2  -  B2  )  *  D2. Tekan Selesai.",
-    "Lakukan hal yang sama untuk E3 dengan baris 3, dan E4 dengan baris 4.",
-    "Selisih = untung terbesar − untung terkecil, yaitu MAX(E2:E4) − MIN(E2:E4).",
-    "Ketuk B5, lalu tekan: =  MAX  E2  :  E4  )  -  MIN  E2  :  E4  ). Rumusnya =MAX(E2:E4)-MIN(E2:E4). Tekan Selesai."
+    "Ketuk sel kuning. Tombol rumus muncul di bawah. Ketuk sel di tabel untuk memasukkan alamatnya, lalu tekan Selesai.",
+    "Ketuk B5.",
+    "Tekan =, lalu MAX.",
+    "Ketuk B2, tekan :, ketuk B4, lalu tekan ).",
+    "Rumusnya =MAX(B2:B4). Tekan Selesai."
    ]
   },
   {
    "no": 30,
    "tipe": "sheet",
-   "judul": "Rata-rata adil",
-   "tanya": "Berapa rata-rata setelah skor tertinggi dan terendah dibuang?",
-   "panduan": "SUM dikurangi MAX dan MIN, lalu bagi 3.",
+   "judul": "Uang kembalian",
+   "tanya": "Berapa uang kembaliannya?",
+   "panduan": "Kembalian = uang dibayar - total belanja. Tulis rumusnya di B4.",
    "kolom": 2,
-   "baris": 7,
+   "baris": 4,
    "lebar": [
-    10,
+    11,
     7
    ],
    "sel": {
-    "A1": "Pemain",
-    "B1": "Skor",
-    "A2": "Pemain 1",
-    "A3": "Pemain 2",
-    "A4": "Pemain 3",
-    "A5": "Pemain 4",
-    "A6": "Pemain 5",
-    "B2": 40,
-    "B3": 70,
-    "B4": 20,
-    "B5": 90,
-    "B6": 70,
-    "A7": "Rata-rata adil"
+    "A1": "Keterangan",
+    "B1": "Rupiah",
+    "A2": "Total belanja",
+    "B2": 22000,
+    "A3": "Uang dibayar",
+    "B3": 50000,
+    "A4": "Kembalian"
    },
    "isian": [
-    "B7"
+    "B4"
    ],
    "jawab": [
-    "B7"
+    "B4"
    ],
    "kunci": {
-    "B7": {
-     "ref": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/3",
-     "harap": 60
+    "B4": {
+     "ref": "=B3-B2",
+     "harap": 28000
     }
    },
    "uji": [
     {
-     "B2": 50,
-     "B3": 60,
-     "B4": 5,
-     "B5": 100,
-     "B6": 80
+     "B2": 37500,
+     "B3": 50000
     },
     {
-     "B2": 30,
-     "B3": 45,
-     "B4": 15,
-     "B5": 85,
-     "B6": 60
+     "B2": 18000,
+     "B3": 20000
     }
    ],
    "langkah": [
-    "Jumlah semua skor ditulis SUM(B2:B6). Skor tertinggi MAX(B2:B6), terendah MIN(B2:B6).",
-    "Buang yang tertinggi dan terendah: SUM(B2:B6) − MAX(B2:B6) − MIN(B2:B6).",
-    "Sisanya 3 skor, jadi hasilnya dibagi 3.",
-    "Ketuk B7, lalu tekan: =  (  SUM  B2 : B6  )  -  MAX  B2 : B6  )  -  MIN  B2 : B6  )  )  /  3.",
-    "Rumusnya harus terbaca =(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/3. Tekan Selesai."
+    "Ketuk sel kuning. Tombol rumus muncul di bawah. Ketuk sel di tabel untuk memasukkan alamatnya, lalu tekan Selesai.",
+    "Ketuk B4.",
+    "Tekan =, ketuk B3, tekan -, lalu ketuk B2.",
+    "Rumusnya =B3-B2. Tekan Selesai."
    ]
   },
   {
@@ -1231,12 +1160,12 @@
    "cerita": [
     "Pada sandi cermin, setiap huruf ditukar dengan pasangannya dari ujung abjad yang berlawanan: A ↔ Z, B ↔ Y, C ↔ X, dan seterusnya."
    ],
-   "tanya": "Apa sandi dari kata AMAN?",
-   "kunci": "ZNZM",
+   "tanya": "Apa sandi dari kata KATASANDI?",
+   "kunci": "PZGZHZMWR",
    "langkah": [
     "Pada papan di bawah, tiap kotak berisi satu pasangan: huruf atas dan huruf pasangannya di bawah.",
-    "Ambil huruf pertama kata AMAN, yaitu A. Cari A di baris atas, lalu ketuk huruf pasangannya tepat di bawahnya.",
-    "Ulangi untuk M, A, dan N secara berurutan.",
+    "Ambil huruf pertama kata KATASANDI, yaitu K. Cari K di baris atas, lalu ketuk huruf pasangannya tepat di bawahnya.",
+    "Ulangi untuk huruf berikutnya secara berurutan sampai 9 huruf.",
     "Jika salah ketuk, tekan Hapus. Setelah selesai, tekan Simpan jawaban."
    ]
   },
@@ -1404,11 +1333,10 @@
    "tipe": "audio",
    "judul": "Rapikan audio dan teks",
    "cerita": [
-    "Timeline 0-20 detik: narasi \"potong buah\" detik 0-12, narasi \"tambahkan 2 sendok gula\" detik 12-16.",
-    "Teks \"Tambahkan 2 sendok gula\" berdurasi 4 detik, awalnya mulai detik 4.",
-    "Volume awal: narasi 60%, musik 80%. Musiknya menenggelamkan suara narasi."
+    "Video resep berdurasi 20 detik. Narasi N1 \"potong buah\" dibacakan detik 0-12, lalu narasi N2 \"tambahkan 2 sendok gula\" detik 12-16.",
+    "Sekarang teks \"Tambahkan 2 sendok gula\" (4 detik) muncul di detik 4, terlalu cepat. Volume narasi 60% kalah keras oleh musik 80%."
    ],
-   "tanya": "Bagaimana mengatur teks dan suara agar penjelasan mudah diikuti?",
+   "tanya": "Atur teks dan suara video sesuai tugas di atas.",
    "panjang": 20,
    "narasi": [
     {
@@ -1439,14 +1367,20 @@
     ]
    },
    "langkah": [
-    "Geser teks dengan tombol ← 1 dtk dan 1 dtk → agar muncul tepat saat narasinya dibacakan.",
-    "Atur volume dengan tombol − dan +. Narasi harus terdengar jelas, musik cukup pelan sebagai latar.",
-    "Tekan Pratinjau tanpa suara untuk mengecek urutan teks dan narasi."
+    "Lihat timeline dan legenda: N1 dan N2 adalah narasi, T adalah teks di layar.",
+    "Tombol ← 1 dtk dan 1 dtk → menggeser teks satu detik.",
+    "Tombol − dan + mengubah volume 10% setiap kali ditekan.",
+    "Tekan Pratinjau tanpa suara untuk mengecek urutan teks dan narasi. Jawaban tersimpan otomatis."
    ],
    "awal": {
     "musik": 80,
     "narasi": 60
-   }
+   },
+   "tugas": [
+    "Geser teks agar muncul tepat bersamaan dengan narasi N2.",
+    "Naikkan volume narasi menjadi minimal 80% supaya suaranya jelas.",
+    "Turunkan volume musik menjadi 10% sampai 30% sebagai musik latar."
+   ]
   }
  ]
 }

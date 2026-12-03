@@ -507,12 +507,6 @@ body[data-fase=masuk] .roti{bottom:1.5rem}
 .layar-app dl{margin:0;padding:.3rem .8rem .5rem}
 .layar-app dl div{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:1px dashed #e2e8f0;font-size:.9rem}.layar-app dl div:last-child{border:0}
 .layar-app dt{flex:0 0 38%;color:var(--mute);font-weight:700}.layar-app dd{margin:0;font-weight:700;color:var(--ink)}
-/* langkah demi langkah */
-.langkah{margin:.6rem 0 .2rem;padding:.7rem .85rem;border-radius:1rem;background:#fffbeb;border:1px solid #fde68a}
-.langkah>b{display:flex;align-items:center;gap:.4rem;font-size:.86rem;color:#92400e;margin-bottom:.3rem}.langkah>b .ic{width:18px;height:18px;color:var(--t600)}
-.langkah ol{margin:0;padding-left:1.25rem;font-size:.88rem;font-weight:600;color:var(--ink2)}
-.langkah li+li{margin-top:.3rem}
-.langkah-wadah{margin-top:.5rem}.langkah-wadah>summary{cursor:pointer;font-weight:800;font-size:.88rem;color:var(--i700);padding:.3rem 0}
 /* tombol simpan jawaban isian */
 .simpan-jawab{width:100%;margin-top:.7rem;min-height:48px}
 .simpan-jawab.ok{background:linear-gradient(135deg,#22c55e,#15803d);border-color:#15803d;box-shadow:0 10px 22px -12px rgba(21,128,61,.8)}
@@ -523,3 +517,12 @@ body[data-fase=masuk] .roti{bottom:1.5rem}
 .au-legenda .lg-narasi{background:#fef3c7;border:1px solid #fcd34d;color:#92400e}
 .au-legenda .lg-teks{background:var(--i500);color:#fff}
 .au-legenda b{color:var(--ink)}
+/* tombol cara mengerjakan */
+.cara-btn{display:flex;align-items:center;gap:.5rem;width:100%;margin:-.2rem 0 .8rem;padding:.6rem .85rem;border-radius:.9rem;border:1px solid #fde68a;background:#fffbeb;color:#92400e;font-weight:800;font-size:.9rem;text-align:left}
+.cara-btn .ic{width:18px;height:18px;color:var(--t600)}.cara-btn span{flex:1}.cara-btn .ic:last-child{width:16px;height:16px}
+.cara-btn:active{transform:scale(.98)}
+.cara-ol{text-align:left;margin:.4rem 0 1rem;padding-left:1.3rem;font-size:.92rem;font-weight:600;color:var(--ink2);line-height:1.5}
+.cara-ol li+li{margin-top:.45rem}
+.tugas{margin-top:.6rem;padding:.7rem .9rem;border-radius:1rem;border:1.5px solid var(--i300);background:#fff}
+.tugas>b{display:flex;align-items:center;gap:.4rem;font-size:.86rem;color:var(--i700);margin-bottom:.25rem}.tugas>b .ic{width:18px;height:18px}
+.tugas ol{margin:0;padding-left:1.25rem;font-weight:700;font-size:.93rem;color:var(--ink);line-height:1.5}.tugas li+li{margin-top:.25rem}

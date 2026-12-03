@@ -2,94 +2,80 @@
  "catatan": "Contoh jawaban per butir untuk tes penilaian server (tools/kka/uji.php) dan tes ujung ke ujung. 'benar' wajib diterima, 'salah' wajib ditolak. Butir 1-25 (pilihan ganda) diuji otomatis dari kuncinya.",
  "26": {
   "benar": [
-   {"B8": "=(B6-SUM(B2:B5))/B7"},
-   {"B8": "=(B6-(B2+B3+B4+B5))/B7"},
-   {"B8": "= ( b6 - sum(b2:b5) ) / b7"},
-   {"B8": "=(B6-SUM(B2;B3;B4;B5))/B7"},
-   {"B8": "=B6/B7-SUM(B2:B5)/B7"}
+   {"B6": "=SUM(B2:B5)"},
+   {"B6": "=B2+B3+B4+B5"},
+   {"B6": "=sum(b2:b5)"},
+   {"B6": "=SUM(B2;B3;B4;B5)"}
   ],
   "salah": [
-   {"B8": "5000"},
-   {"B8": "=5000"},
-   {"B8": "=20000/4"},
-   {"B8": "=(50000-SUM(B2:B5))/4"},
-   {"B8": "=(B6-30000)/B7"},
-   {"B8": "=B6-SUM(B2:B5)/B7"},
-   {"B8": "=SUM(B2:B5)/B7"},
-   {"B8": "=(B6-SUM(B2:B5)"},
-   {}
+   {"B6": "30000"},
+   {"B6": "30.000"},
+   {"B6": "=30000"},
+   {"B6": "=SUM(B2:B4)"},
+   {"B6": "=B2+B3+B4"},
+   {"B6": "=5000+10000+5000+10000"}
   ]
  },
  "27": {
   "benar": [
-   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-D2-D3"},
-   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-SUM(D2:D3)"},
-   {"B5": "=B4-(B2*C2+B3*C3)"},
-   {"D2": "=C2*B2", "D3": "=C3*B3", "B5": "=B4-(D2+D3)"}
+   {"D2": "=B2*C2"},
+   {"D2": "=C2*B2"},
+   {"D2": "= B2 * C2"}
   ],
   "salah": [
-   {"B5": "28000"},
-   {"B5": "28.000"},
-   {"D2": "12000", "D3": "10000", "B5": "=B4-D2-D3"},
-   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=50000-D2-D3"},
-   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=D2+D3"},
-   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-D2"},
-   {"D2": "=B2*C2", "D3": "=B3*C3"}
+   {"D2": "12000"},
+   {"D2": "=3000*4"},
+   {"D2": "=B2+C2"},
+   {"D2": "=B2*4"},
+   {"D2": "=12000"}
   ]
  },
  "28": {
   "benar": [
-   {"B5": "90", "B7": "=AVERAGE(B2:B5)"},
-   {"B5": "=B6*4-SUM(B2:B4)", "B7": "=AVERAGE(B2:B5)"},
-   {"B5": "90", "B7": "=average(B2:B5)"},
-   {"B5": "90", "B7": "=AVERAGE(B2;B3;B4;B5)"}
+   {"B6": "=AVERAGE(B2:B5)"},
+   {"B6": "=(B2+B3+B4+B5)/4"},
+   {"B6": "=SUM(B2:B5)/4"}
   ],
   "salah": [
-   {"B5": "90", "B7": "80"},
-   {"B5": "90", "B7": "=80"},
-   {"B5": "90", "B7": "=(B2+B3+B4+B5)/4"},
-   {"B5": "80", "B7": "=AVERAGE(B2:B5)"},
-   {"B5": "90", "B7": "=AVERAGE(B2:B4)"},
-   {"B5": "90", "B7": "=AVERAGE(B2:B6)"},
-   {"B5": "90"},
-   {"B7": "=AVERAGE(B2:B5)"}
+   {"B6": "80"},
+   {"B6": "=320/4"},
+   {"B6": "=AVERAGE(B2:B4)"},
+   {"B6": "=B2+B3+B4+B5/4"},
+   {"B6": "=SUM(B2:B5)"}
   ]
  },
  "29": {
   "benar": [
-   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
-   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=E3-E4"},
-   {"E2": "=C2*D2-B2*D2", "E3": "=C3*D3-B3*D3", "E4": "=C4*D4-B4*D4", "B5": "=MAX(E2;E3;E4)-MIN(E2;E3;E4)"}
+   {"B5": "=MAX(B2:B4)"},
+   {"B5": "=MAX(B2;B3;B4)"},
+   {"B5": "=max(b2:b4)"}
   ],
   "salah": [
-   {"B5": "15000"},
-   {"E2": "20000", "E3": "30000", "E4": "15000", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
-   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)"},
-   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)+MIN(E2:E4)"},
-   {"E2": "=C2-B2*D2", "E3": "=C3-B3*D3", "E4": "=C4-B4*D4", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
-   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=30000-15000"}
+   {"B5": "30000"},
+   {"B5": "=B3"},
+   {"B5": "=MIN(B2:B4)"},
+   {"B5": "=SUM(B2:B4)"},
+   {"B5": "=30000"}
   ]
  },
  "30": {
   "benar": [
-   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/3"},
-   {"B7": "=(B2+B3+B6)/3"},
-   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/(5-2)"}
+   {"B4": "=B3-B2"},
+   {"B4": "=-B2+B3"}
   ],
   "salah": [
-   {"B7": "60"},
-   {"B7": "=180/3"},
-   {"B7": "=AVERAGE(B2:B6)"},
-   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/5"},
-   {"B7": "=SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6)/3"},
-   {"B7": "=(SUM(B2:B6)-90-20)/3"}
+   {"B4": "28000"},
+   {"B4": "=B2-B3"},
+   {"B4": "=50000-B2"},
+   {"B4": "=B3+B2"},
+   {"B4": "=50000-22000"}
   ]
  },
  "31": {"benar": ["JAGA DATA", "jaga data", "  Jaga   Data "], "salah": ["JAGADATA", "LCIC FCVC", "KBHB EBUB", "JAGA DATA!"]},
  "32": {"benar": ["JAGA AKUN KAMU", "jaga akun kamu", " JAGA  AKUN KAMU "], "salah": ["JAGA AKUN", "JAGAAKUNKAMU", "JAGA AKUN KAMI", "5242 255886 552688"]},
  "33": {"benar": ["666-55-33/7777-444-2-7", " 666 - 55 - 33 / 7777 - 444 - 2 - 7 "], "salah": ["7777-444-2-7", "666-55-33-7777-444-2-7", "666-55-33/7777-444-2-7-", "OKE SIAP", "666-55-3/7777-444-2-7"]},
  "34": {"benar": ["FAKTA", "fakta", " Fakta "], "salah": ["FAKTA.", "IDNWD", "HCMVC", "F A K T A"]},
- "35": {"benar": ["ZNZM", "znzm"], "salah": ["AMAN", "ZMZN", "NZNM", "ZNZ"]},
+ "35": {"benar": ["PZGZHZMWR", "pzgzhzmwr", " PZGZHZMWR "], "salah": ["ZNZM", "KATASANDI", "PZGZHZMW", "PZGZHZMWRZ", "PZGZHZMWI"]},
  "36": {
   "benar": [
    {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "sedang", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
