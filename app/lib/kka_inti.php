@@ -13,17 +13,52 @@ const KKA_WEB = ASAS_WEB;                 // halaman KKA di root asas.mathletics
 const KKA_SUMBER = ROOT . '/app/data/kka-soal.json';
 /** Bawaan yang bisa diubah dari panel admin. Durasi bawaan diambil dari kka-soal.json ("durasi"). */
 const KKA_KELAS_BAWAAN = '8A, 8B, 8C, 8D, 9C, 9D';
-const KKA_TOLERANSI = 10;   // menit tambahan untuk menerima kiriman HP yang sinyalnya putus
+const KKA_TOLERANSI = 10;
+/** Permintaan siswa yang diproses bersamaan. Hosting bersama biasanya memberi 20-an proses; sisanya untuk panel admin dan IPS. */
+const KKA_SLOT = 8;   // menit tambahan untuk menerima kiriman HP yang sinyalnya putus
 
 /* ---------- naskah ---------- */
 function kka_naskah(): array
 {
     static $n = null;
-    if ($n === null) {
-        $n = asas_baca(KKA_SUMBER);
-        if (!$n || empty($n['soal'])) throw new RuntimeException('Naskah KKA tidak terbaca: ' . KKA_SUMBER);
+    if ($n !== null) return $n;
+    // Salinan PHP dari naskah: dibaca dari OPcache tanpa mengurai JSON 34 KB di tiap permintaan simpan.
+    // Nama berkas memuat waktu ubah dan ukuran naskah, jadi otomatis dibuat ulang bila soal diedit.
+    $st = @stat(KKA_SUMBER);
+    $c = $st ? KKA_DIR . '/naskah-' . $st['mtime'] . '-' . $st['size'] . '.php' : '';
+    if ($c !== '' && is_file($c)) { $x = @include $c; if (is_array($x) && !empty($x['soal'])) return $n = $x; }
+    $n = asas_baca(KKA_SUMBER);
+    if (!$n || empty($n['soal'])) throw new RuntimeException('Naskah KKA tidak terbaca: ' . KKA_SUMBER);
+    if ($c !== '') {
+        if (!is_dir(KKA_DIR)) @mkdir(KKA_DIR, 0755, true);
+        $tmp = $c . '.' . bin2hex(random_bytes(4)) . '.tmp';
+        if (@file_put_contents($tmp, "<?php\nreturn " . var_export($n, true) . ";\n") !== false && @rename($tmp, $c)) {
+            foreach (glob(KKA_DIR . '/naskah-*.php') ?: [] as $f) if ($f !== $c) @unlink($f);
+        } else @unlink($tmp);
     }
     return $n;
+}
+/**
+ * Gerbang antrean: paling banyak KKA_SLOT permintaan diproses bersamaan. Sisanya menunggu sebentar
+ * di sini; bila masih penuh, dijawab "sibuk" dan HP mencoba lagi setelah jeda acak. Ini menjaga
+ * proses PHP (entry process) hosting bersama tidak habis saat 300 siswa menyimpan bersamaan.
+ * Kunci flock dilepas otomatis oleh sistem saat proses selesai, walaupun PHP berhenti mendadak.
+ */
+function kka_gerbang(float $tunggu = 1.5)
+{
+    $dir = ASAS_DIR . '/kunci';
+    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+    $batas = microtime(true) + $tunggu;
+    $mulai = random_int(0, KKA_SLOT - 1);
+    do {
+        for ($i = 0; $i < KKA_SLOT; $i++) {
+            $h = @fopen($dir . '/slot-' . (($mulai + $i) % KKA_SLOT), 'c');
+            if ($h && flock($h, LOCK_EX | LOCK_NB)) return $h;   // dipegang sampai skrip selesai
+            if ($h) fclose($h);
+        }
+        usleep(random_int(40000, 120000));
+    } while (microtime(true) < $batas);
+    return null;
 }
 function kka_soal(): array { return kka_naskah()['soal']; }
 function kka_soal_no(int $no): ?array { foreach (kka_soal() as $s) if ((int)$s['no'] === $no) return $s; return null; }

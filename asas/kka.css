@@ -51,6 +51,15 @@ button:disabled{cursor:default}
 .masuk-info li+li{border-left:1px solid rgba(255,255,255,.25)}
 .masuk-info b{display:block;font:800 1.3rem var(--m)}
 .masuk-info span{font-size:.76rem;font-weight:600}
+.daftar-bag{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.35rem}
+.daftar-bag li{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border-radius:.8rem;background:var(--i50);font-size:.88rem;font-weight:600;color:var(--i900)}
+.daftar-bag i{font:800 .8rem var(--m);font-style:normal;width:1.6rem;height:1.6rem;display:grid;place-items:center;border-radius:.5rem;background:var(--i600);color:#fff;flex:none}
+.daftar-bag span{flex:1}
+.daftar-bag b{font:700 .8rem var(--m);color:var(--i600);white-space:nowrap}
+.lap.hitung{background:radial-gradient(circle,#f43f5e,#881337);color:#fff;padding:0}
+.angka{font:800 clamp(5rem,38vw,11rem)/1 var(--f);letter-spacing:-.05em;animation:angka .85s var(--pegas) both;text-shadow:0 20px 50px rgba(0,0,0,.35)}
+.angka.kata{font-size:clamp(3rem,18vw,7rem)}
+@keyframes angka{0%{transform:scale(3.4) rotate(12deg);opacity:0}45%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.5);opacity:0}}
 .isian{margin-bottom:.85rem}
 .isian label,.isian .label{display:block;font-size:.82rem;font-weight:700;color:var(--ink2);margin-bottom:.3rem}
 .isian input,.isian select{width:100%;min-height:52px;padding:.6rem 1rem;border:1.5px solid var(--i100);border-radius:1rem;background:#fff;font-weight:700;font-size:1rem;outline:none;transition:border .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}

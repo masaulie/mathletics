@@ -94,6 +94,16 @@ cek(mb_strlen(kka_bersih(['26' => ['B6' => '=' . str_repeat('1+', 200) . '1']])[
 // ID peserta
 cek(kka_id_sah('9C-07') && kka_id_sah('8A-32') && !kka_id_sah('9C-../x') && !kka_id_sah('9C-7') && !kka_id_sah('9C-SITI'), 'validasi ID');
 
+/* ---------- 5. antrean dan salinan naskah ---------- */
+$c = glob(KKA_DIR . '/naskah-*.php') ?: [];
+cek(count($c) === 1 && (include $c[0]) === json_decode(file_get_contents(KKA_SUMBER), true), 'salinan PHP naskah sama persis dengan JSON');
+$pegang = [];
+for ($i = 0; $i < KKA_SLOT; $i++) { $g = kka_gerbang(0.2); cek($g !== null, "gerbang: slot " . ($i + 1) . " didapat"); $pegang[] = $g; }
+$t = microtime(true); $penuh = kka_gerbang(0.3);
+cek($penuh === null && microtime(true) - $t < 1.0, 'gerbang penuh: dijawab sibuk setelah menunggu sebentar');
+flock(array_pop($pegang), LOCK_UN);
+cek(kka_gerbang(0.2) !== null, 'gerbang: slot yang dilepas bisa dipakai lagi');
+
 echo "Tes PHP: $lulus lulus, " . count($gagal) . " gagal\n";
 foreach ($gagal as $g) echo "  GAGAL: $g\n";
 exit($gagal ? 1 : 0);

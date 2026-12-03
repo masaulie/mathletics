@@ -28,7 +28,8 @@ $a = is_string($_GET['a'] ?? null) ? $_GET['a'] : '';
 $set = kka_set();
 
 if ($a === 'info') {   // untuk halaman masuk: daftar kelas, judul, durasi, pintu
-    balas(['ok' => true, 'judul' => $set['judul'], 'durasi' => (int)$set['durasi'], 'kirim' => (int)$set['kirim'], 'kelas' => kka_kelas($set), 'buka' => (bool)$set['buka'], 'n' => count(kka_soal())]);
+    balas(['ok' => true, 'judul' => $set['judul'], 'durasi' => (int)$set['durasi'], 'kirim' => (int)$set['kirim'], 'kelas' => kka_kelas($set), 'buka' => (bool)$set['buka'], 'n' => count(kka_soal()),
+        'bagian' => array_map(fn($b) => ['kode' => $b['kode'], 'judul' => $b['judul'], 'n' => $b['sampai'] - $b['dari'] + 1], kka_naskah()['bagian'] ?? [])]);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') balas(['ok' => false, 'kode' => 'metode'], 405);
@@ -36,6 +37,10 @@ $mentah = (string)file_get_contents('php://input', false, null, 0, 32769);
 if (strlen($mentah) > 32768) balas(['ok' => false, 'kode' => 'besar'], 413);
 $in = json_decode($mentah, true, 8);
 if (!is_array($in)) balas(['ok' => false, 'kode' => 'format'], 400);
+
+// antrean: aksi tulis lewat gerbang; yang tidak kebagian tempat diminta mencoba lagi setelah jeda acak
+$gerbang = kka_gerbang();
+if ($gerbang === null) { header('Retry-After: ' . random_int(3, 10)); balas(['ok' => false, 'kode' => 'sibuk'], 503); }
 
 $teks = fn(string $k): string => is_string($in[$k] ?? null) ? $in[$k] : '';
 $d = $teks('d');

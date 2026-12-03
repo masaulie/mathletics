@@ -18,13 +18,20 @@
       (s.tugas ? '<div class="tugas"><b>' + ic('cek') + 'Tugasmu</b><ol>' + s.tugas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : '');
   }
   /** Tombol Simpan jawaban untuk butir isian: menyimpan ke server sekarang dan menutup papan ketik HP. */
+  /* Tombol Simpan jawaban hanya MENANDAI: "jawabanku untuk butir ini yang ini". Jawaban sudah tersimpan
+     di HP sejak diketik; pengiriman ke server tetap lewat antrean acak (lihat kka.js), jadi 300 siswa
+     yang menekan tombol bersamaan tidak membebani server. Tanda disimpan di ui supaya tetap ada saat
+     siswa pindah butir, dan hilang otomatis kalau jawabannya diubah lagi. */
   function tombolSimpan(c) {
+    var ui = c.ui(), sidik = function () { return JSON.stringify(c.jawab()); };
+    function tampil(ok) { b.classList.toggle('ok', ok); b.querySelector('span').textContent = ok ? 'Jawaban tersimpan' : 'Simpan jawaban'; }
     var b = tombol('btn simpan-jawab', ic('simpan') + '<span>Simpan jawaban</span>', function () {
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       if (!c.jawab()) { c.roti('Jawaban masih kosong.'); return; }
-      c.simpan(); b.classList.add('ok'); b.querySelector('span').textContent = 'Jawaban tersimpan'; c.getar(15);
+      ui.tanda = sidik(); c.simpan(); tampil(true); c.getar(15);
     });
-    b.segar = function () { b.classList.remove('ok'); b.querySelector('span').textContent = 'Simpan jawaban'; };
+    b.segar = function () { tampil(!!ui.tanda && ui.tanda === sidik()); };
+    b.segar();
     return b;
   }
   /** Pilihan bersegmen: [[nilai, label], ...] */
@@ -103,7 +110,7 @@
   }
 
   /* =====================================================================
-     B. Mini spreadsheet
+     B. Olah data (spreadsheet)
      ===================================================================== */
   function sheet(s, w, c) {
     var ui = c.ui(), kol = s.kolom, bar = s.baris, isian = {}, angka = {};
@@ -227,7 +234,7 @@
   }
 
   /* =====================================================================
-     C. Lab sandi
+     C. Enkripsi data (sandi)
      ===================================================================== */
   var ABJAD = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   function kotakTeks(c, ph) {

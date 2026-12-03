@@ -47,7 +47,7 @@
     var o = data === undefined ? { method: 'GET' } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
     o.signal = ac ? ac.signal : undefined; o.credentials = 'omit'; o.cache = 'no-store';
     return fetch('api.php?a=' + a, o)
-      .then(function (r) { if (!r.ok) { var e = new Error('http ' + r.status); e.tetap = r.status === 400 || r.status === 413; throw e; } return r.json(); })
+      .then(function (r) { if (!r.ok) { var e = new Error('http ' + r.status); e.tetap = r.status === 400 || r.status === 413; e.sibuk = r.status === 503 || r.status === 508 || r.status === 429; throw e; } return r.json(); })
       .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
   }
   function apiUlang(a, isi, maks, kabar) {
@@ -57,7 +57,8 @@
         n++;
         if (e.tetap || (maks && n >= maks)) throw e;
         if (kabar) kabar(n);
-        return tunda(Math.min(20000, 1200 * Math.pow(1.8, n - 1)) * acak(.6, 1.4)).then(coba);
+        // server sibuk: antre dengan jeda acak 3-12 detik supaya HP tidak menyerbu bersamaan
+        return tunda(e.sibuk ? acak(3000, 12000) : Math.min(20000, 1200 * Math.pow(1.8, n - 1)) * acak(.6, 1.4)).then(coba);
       });
     })();
   }
@@ -86,10 +87,11 @@
     })().then(function (q) { N = q; tulis(KUNCI_Q, { ver: ver, n: q }); });
   }
 
-  /* simpan otomatis: perubahan langsung tersimpan di HP, ke server digabung tiap 15-30 detik */
+  /* simpan otomatis: perubahan langsung tersimpan di HP; ke server digabung dan dikirim pada detik acak 20-45
+     setelah perubahan, jadi 300 HP tidak pernah menyimpan pada detik yang sama (rata-rata < 10 permintaan/detik). */
   var simpanT = null, simpanJalan = false, gagal = 0, mintaKabar = false;
   function status(k, t) { var s = $('status'); s.className = 'status' + (k ? ' ' + k : ''); s.lastChild.textContent = t; }
-  function ubah() { if (P) { hasilCek = null; S.v++; persis(); gambarKaki(); return; } S.v++; S.kotor = true; persis(); status('simpan', 'Tersimpan di HP'); jadwal(acak(15000, 30000)); gambarKaki(); }
+  function ubah() { if (P) { hasilCek = null; S.v++; persis(); gambarKaki(); return; } S.v++; S.kotor = true; persis(); status('simpan', 'Tersimpan di HP'); jadwal(acak(20000, 45000)); gambarKaki(); }
   function jadwal(ms) { if (simpanT === null) simpanT = setTimeout(simpan, ms); }
   function simpan() {
     simpanT = null;
@@ -104,17 +106,24 @@
       else if (S.v === v) S.kotor = false;
       samakan(j);
       if (!S || S.selesai) return;
-      if (S.kotor) jadwal(acak(15000, 30000)); else status('', 'Tersimpan');
+      if (S.kotor) jadwal(acak(20000, 45000)); else status('', 'Tersimpan');
       if (mintaKabar) { mintaKabar = false; if (!S.kotor) roti('Jawaban tersimpan di server.'); }
-    }, function () {
-      simpanJalan = false; gagal++;
+    }, function (e) {
+      simpanJalan = false;
       if (!S || S.selesai) return;
+      if (e && e.sibuk) {   // antrean server penuh: bukan putus sinyal, cukup coba lagi nanti
+        status('simpan', 'Antre menyimpan');
+        if (mintaKabar) { mintaKabar = false; roti('Server sedang ramai. Jawabanmu aman di HP dan dikirim sebentar lagi.', 3500); }
+        jadwal(acak(5000, 20000)); return;
+      }
+      gagal++;
       status('luring', 'Menyambung lagi');
       if (mintaKabar) { mintaKabar = false; roti('Belum tersambung. Jawabanmu aman di HP dan akan dikirim otomatis.', 4000); }
       jadwal(Math.min(60000, 5000 * Math.pow(1.7, gagal - 1)) * acak(.7, 1.3));
     });
   }
-  function simpanSekarang() { clearTimeout(simpanT); simpanT = null; mintaKabar = true; if (!S.kotor) { S.v++; S.kotor = true; persis(); } simpan(); }
+  // tombol Simpan di atas: tetap lewat antrean, hanya jedanya dipersingkat (1-6 detik acak)
+  function simpanSekarang() { clearTimeout(simpanT); simpanT = null; mintaKabar = true; if (!S.kotor) { S.v++; S.kotor = true; persis(); } jadwal(acak(1000, 6000)); }
   function suar() {
     if (P || !S || S.selesai || !S.kotor || kirimJalan || !navigator.sendBeacon) return;
     try { navigator.sendBeacon('api.php?a=simpan', new Blob([JSON.stringify(paket())], { type: 'text/plain' })); } catch (e) {}
@@ -165,12 +174,16 @@
     kl.value = k; kl.parentNode.classList.remove('salah');
     Array.prototype.forEach.call(kl.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', b.dataset.k === k ? 'true' : 'false'); });
   }
+  function isiBagian(B) {
+    $('daftarBag').innerHTML = B.map(function (b) { return '<li><i>' + esc(b.kode) + '</i><span>' + esc(b.judul) + '</span><b>' + b.n + ' soal</b></li>'; }).join('');
+  }
   function muatInfo() {
     isiKelas(KELAS_CADANGAN);
     api('info').then(function (j) {
       if (!j.ok) return;
       if (j.kelas && j.kelas.length) isiKelas(j.kelas);
       $('infoMenit').textContent = j.durasi; $('infoN').textContent = j.n; menitKirim = j.kirim || 0;
+      if (j.bagian && j.bagian.length) { $('infoBag').textContent = j.bagian.length; isiBagian(j.bagian); }
     }, function () {});
   }
   nm.addEventListener('input', function () {
@@ -221,9 +234,18 @@
         S = { id: j.id, d: kirim.d, nama: j.nama, kelas: j.kelas, absen: j.absen, mulai: j.mulai, off: j.now * 1000 - Date.now(), akhir: j.akhir, buka: j.buka, soal: j.soal, j: j.j || {}, v: j.v, cur: 0, ui: {}, selesai: j.selesai, bukti: j.bukti, nilai: j.nilai, kotor: false };
         if (Array.isArray(S.j)) S.j = {};
         persis(); sinkron = Date.now(); tutup(L);
-        if (S.selesai) layarSelesai(); else masukUjian();
+        if (S.selesai) layarSelesai(); else hitungMundur().then(masukUjian);
       });
     }).catch(function () { pulih('Coba lagi'); roti('Koneksi belum tersambung. Cek internet lalu tekan Coba lagi.', 4500); });
+  }
+
+  function hitungMundur() {
+    if (tenang) return Promise.resolve();
+    var L = lapis('', 'hitung'), p = Promise.resolve();
+    ['3', '2', '1', 'MULAI!'].forEach(function (a, i) {
+      p = p.then(function () { L.innerHTML = '<div class="angka' + (i === 3 ? ' kata' : '') + '">' + a + '</div>'; getar(i === 3 ? 90 : 25); return tunda(820); });
+    });
+    return p.then(function () { tutup(L); });
   }
 
   /* ---------- ruang ujian ---------- */
@@ -260,7 +282,7 @@
       },
       ui: function () { return (S.ui[no] = S.ui[no] || {}); },
       simpanUi: function () { persis(); },
-      simpan: function () { if (P) { roti('Jawaban tersimpan (mode pratinjau: hanya di perangkat ini).'); return; } status('simpan', 'Menyimpan'); simpanSekarang(); },
+      simpan: function () { persis(); if (!P && S.kotor) jadwal(acak(15000, 30000)); roti('Jawaban butir ' + no + ' tersimpan.'); },   // hanya tanda; ke server lewat antrean acak
       roti: roti, getar: getar, tenang: tenang, lapis: lapis, tutup: tutup, ic: ic, esc: esc, el: el
     };
   }
@@ -382,8 +404,9 @@
     if (butirAktif && butirAktif.lepas) butirAktif.lepas();
     var L = lapis('<div class="terbang"><div class="pswt">' + ic('kirim') + '</div><h2>' + (otomatis ? 'Waktu habis' : 'Mengumpulkan jawaban') + '</h2><p>Jawabanmu aman. Jangan tutup halaman ini dulu.</p></div>');
     var ket = L.querySelector('p');
+    if (otomatis) ket.textContent = 'Sedang antre mengumpulkan, paling lama setengah menit. Jangan tutup halaman ini.';
     S.v++; persis();   // versi baru agar kiriman terakhir pasti diterima server
-    tunda(otomatis ? acak(0, 6000) : 200).then(function () {   // waktu habis: semua siswa mengirim bersamaan, jadi diberi jeda acak
+    tunda(otomatis ? acak(0, 30000) : acak(200, 1500)).then(function () {   // waktu habis: 300 HP mengirim bersamaan, jadi disebar acak dalam 30 detik (server menerima sampai 10 menit)
       return apiUlang('kirim', paket, 0, function (n) { ket.textContent = n < 3 ? 'Sedang antre, sebentar lagi sampai.' : 'Koneksi belum stabil. Jawabanmu tersimpan di HP dan terus dicoba kirim. Dekati sumber sinyal ya.'; });
     }).then(function (j) {
       if (!j.ok) { kirimJalan = false; tutup(L); if (j.kode === 'belum') { if (j.buka) S.buka = j.buka; persis(); tanyaKumpul(); return; } if (!tolakSesi(j.kode)) roti('Pengumpulan gagal. Jawabanmu tetap aman, coba lagi.', 5000); return; }

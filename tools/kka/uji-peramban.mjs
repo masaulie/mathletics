@@ -92,7 +92,7 @@ await tap(p, '.papan .pk[aria-label="Hapus satu karakter"]'); await tap(p, '.pap
 await p.locator('.rb-ok').click();
 cek(await teksSel('B4') === '28.000', 'hapus karakter memulihkan rumus');
 
-// lab sandi
+// enkripsi data
 await ke(p, 31); await p.locator('.roda-kendali .btn', { hasText: 'Putar kanan' }).click(); await p.fill('.isian-jawab input', 'jaga data');
 const hk = i => p.locator('.hp-pad .hk').nth(i).click();
 await ke(p, 32);
@@ -103,8 +103,18 @@ cek((await p.textContent('.hp-tulis')).trim() === 'C', 'keypad: tekan berulang m
 await hk(11);
 for (const i of [4, 1, 3, 1, 10, 1, 4, 4, 7, 7, 5, 5, 10, 4, 4, 1, 5, 7, 7]) await hk(i); // 5-2-4-2 / 2-55-88-66 / 55-2-6-88
 cek((await p.textContent('.hp-tulis')).replace(/ /g, ' ').trim() === 'JAGA AKUN KAMU', 'butir 32: keypad menghasilkan JAGA AKUN KAMU');
-await p.locator('.simpan-jawab').click(); await p.waitForTimeout(300);
+let kirimSimpan = 0; const hitungSimpan = r => { if (r.url().includes('a=simpan')) kirimSimpan++; };
+p.on('request', hitungSimpan);
+await p.locator('.simpan-jawab').click(); await p.waitForTimeout(1200);
+p.off('request', hitungSimpan);
 cek((await p.textContent('.simpan-jawab')).includes('tersimpan'), 'tombol Simpan jawaban di butir isian');
+cek(kirimSimpan === 0, 'Simpan jawaban hanya menandai: tidak langsung memanggil server (antrean acak)');
+await ke(p, 33); await ke(p, 32);
+cek((await p.textContent('.simpan-jawab')).includes('tersimpan'), 'tanda tersimpan tetap ada setelah pindah butir');
+await hk(11); 
+cek(!(await p.textContent('.simpan-jawab')).includes('tersimpan'), 'jawaban diubah: tanda tersimpan hilang');
+await hk(7); await hk(7);   // U lagi (8-8)
+{ const t = (await p.textContent('.hp-tulis')).replace(/\u00a0/g, ' ').trim(); cek(t === 'JAGA AKUN KAMU', 'butir 32: jawaban pulih setelah diubah (dapat ' + t + ')'); }
 await ke(p, 33);
 for (const i of [5, 5, 5, 9, 4, 4, 9, 2, 2, 12, 6, 6, 6, 6, 9, 3, 3, 3, 9, 1, 9, 6]) await hk(i); // 666-55-33/7777-444-2-7
 cek((await p.textContent('.hp-tulis')).trim() === '666-55-33/7777-444-2-7', 'butir 33: kode 666-55-33/7777-444-2-7');
@@ -152,7 +162,7 @@ await ke(p, 26);
 cek(await teksSel('B6') === '30.000', 'muat ulang: rumus spreadsheet pulih');
 
 /* simpan ke server */
-await p.click('#bSimpan'); await p.waitForTimeout(1500);
+await p.click('#bSimpan'); await p.waitForTimeout(7000);   // tombol atas: antre 1-6 detik acak
 const sv = nilaiServer('8B-05');
 cek(sv.p && Object.keys(sv.p.j).length === 40, 'tombol Simpan: 40 jawaban sampai di server');
 
@@ -168,7 +178,7 @@ await p.waitForSelector('.pop'); cek((await p.textContent('.pop')).includes('Bel
 const ditolak = await p.evaluate(async () => { const S = JSON.parse(localStorage.getItem('kka')); return (await (await fetch('api.php?a=kirim', { method: 'POST', body: JSON.stringify({ id: S.id, d: S.d, v: S.v + 1, j: S.j }) })).json()).kode; });
 cek(ditolak === 'belum', 'server menolak kiriman sebelum menit ke-70');
 await p.click('.pop [data-a=ok]'); await p.waitForTimeout(400);
-mundur('8B-05', 71); await p.click('#bSimpan'); await p.waitForTimeout(1500);   // waktu berjalan ke menit 71
+mundur('8B-05', 71); await p.click('#bSimpan'); await p.waitForTimeout(7000);   // waktu berjalan ke menit 71
 await ke(p, 40); await p.click('#bBerikut');
 await p.waitForSelector('.pop'); cek((await p.textContent('.pop')).includes('belum dijawab'), 'konfirmasi menampilkan jumlah kosong');
 await p.click('[data-a=ya]');
@@ -189,11 +199,11 @@ for (const x of ['3', '0', '0', '0', '0']) await q.locator(`.papan .pk[aria-labe
 await q.locator('.rb-ok').click();
 await q.evaluate(() => document.querySelector('#kisi button[data-i="0"]').click());
 await q.locator('.op[data-h=C]').click();
-await q.click('#bSimpan'); await q.waitForTimeout(1200);
+await q.click('#bSimpan'); await q.waitForTimeout(7000);
 // guru memajukan waktu: mulai dimundurkan 91 menit -> perangkat tahu saat sinkron berikutnya
 mundur('9C-12', 91);
 await q.click('#bSimpan');
-await q.waitForSelector('#v-selesai:not([hidden])', { timeout: 20000 });
+await q.waitForSelector('#v-selesai:not([hidden])', { timeout: 50000 });   // kiriman waktu habis disebar acak 0-30 detik
 const s2 = nilaiServer('9C-12');
 cek(!!s2.p.selesai, 'waktu habis: jawaban terkumpul otomatis');
 cek(s2.n.per['26'] === 0 && s2.p.j['26'].B6 === '30000', 'angka 30000 (hasil benar) yang diketik manual di butir 26 tidak diberi poin');

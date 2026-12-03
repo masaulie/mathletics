@@ -26,10 +26,11 @@ PHP 8.1 atau lebih baru + MySQL. Tanpa composer, tanpa proses build.
 Root subdomain: `public_html/asas`. Halaman, gaya, dan soal dilayani statis; hanya `api.php` yang memakai PHP (tanpa database, tanpa sesi). Satu berkas per siswa di `storage/asas`.
 
 ### Koding dan Kecerdasan Artifisial (alamat utama asas.mathletics.id)
-- Kelas 8 dan 9, masuk dengan nama, nomor absen, dan kelas. 90 menit, tombol Kumpulkan aktif mulai menit ke-70 (bisa diubah di panel). 40 butir: A etika digital, pilihan ganda (situasi + layar chat/notifikasi/AI tiruan), B mini spreadsheet, C lab sandi, D studio desain dan video. Nilai = butir benar x 2,5, tanpa poin parsial.
+- Kelas 8 dan 9, masuk dengan nama, nomor absen, dan kelas. 90 menit, tombol Kumpulkan aktif mulai menit ke-70 (bisa diubah di panel). 40 butir: A etika digital, pilihan ganda (situasi + layar chat/notifikasi/AI tiruan), B olah data, C enkripsi data, D studio desain dan video. Nilai = butir benar x 2,5, tanpa poin parsial.
 - Berkas: `asas/index.html`, `kka.css`, `rumus.js`, `butir.js`, `kka.js`, `api.php`. Data per siswa `storage/asas/kka/peserta`.
+- Antrean untuk 300 siswa serentak di hosting bersama: tombol "Simpan jawaban" di butir hanya menandai (jawaban sudah tersimpan di HP). Ke server dikirim pada detik acak 20-45 setelah perubahan; tombol Simpan di atas 1-6 detik acak; saat waktu habis kiriman disebar 0-30 detik. Server memproses paling banyak 8 permintaan bersamaan (`KKA_SLOT`), sisanya dijawab `sibuk` dan HP mencoba lagi 3-12 detik kemudian. Naskah disalin ke berkas PHP (OPcache) agar tidak diurai ulang tiap simpan. Uji beban 300 siswa: semua berhasil, simpan median 4 ms.
 - Naskah dan kunci: `app/data/kka-soal.json` (hanya di server). Server menerbitkan salinan tanpa kunci ke `asas/data/kka-<versi>.json` otomatis setiap kali naskah berubah. Spreadsheet dinilai ulang di server dengan data uji (`uji`) yang diubah diam-diam, jadi angka yang diketik manual tidak lolos.
-- Panel admin `/admin/kka`: buka/tutup, durasi (bawaan 60 menit), daftar kelas, pantau, detail per siswa (buka kunci HP, tambah 10 menit, batalkan pengumpulan, reset), rekap per butir, naskah dan kunci, CSV nilai (+ jawaban).
+- Panel admin `/admin/kka`: buka/tutup, durasi (bawaan 90 menit), daftar kelas, pantau, detail per siswa (buka kunci HP, tambah 10 menit, batalkan pengumpulan, reset), rekap per butir, naskah dan kunci, CSV nilai (+ jawaban).
 - Setelah mengubah `asas/kka.css` atau `asas/*.js`: `python3 tools/kka/build.py`. Tes: `node tools/kka/uji.mjs` (mesin rumus JS + PHP dan penilaian semua butir); uji peramban ujung ke ujung: lihat petunjuk di `tools/kka/uji-peramban.mjs`.
 
 ### IPS 7 (asas.mathletics.id/ips)
