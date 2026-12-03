@@ -28,7 +28,7 @@ $a = is_string($_GET['a'] ?? null) ? $_GET['a'] : '';
 $set = kka_set();
 
 if ($a === 'info') {   // untuk halaman masuk: daftar kelas, judul, durasi, pintu
-    balas(['ok' => true, 'judul' => $set['judul'], 'durasi' => (int)$set['durasi'], 'kelas' => kka_kelas($set), 'buka' => (bool)$set['buka'], 'n' => count(kka_soal())]);
+    balas(['ok' => true, 'judul' => $set['judul'], 'durasi' => (int)$set['durasi'], 'kirim' => (int)$set['kirim'], 'kelas' => kka_kelas($set), 'buka' => (bool)$set['buka'], 'n' => count(kka_soal())]);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') balas(['ok' => false, 'kode' => 'metode'], 405);
@@ -45,8 +45,8 @@ $sidik = hash('sha256', $d);
 /** Data untuk menyamakan perangkat dengan server. */
 function info(array $p, array $set, bool $penuh = false): array
 {
-    $o = ['ok' => true, 'id' => $p['id'], 'akhir' => kka_akhir($p, $set), 'soal' => kka_terbit(), 'v' => $p['v'], 'selesai' => $p['selesai'], 'bukti' => $p['bukti']];
-    if ($penuh) $o += ['nama' => $p['nama'], 'kelas' => $p['kelas'], 'j' => (object)$p['j'], 'mulai' => $p['mulai'], 'judul' => $set['judul']];
+    $o = ['ok' => true, 'id' => $p['id'], 'akhir' => kka_akhir($p, $set), 'buka' => kka_boleh_kirim($p, $set), 'soal' => kka_terbit(), 'v' => $p['v'], 'selesai' => $p['selesai'], 'bukti' => $p['bukti']];
+    if ($penuh) $o += ['nama' => $p['nama'], 'kelas' => $p['kelas'], 'absen' => $p['absen'], 'j' => (object)$p['j'], 'mulai' => $p['mulai'], 'judul' => $set['judul']];
     if ($p['selesai'] && $set['lihat_nilai']) $o['nilai'] = kka_nilai($p['j'])['nilai'];
     return $o;
 }
@@ -59,21 +59,21 @@ if ($a === 'mulai') {
     $kelas = strtoupper($teks('kelas'));
     $nama = mb_strtoupper((string)preg_replace('/\s+/u', ' ', (string)preg_replace("/[^\p{L} .'’-]/u", '', $teks('nama'))), 'UTF-8');
     $nama = mb_substr(trim(ltrim(trim($nama), "-.'’ ")), 0, 60);
-    $slug = kka_slug($nama);
-    $id = $kelas . '-' . $slug;
-    if (!in_array($kelas, kka_kelas($set), true) || mb_strlen($nama) < 3 || !kka_id_sah($id)) tolak('data');
-    asas_kunci('kka-' . $id, function () use ($id, $nama, $kelas, $sidik, $set): void {
+    $absen = is_int($in['absen'] ?? null) ? $in['absen'] : (int)$teks('absen');
+    $id = $kelas . '-' . sprintf('%02d', $absen);
+    if (!in_array($kelas, kka_kelas($set), true) || $absen < 1 || $absen > 50 || mb_strlen($nama) < 3 || !kka_id_sah($id)) tolak('data');
+    asas_kunci('kka-' . $id, function () use ($id, $nama, $kelas, $absen, $sidik, $set): void {
         $p = asas_baca(kka_f($id));
         if ($p === null) {
             if (!$set['buka']) tolak('tutup');
-            $p = ['id' => $id, 'nama' => $nama, 'kelas' => $kelas, 'kunci' => $sidik, 'mulai' => time(),
+            $p = ['id' => $id, 'nama' => $nama, 'kelas' => $kelas, 'absen' => $absen, 'kunci' => $sidik, 'mulai' => time(),
                 'j' => [], 'v' => 0, 'simpan' => time(), 'selesai' => null, 'bukti' => null];
             simpan($p);
         } elseif ($p['kunci'] === null) {          // admin sudah mengizinkan pindah perangkat
             $p['kunci'] = $sidik;
             simpan($p);
         } elseif (!hash_equals($p['kunci'], $sidik)) {
-            tolak('dipakai');
+            tolak('dipakai', ['inisial' => mb_substr($p['nama'], 0, 3) . '***']);
         }
         balas(info($p, $set, true));
     });
@@ -107,9 +107,10 @@ if ($a === 'simpan') $tangani(function (array $p) use ($set, $terima): void {
 if ($a === 'kirim') $tangani(function (array $p) use ($set, $terima): void {
     if (!$p['selesai']) {
         $t = time();
+        if ($t < kka_boleh_kirim($p, $set) - 2) tolak('belum', ['buka' => kka_boleh_kirim($p, $set), 'akhir' => kka_akhir($p, $set)]);
         if ($t <= kka_akhir($p, $set) + $set['toleransi'] * 60) $terima($p);   // lewat dari itu, yang dinilai simpanan terakhir
         $p['selesai'] = $t;
-        $p['bukti'] = strtoupper(substr(hash('sha256', $p['id'] . $t . $p['kunci'] . json_encode($p['j'])), 0, 6));
+        $p['bukti'] = str_replace('-', '', $p['id']) . '-' . strtoupper(substr(hash('sha256', $p['id'] . $t . $p['kunci'] . json_encode($p['j'])), 0, 5));
         simpan($p);
     }
     balas(info($p, $set));

@@ -92,8 +92,7 @@ $b = kka_bersih(['1' => 'E', '26' => ['B8' => '=1', 'A1' => 'curang', 'Z9' => 'x
 cek(!isset($b['1']) && $b['26'] === ['B8' => '=1'] && !isset($b['31']) && !isset($b['99']) && $b['36']['promo']['u'] === 'sedang' && $b['40']['teks'] === 4 && $b['40']['musik'] === 100, 'pembersihan jawaban liar');
 cek(mb_strlen(kka_bersih(['26' => ['B8' => '=' . str_repeat('1+', 200) . '1']])['26']['B8']) === 120, 'isian sel dipotong 120');
 // ID peserta
-cek(kka_slug('Siti Nur\'aini  Putri') === 'SITI_NUR_AINI_PUTRI', 'slug nama');
-cek(kka_id_sah('9B-SITI_NUR') && !kka_id_sah('9B-../x') && !kka_id_sah('9B-AB'), 'validasi ID');
+cek(kka_id_sah('9C-07') && kka_id_sah('8A-32') && !kka_id_sah('9C-../x') && !kka_id_sah('9C-7') && !kka_id_sah('9C-SITI'), 'validasi ID');
 
 echo "Tes PHP: $lulus lulus, " . count($gagal) . " gagal\n";
 foreach ($gagal as $g) echo "  GAGAL: $g\n";

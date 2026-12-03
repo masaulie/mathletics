@@ -33,7 +33,7 @@ function h_admin_kka_set(): void
     $kelas = implode(', ', kka_kelas(['kelas' => post('kelas')]));
     if ($kelas === '') { flash('error', 'Isi minimal satu kelas, misalnya 7A, 9B.'); redirect('admin/kka'); }
     kka_set_simpan([
-        'durasi' => max(1, min(300, (int)post('durasi', '60'))), 'toleransi' => max(0, min(1440, (int)post('toleransi', (string)KKA_TOLERANSI))),
+        'durasi' => $durasi = max(1, min(300, (int)post('durasi', '90'))), 'kirim' => max(0, min($durasi, (int)post('kirim', '70'))), 'toleransi' => max(0, min(1440, (int)post('toleransi', (string)KKA_TOLERANSI))),
         'kelas' => $kelas, 'lihat_nilai' => post('lihat_nilai') === '1',
     ]);
     audit('kka_pengaturan');
@@ -58,11 +58,11 @@ function h_admin_kka_csv(): void
     fwrite($o, "\xEF\xBB\xBF");
     $st = ['selesai' => 'Terkumpul', 'mengerjakan' => 'Mengerjakan', 'menunggu' => 'Menunggu kiriman', 'habis' => 'Waktu habis (simpanan terakhir)'];
     $semua = qs('jawaban') === '1';
-    $kol = ['Kelas', 'Nama', 'Status', 'Mulai', 'Kumpul', 'Kode bukti', 'Terjawab', 'Benar', 'Nilai'];
+    $kol = ['Kelas', 'Absen', 'Nama', 'Status', 'Mulai', 'Kumpul', 'Kode bukti', 'Terjawab', 'Benar', 'Nilai'];
     foreach ($soal as $s) { $kol[] = 'No ' . $s['no']; if ($semua) $kol[] = 'Jawaban ' . $s['no']; }
     fputcsv($o, $kol, ';', '"', '');
     foreach (kka_baris() as $r) {
-        $b = [$r['kelas'], $r['nama'], $st[$r['st']], date('d/m/Y H:i:s', $r['mulai']), $r['selesai'] ? date('d/m/Y H:i:s', $r['selesai']) : '', $r['bukti'], $r['isi'], $r['benar'], str_replace('.', ',', (string)$r['nilai'])];
+        $b = [$r['kelas'], $r['absen'] ?? '', $r['nama'], $st[$r['st']], date('d/m/Y H:i:s', $r['mulai']), $r['selesai'] ? date('d/m/Y H:i:s', $r['selesai']) : '', $r['bukti'], $r['isi'], $r['benar'], str_replace('.', ',', (string)$r['nilai'])];
         foreach ($soal as $s) { $x = $r['j'][(string)$s['no']] ?? null; $b[] = $x === null ? '' : $r['per'][$s['no']]; if ($semua) $b[] = kka_ringkas($s, $x); }
         fputcsv($o, $b, ';', '"', '');
     }

@@ -26,7 +26,7 @@ PHP 8.1 atau lebih baru + MySQL. Tanpa composer, tanpa proses build.
 Root subdomain: `public_html/asas`. Halaman, gaya, dan soal dilayani statis; hanya `api.php` yang memakai PHP (tanpa database, tanpa sesi). Satu berkas per siswa di `storage/asas`.
 
 ### Koding dan Kecerdasan Artifisial (alamat utama asas.mathletics.id)
-- Kelas 7 dan 9, 40 butir: A pilihan ganda (kartu chat/notifikasi dan layar AI tiruan), B mini spreadsheet, C lab sandi, D studio desain dan video. Nilai = butir benar x 2,5, tanpa poin parsial.
+- Kelas 8 dan 9, masuk dengan nama, nomor absen, dan kelas. 90 menit, tombol Kumpulkan aktif mulai menit ke-70 (bisa diubah di panel). 40 butir: A pilihan ganda (kartu chat/notifikasi dan layar AI tiruan), B mini spreadsheet, C lab sandi, D studio desain dan video. Nilai = butir benar x 2,5, tanpa poin parsial.
 - Berkas: `asas/index.html`, `kka.css`, `rumus.js`, `butir.js`, `kka.js`, `api.php`. Data per siswa `storage/asas/kka/peserta`.
 - Naskah dan kunci: `app/data/kka-soal.json` (hanya di server). Server menerbitkan salinan tanpa kunci ke `asas/data/kka-<versi>.json` otomatis setiap kali naskah berubah. Spreadsheet dinilai ulang di server dengan data uji (`uji`) yang diubah diam-diam, jadi angka yang diketik manual tidak lolos.
 - Panel admin `/admin/kka`: buka/tutup, durasi (bawaan 60 menit), daftar kelas, pantau, detail per siswa (buka kunci HP, tambah 10 menit, batalkan pengumpulan, reset), rekap per butir, naskah dan kunci, CSV nilai (+ jawaban).

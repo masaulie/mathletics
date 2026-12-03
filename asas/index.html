@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23e11d48'/%3E%3Cpath d='M10 9l-5 5 5 5M18 9l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@600;800&amp;display=swap" media="print" id="huruf">
-<link rel="stylesheet" href="kka.css?v=495d29a1">
+<link rel="stylesheet" href="kka.css?v=0da4a370">
 </head>
 <body data-fase="muat">
 <div class="latar" aria-hidden="true"><i></i><i></i></div>
@@ -19,19 +19,17 @@
 <main id="v-masuk" class="layar masuk" hidden>
   <div class="masuk-kartu">
     <div class="masuk-logo" aria-hidden="true"><svg class="ic"><use href="#i-kode"/></svg></div>
-    <p class="eyebrow">ASAS · SMP kelas 7 dan 9</p>
-    <h1>Koding dan <em>Kecerdasan Artifisial</em></h1>
+    <h1>ASAS Koding dan <em>Kecerdasan Artifisial</em></h1>
     <ul class="masuk-info">
-      <li><b id="infoN">40</b><span>butir</span></li><li><b id="infoMenit">60</b><span>menit</span></li><li><b>4</b><span>bagian</span></li>
+      <li><b id="infoN">40</b><span>butir</span></li><li><b id="infoMenit">90</b><span>menit</span></li><li><b>4</b><span>bagian</span></li>
     </ul>
-    <ol class="bagian-mini">
-      <li><b>A</b>Cerita digital dan AI</li><li><b>B</b>Mini spreadsheet</li><li><b>C</b>Lab sandi</li><li><b>D</b>Studio desain dan video</li>
-    </ol>
     <form id="fMasuk" novalidate autocomplete="off">
       <div class="isian"><label for="nama">Nama lengkap</label>
         <input id="nama" type="text" maxlength="60" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="NAMA LENGKAP KAMU" required></div>
-      <div class="isian"><label for="kelas">Kelas</label>
-        <select id="kelas" required><option value="">Pilih kelas</option></select></div>
+      <div class="isian"><label for="absen">Nomor absen</label>
+        <input id="absen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Contoh: 7" required></div>
+      <div class="isian"><span class="label" id="lblKelas">Kelas</span>
+        <div class="pilih-kelas" id="kelas" role="radiogroup" aria-labelledby="lblKelas" tabindex="-1"></div></div>
       <p class="galat" id="galatMasuk" role="alert"></p>
       <button class="btn besar" type="submit"><span>Mulai</span><svg class="ic"><use href="#i-panah"/></svg></button>
     </form>
@@ -115,6 +113,6 @@
 </svg>
 <script src="rumus.js?v=cd6b13d2" defer></script>
 <script src="butir.js?v=bbdce7ff" defer></script>
-<script src="kka.js?v=f1fffe58" defer></script>
+<script src="kka.js?v=bc656bd5" defer></script>
 </body>
 </html>

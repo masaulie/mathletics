@@ -12,7 +12,7 @@ const KKA_DIR = ASAS_DIR . '/kka';
 const KKA_WEB = ASAS_WEB;                 // halaman KKA di root asas.mathletics.id
 const KKA_SUMBER = ROOT . '/app/data/kka-soal.json';
 /** Bawaan yang bisa diubah dari panel admin. Durasi bawaan diambil dari kka-soal.json ("durasi"). */
-const KKA_KELAS_BAWAAN = '7A, 7B, 7C, 7D, 9A, 9B, 9C, 9D';
+const KKA_KELAS_BAWAAN = '8A, 8B, 8C, 8D, 9C, 9D';
 const KKA_TOLERANSI = 10;   // menit tambahan untuk menerima kiriman HP yang sinyalnya putus
 
 /* ---------- naskah ---------- */
@@ -59,8 +59,10 @@ function kka_terbit(): string
 function kka_set(): array
 {
     $n = kka_naskah();
-    return (asas_baca(KKA_DIR . '/set.json') ?? []) + [
-        'judul' => $n['judul'], 'buka' => false, 'durasi' => (int)($n['durasi'] ?? 60), 'toleransi' => KKA_TOLERANSI,
+    $s = asas_baca(KKA_DIR . '/set.json') ?? [];
+    if ($s && !isset($s['kirim'])) unset($s['durasi'], $s['kelas']);   // pengaturan versi awal (kelas 7/9, 60 menit): pakai bawaan baru
+    return $s + [
+        'judul' => $n['judul'], 'buka' => false, 'durasi' => (int)($n['durasi'] ?? 90), 'kirim' => (int)($n['kirim'] ?? 0), 'toleransi' => KKA_TOLERANSI,
         'kelas' => KKA_KELAS_BAWAAN, 'lihat_nilai' => false,
     ];
 }
@@ -79,25 +81,20 @@ function kka_kelas(?array $set = null): array
 }
 
 /* ---------- peserta ---------- */
-/** Nama -> bagian ID yang aman untuk nama berkas. */
-function kka_slug(string $nama): string
-{
-    $t = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $nama);
-    $t = strtoupper((string)($t === false ? $nama : $t));
-    $t = trim((string)preg_replace('/[^A-Z0-9]+/', '_', $t), '_');
-    return substr($t, 0, 40);
-}
-function kka_id_sah(string $id): bool { return preg_match('/^[0-9]{1,2}[A-Z]{0,2}-[A-Z0-9_]{3,40}$/', $id) === 1; }
+/** ID peserta = kelas + nomor absen dua digit, misalnya 8A-07 (sama seperti ASAS IPS). */
+function kka_id_sah(string $id): bool { return preg_match('/^[0-9]{1,2}[A-Z]{1,2}-[0-9]{2}$/', $id) === 1; }
 function kka_f(string $id): string { return KKA_DIR . '/peserta/' . $id . '.json'; }
 function kka_peserta(string $id): ?array { return kka_id_sah($id) ? asas_baca(kka_f($id)) : null; }
 function kka_semua(): array
 {
     $o = [];
     foreach (glob(KKA_DIR . '/peserta/*.json') ?: [] as $f) if ($d = asas_baca($f)) $o[] = $d;
-    usort($o, fn($a, $b) => [$a['kelas'], $a['nama']] <=> [$b['kelas'], $b['nama']]);
+    usort($o, fn($a, $b) => [$a['kelas'], $a['absen'] ?? 0] <=> [$b['kelas'], $b['absen'] ?? 0]);
     return $o;
 }
 function kka_akhir(array $p, array $set): int { return (int)$p['mulai'] + (int)$set['durasi'] * 60; }
+/** Saat tombol Kumpulkan terbuka: menit ke-'kirim' sejak mulai, tidak lewat dari batas waktu. */
+function kka_boleh_kirim(array $p, array $set): int { return min(kka_akhir($p, $set), (int)$p['mulai'] + (int)$set['kirim'] * 60); }
 function kka_status(array $p, array $set): string
 {
     if ($p['selesai']) return 'selesai';

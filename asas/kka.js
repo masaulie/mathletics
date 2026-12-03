@@ -63,6 +63,7 @@
   function samakan(j) {
     if (j.now) S.off = j.now * 1000 - Date.now();
     if (j.akhir) S.akhir = j.akhir;
+    if (j.buka) S.buka = j.buka;
     sinkron = Date.now();
     if (j.selesai && !S.selesai) { S.selesai = j.selesai; S.bukti = j.bukti; S.nilai = j.nilai; S.kotor = false; persis(); if (!kirimJalan) layarSelesai(); return; }
     if (j.soal && j.soal !== S.soal) muatSoal(j.soal).then(function () { S.soal = j.soal; persis(); gambarUlang(); }, function () {});
@@ -139,19 +140,35 @@
 
   /* ---------- halaman masuk ---------- */
   function galat(t) { $('galatMasuk').textContent = t; }
-  var nm = $('nama'), kl = $('kelas');
-  var KELAS_CADANGAN = ['7A', '7B', '7C', '7D', '9A', '9B', '9C', '9D'];
+  var nm = $('nama'), ab = $('absen'), kl = $('kelas');
+  var KELAS_CADANGAN = ['8A', '8B', '8C', '8D', '9C', '9D'];
+  kl.value = '';
+  /** Pilihan kelas berupa ubin, dikelompokkan per tingkat (kelas 8, kelas 9). */
   function isiKelas(daftar) {
-    var v = kl.value; kl.innerHTML = '<option value="">Pilih kelas</option>';
-    daftar.forEach(function (k) { var o = el('option'); o.value = o.textContent = k; kl.appendChild(o); });
-    if (daftar.indexOf(v) > -1) kl.value = v;
+    var v = kl.value, grup = {}, urut = [];
+    kl.innerHTML = ''; kl.value = '';
+    daftar.forEach(function (k) { var t = (k.match(/^[0-9]+/) || [''])[0]; if (!grup[t]) { grup[t] = []; urut.push(t); } grup[t].push(k); });
+    urut.forEach(function (t) {
+      var g = el('div', 'tingkat', '<span>Kelas ' + esc(t) + '</span>'), u = el('div', 'ubin');
+      grup[t].forEach(function (k) {
+        var b = el('button', '', esc(k)); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.dataset.k = k;
+        b.addEventListener('click', function () { pilihKelas(k); getar(10); });
+        u.appendChild(b);
+      });
+      g.appendChild(u); kl.appendChild(g);
+    });
+    if (daftar.indexOf(v) > -1) pilihKelas(v);
+  }
+  function pilihKelas(k) {
+    kl.value = k; kl.parentNode.classList.remove('salah');
+    Array.prototype.forEach.call(kl.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', b.dataset.k === k ? 'true' : 'false'); });
   }
   function muatInfo() {
     isiKelas(KELAS_CADANGAN);
     api('info').then(function (j) {
       if (!j.ok) return;
       if (j.kelas && j.kelas.length) isiKelas(j.kelas);
-      $('infoMenit').textContent = j.durasi; $('infoN').textContent = j.n;
+      $('infoMenit').textContent = j.durasi; $('infoN').textContent = j.n; menitKirim = j.kirim || 0;
     }, function () {});
   }
   nm.addEventListener('input', function () {
@@ -159,11 +176,12 @@
     if (u !== b) { nm.value = u; try { nm.setSelectionRange(a, a); } catch (e) {} }
     nm.parentNode.classList.remove('salah');
   });
-  kl.addEventListener('change', function () { kl.parentNode.classList.remove('salah'); });
+  var menitKirim = 70;
+  ab.addEventListener('input', function () { var v = ab.value.replace(/[^0-9]/g, '').slice(0, 2); if (v !== ab.value) ab.value = v; ab.parentNode.classList.remove('salah'); });
   $('fMasuk').addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = { nama: nm.value.replace(/\s+/g, ' ').trim().toLocaleUpperCase('id'), kelas: kl.value }, s = null;
-    [[nm, d.nama.replace(/[^\p{L}]/gu, '').length < 3, 'Tulis nama lengkapmu dulu ya.'], [kl, !d.kelas, 'Pilih kelasmu.']].forEach(function (x) {
+    var d = { nama: nm.value.replace(/\s+/g, ' ').trim().toLocaleUpperCase('id'), absen: +ab.value, kelas: kl.value }, s = null;
+    [[nm, d.nama.replace(/[^\p{L}]/gu, '').length < 3, 'Tulis nama lengkapmu dulu ya.'], [ab, !(d.absen >= 1 && d.absen <= 50), 'Nomor absen diisi angka 1 sampai 50.'], [kl, !d.kelas, 'Pilih kelasmu.']].forEach(function (x) {
       x[0].parentNode.classList.remove('salah');
       if (x[1]) { void x[0].offsetWidth; x[0].parentNode.classList.add('salah'); if (!s) { s = x[2]; x[0].focus(); } }
     });
@@ -173,8 +191,8 @@
   });
   function aturan(d) {
     var menit = $('infoMenit').textContent;
-    var L = pop('<div class="pop-ikon">' + ic('perisai') + '</div><h2>Sebelum mulai</h2><p class="kecil">Masuk sebagai <b>' + esc(d.nama) + '</b>, kelas <b>' + esc(d.kelas) + '</b>.</p><ul class="aturan">' +
-      '<li>' + ic('jam') + '<span>Waktumu <b>' + esc(menit) + ' menit</b>. Saat waktu habis, jawaban terkumpul otomatis.</span></li>' +
+    var L = pop('<div class="pop-ikon">' + ic('perisai') + '</div><h2>Sebelum mulai</h2><p class="kecil">Masuk sebagai <b>' + esc(d.nama) + '</b>, kelas <b>' + esc(d.kelas) + '</b>, absen <b>' + d.absen + '</b>.</p><ul class="aturan">' +
+      '<li>' + ic('jam') + '<span>Waktumu <b>' + esc(menit) + ' menit</b>.' + (menitKirim > 0 ? ' Jawaban bisa dikumpulkan mulai <b>menit ke-' + menitKirim + '</b>.' : '') + ' Saat waktu habis, jawaban terkumpul otomatis.</span></li>' +
       '<li>' + ic('awan') + '<span>Jawaban tersimpan otomatis, aman walau halaman dimuat ulang.</span></li>' +
       '<li>' + ic('mata') + '<span>Kamu tidak diberi tahu benar atau salah, dan boleh mengubah jawaban kapan saja.</span></li>' +
       '<li>' + ic('lampu') + '<span>Tidak perlu kertas coretan. Semua alat bantu ada di layar.</span></li>' +
@@ -187,18 +205,18 @@
   function mulai(d, b, L) {
     if (b.disabled) return;
     b.disabled = true; b.classList.add('tunggu'); b.innerHTML = '<span>Menyiapkan ujian</span>'; getar(25);
-    var kirim = { d: kunciPerangkat(), nama: d.nama, kelas: d.kelas };
+    var kirim = { d: kunciPerangkat(), nama: d.nama, absen: d.absen, kelas: d.kelas };
     function pulih(t) { b.disabled = false; b.classList.remove('tunggu'); b.innerHTML = '<span>' + t + '</span>'; }
     apiUlang('mulai', kirim, 7, function () { b.innerHTML = '<span>Antre sebentar ya</span>'; }).then(function (j) {
       if (!j.ok) {
         if (j.kode === 'tutup') { pulih('Coba lagi'); roti('Ujian belum dibuka. Tunggu aba-aba guru, lalu tekan Coba lagi.', 5000); return; }
         tutup(L);
-        if (j.kode === 'dipakai') galat('Nama ini di kelas ' + d.kelas + ' sedang dipakai di perangkat lain. Kalau itu kamu, minta guru membuka kuncinya.');
-        else galat('Data belum lengkap. Periksa nama dan kelas.');
+        if (j.kode === 'dipakai') galat('Absen ' + d.absen + ' kelas ' + d.kelas + ' sedang dipakai oleh ' + (j.inisial || 'siswa lain') + ' di perangkat lain. Kalau itu kamu, minta guru membuka kuncinya.');
+        else galat('Data belum lengkap. Periksa nama, absen, dan kelas.');
         return;
       }
       return muatSoal(j.soal).then(function () {
-        S = { id: j.id, d: kirim.d, nama: j.nama, kelas: j.kelas, off: j.now * 1000 - Date.now(), akhir: j.akhir, soal: j.soal, j: j.j || {}, v: j.v, cur: 0, ui: {}, selesai: j.selesai, bukti: j.bukti, nilai: j.nilai, kotor: false };
+        S = { id: j.id, d: kirim.d, nama: j.nama, kelas: j.kelas, absen: j.absen, mulai: j.mulai, off: j.now * 1000 - Date.now(), akhir: j.akhir, buka: j.buka, soal: j.soal, j: j.j || {}, v: j.v, cur: 0, ui: {}, selesai: j.selesai, bukti: j.bukti, nilai: j.nilai, kotor: false };
         if (Array.isArray(S.j)) S.j = {};
         persis(); sinkron = Date.now(); tutup(L);
         if (S.selesai) layarSelesai(); else masukUjian();
@@ -223,7 +241,7 @@
   }
   function masukUjian() {
     fase('ujian'); cur = Math.min(S.cur || 0, N.soal.length - 1); S.ui = S.ui || {};
-    $('siapa').textContent = S.nama + ' · ' + S.kelas;
+    $('siapa').textContent = S.nama + ' · ' + S.kelas + ' / ' + S.absen;
     susunKisi(); status(S.kotor ? 'simpan' : '', S.kotor ? 'Tersimpan di HP' : 'Tersimpan'); gambar(0); detak();
     if (!detakT) detakT = setInterval(detak, 1000);
     if (S.kotor) jadwal(acak(800, 5000));
@@ -309,14 +327,28 @@
     $('jam').textContent = mmss(s);
     $('waktu').classList.toggle('genting', s <= 300);
     if (s <= 300 && s > 0 && !ingat5) { ingat5 = true; roti('Tinggal 5 menit. Periksa butir yang belum dijawab.', 4500); }
-    var hd = document.querySelector('.hitungan'); if (hd) hd.textContent = mmss(s);
+    var hd = document.querySelector('.hitungan');
+    if (hd) {
+      if (hd.dataset.ke === 'buka') { var k = belumBoleh(); if (k > 0) hd.textContent = mmss(k); else { var L0 = hd.closest('.lap'); if (L0 && !L0.hilang) { tutup(L0); tanyaKumpul(); } } }
+      else hd.textContent = mmss(s);
+    }
+    var bk = $('bKumpul'); if (bk) bk.classList.toggle('terkunci', belumBoleh() > 0);
     if (s <= 0 && !kirimJalan) kirim(true);
     else if (Date.now() - sinkron > 180000 && !simpanJalan) { sinkron = Date.now() - 120000; jadwal(acak(500, 15000)); }   // kabar berkala: menangkap perubahan durasi dari guru
   }
 
   /* ---------- kumpulkan ---------- */
   $('bKumpul').addEventListener('click', function () { panel(false); tanyaKumpul(); });
+  function belumBoleh() { return S && S.buka ? S.buka - detikServer() : 0; }
   function tanyaKumpul() {
+    var tunggu = belumBoleh();
+    if (tunggu > 0) {
+      var isiN = 0; N.soal.forEach(function (s) { if (terisi(s)) isiN++; });
+      var P = pop('<div class="pop-ikon">' + ic('jam') + '</div><h2>Belum bisa dikumpulkan</h2><p>' + (S.mulai ? 'Jawaban bisa dikumpulkan mulai menit ke-' + Math.round((S.buka - S.mulai) / 60) + '. ' : '') + 'Tombol Kumpulkan terbuka dalam</p><div class="hitungan" data-ke="buka">' + mmss(tunggu) + '</div>' +
+        '<p class="kecil">Sudah dijawab ' + isiN + ' dari ' + N.soal.length + ' butir. Gunakan waktunya untuk memeriksa lagi.</p><div class="tmb"><button type="button" class="btn" data-a="ok">Periksa lagi</button></div>', { tutup: true });
+      P.querySelector('[data-a=ok]').addEventListener('click', function () { tutup(P); });
+      return;
+    }
     var kos = []; N.soal.forEach(function (s, i) { if (!terisi(s)) kos.push(i); });
     var L = pop('<h2>' + (kos.length ? 'Masih ada butir kosong' : 'Kumpulkan sekarang?') + '</h2>' +
       '<p>Setelah dikumpulkan, jawaban tidak bisa diubah lagi. Sisa waktumu</p><div class="hitungan">' + mmss(sisa()) + '</div>' +
@@ -341,7 +373,7 @@
     tunda(otomatis ? acak(0, 6000) : 200).then(function () {   // waktu habis: semua siswa mengirim bersamaan, jadi diberi jeda acak
       return apiUlang('kirim', paket, 0, function (n) { ket.textContent = n < 3 ? 'Sedang antre, sebentar lagi sampai.' : 'Koneksi belum stabil. Jawabanmu tersimpan di HP dan terus dicoba kirim. Dekati sumber sinyal ya.'; });
     }).then(function (j) {
-      if (!j.ok) { kirimJalan = false; tutup(L); if (!tolakSesi(j.kode)) roti('Pengumpulan gagal. Jawabanmu tetap aman, coba lagi.', 5000); return; }
+      if (!j.ok) { kirimJalan = false; tutup(L); if (j.kode === 'belum') { if (j.buka) S.buka = j.buka; persis(); tanyaKumpul(); return; } if (!tolakSesi(j.kode)) roti('Pengumpulan gagal. Jawabanmu tetap aman, coba lagi.', 5000); return; }
       S.selesai = j.selesai; S.bukti = j.bukti; S.nilai = j.nilai; S.kotor = false; persis();
       L.firstChild.classList.add('lepas'); getar([40, 60, 120]);
       return tunda(tenang ? 0 : 650).then(function () { tutup(L); layarSelesai(); });
@@ -351,7 +383,7 @@
     kirimJalan = false; tutupSemua();
     if (butirAktif && butirAktif.lepas) butirAktif.lepas();
     $('akNama').textContent = S.nama; $('akBukti').textContent = S.bukti || '-';
-    var t = new Date(S.selesai * 1000); $('akJam').textContent = 'Terkumpul pukul ' + ('0' + t.getHours()).slice(-2) + '.' + ('0' + t.getMinutes()).slice(-2) + ' · ' + S.kelas;
+    var t = new Date(S.selesai * 1000); $('akJam').textContent = 'Terkumpul pukul ' + ('0' + t.getHours()).slice(-2) + '.' + ('0' + t.getMinutes()).slice(-2) + ' · ' + S.kelas + ' absen ' + S.absen;
     var ada = S.nilai !== undefined && S.nilai !== null; $('akNilai').hidden = !ada; if (ada) $('akNilai').querySelector('b').textContent = String(S.nilai).replace('.', ',');
     fase('selesai');
   }

@@ -2,7 +2,7 @@
 $title = 'ASAS Koding & KA';
 $lab = ['selesai' => ['Terkumpul', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'kuning'], 'menunggu' => ['Menunggu kiriman', 'kuning'], 'habis' => ['Waktu habis', 'merah']];
 ?>
-<?= ui_head('Ujian ASAS Koding & KA ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/kka/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(url('admin/kka/hasil.csv?jawaban=1'), 'Nilai + jawaban', 'download') . ui_btn(kka_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"'), 'Koding dan Kecerdasan Artifisial, kelas 7 dan 9. 40 butir, nilai = butir benar x 2,5. Hasil ASAS IPS tetap ada di menu <a href="' . h(url('admin/asas')) . '">IPS 7</a> (halamannya kini di asas.mathletics.id/ips).') ?>
+<?= ui_head('Ujian ASAS Koding & KA ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/kka/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(url('admin/kka/hasil.csv?jawaban=1'), 'Nilai + jawaban', 'download') . ui_btn(kka_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"'), 'Koding dan Kecerdasan Artifisial, kelas 8 dan 9. 40 butir, nilai = butir benar x 2,5. Hasil ASAS IPS tetap ada di menu <a href="' . h(url('admin/asas')) . '">IPS 7</a> (halamannya kini di asas.mathletics.id/ips).') ?>
 <?= kka_tabs('pantau', $semua) ?>
 <div class="stack">
   <div class="kpis" style="margin:0">
@@ -18,15 +18,16 @@ $lab = ['selesai' => ['Terkumpul', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'k
       <form method="post" action="<?= h(url('admin/kka/buka')) ?>"><?= csrf_field() ?><input type="hidden" name="buka" value="<?= $set['buka'] ? '0' : '1' ?>"><button class="btn <?= $set['buka'] ? 'ghost' : '' ?> block" type="submit"><?= $set['buka'] ? 'Tutup pintu masuk' : 'Buka ujian' ?></button></form>
     </div>
     <details class="box">
-      <summary><b>Pengaturan ujian</b> <span class="mute" style="font-size:.85rem"><?= (int)$set['durasi'] ?> menit, kelas <?= h(implode(', ', $daftarKelas)) ?></span></summary>
+      <summary><b>Pengaturan ujian</b> <span class="mute" style="font-size:.85rem"><?= (int)$set['durasi'] ?> menit, kumpul mulai menit ke-<?= (int)$set['kirim'] ?>, kelas <?= h(implode(', ', $daftarKelas)) ?></span></summary>
       <form method="post" action="<?= h(url('admin/kka/set')) ?>" style="margin-top:14px"><?= csrf_field() ?>
         <div class="row">
           <div class="field grow"><label for="durasi">Durasi (menit)</label><input type="number" id="durasi" name="durasi" min="1" max="300" value="<?= (int)$set['durasi'] ?>"></div>
+          <div class="field grow"><label for="kirim">Bisa kumpul mulai menit ke-</label><input type="number" id="kirim" name="kirim" min="0" max="300" value="<?= (int)$set['kirim'] ?>"></div>
           <div class="field grow"><label for="toleransi">Toleransi kiriman (menit)</label><input type="number" id="toleransi" name="toleransi" min="0" max="1440" value="<?= (int)$set['toleransi'] ?>"></div>
         </div>
-        <p class="hint">Durasi dihitung sejak tiap siswa menekan Mulai. Mengubah durasi saat ujian berjalan berlaku untuk semua siswa dan sampai ke HP mereka dalam sekitar 3 menit. Toleransi: tambahan waktu untuk menerima kiriman dari HP yang sinyalnya putus.</p>
+        <p class="hint">Durasi dihitung sejak tiap siswa menekan Mulai. Tombol Kumpulkan baru aktif di menit yang ditentukan (0 = kapan saja); saat waktu habis jawaban tetap terkumpul otomatis. Mengubah durasi saat ujian berjalan berlaku untuk semua siswa dan sampai ke HP mereka dalam sekitar 3 menit. Toleransi: tambahan waktu untuk menerima kiriman dari HP yang sinyalnya putus.</p>
         <div class="field"><label for="kelas">Daftar kelas</label><input type="text" id="kelas" name="kelas" value="<?= h(implode(', ', $daftarKelas)) ?>"></div>
-        <p class="hint">Pisahkan dengan koma, misalnya 7A, 7B, 9A. Muncul sebagai pilihan kelas di halaman masuk.</p>
+        <p class="hint">Pisahkan dengan koma, misalnya 8A, 8B, 9C. Di halaman masuk kelas dikelompokkan per tingkat (kelas 8, kelas 9).</p>
         <div class="field"><label class="check"><input type="checkbox" name="lihat_nilai" value="1" <?= $set['lihat_nilai'] ? 'checked' : '' ?>><span>Tampilkan nilai ke siswa setelah mengumpulkan</span></label></div>
         <button class="btn" type="submit">Simpan pengaturan</button>
       </form>
@@ -37,10 +38,10 @@ $lab = ['selesai' => ['Terkumpul', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'k
     <label class="check"><input type="checkbox" id="segar"><span>Segarkan tiap 30 detik</span></label>
   </div>
   <div class="box"><div class="scroll"><table class="tbl res">
-    <thead><tr><th>Kelas</th><th>Nama</th><th>Status</th><th>Terjawab</th><th>Benar</th><th>Nilai</th><th></th></tr></thead>
+    <thead><tr><th>Kelas / absen</th><th>Nama</th><th>Status</th><th>Terjawab</th><th>Benar</th><th>Nilai</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($rows as $r): [$t, $c] = $lab[$r['st']]; ?>
-      <tr><td data-l="Kelas"><?= h($r['kelas']) ?></td><td data-l="Nama"><?= h($r['nama']) ?></td>
+      <tr><td data-l="Kelas"><?= h($r['kelas']) ?> / <?= (int)($r['absen'] ?? 0) ?></td><td data-l="Nama"><?= h($r['nama']) ?></td>
       <td data-l="Status"><span><span class="badge <?= $c ?>"><?= $t ?></span> <small class="mute"><?= $r['st'] === 'mengerjakan' ? 'sisa ' . ceil($r['sisa'] / 60) . ' mnt' : ($r['selesai'] ? date('H.i', $r['selesai']) . ($r['telat'] > 60 ? ', telat ' . ceil($r['telat'] / 60) . ' mnt' : '') : '') ?><?= $r['kunci'] === null ? ' · kunci dibuka' : '' ?></small></span></td>
       <td data-l="Terjawab"><?= (int)$r['isi'] ?>/40</td><td data-l="Benar"><?= (int)$r['benar'] ?></td><td data-l="Nilai" class="num"><?= h(str_replace('.', ',', (string)$r['nilai'])) ?></td>
       <td data-l="Detail"><a href="<?= h(url('admin/kka/peserta/' . $r['id'])) ?>">Detail</a></td></tr>

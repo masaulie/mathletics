@@ -3,7 +3,7 @@ $title = $p['nama'];
 $lab = ['selesai' => 'Terkumpul', 'mengerjakan' => 'Mengerjakan', 'menunggu' => 'Menunggu kiriman', 'habis' => 'Waktu habis (yang dinilai simpanan terakhir)'];
 ?>
 <?= ui_head(h($p['nama']), [['Ujian KKA', 'admin/kka'], ['Kelas ' . $p['kelas'], 'admin/kka?kelas=' . $p['kelas']]]) ?>
-<p class="meta"><span>Kelas <?= h($p['kelas']) ?></span><span>Mulai <?= date('H.i.s', $p['mulai']) ?></span><span>Batas <?= date('H.i.s', kka_akhir($p, $set)) ?></span><span>Simpanan terakhir <?= date('H.i.s', $p['simpan']) ?></span><span><?= $lab[$st] ?><?= $p['selesai'] ? ' ' . date('H.i.s', $p['selesai']) . ', bukti ' . h($p['bukti']) : '' ?></span></p>
+<p class="meta"><span>Kelas <?= h($p['kelas']) ?>, absen <?= (int)($p['absen'] ?? 0) ?></span><span>Mulai <?= date('H.i.s', $p['mulai']) ?></span><span>Batas <?= date('H.i.s', kka_akhir($p, $set)) ?></span><span>Simpanan terakhir <?= date('H.i.s', $p['simpan']) ?></span><span><?= $lab[$st] ?><?= $p['selesai'] ? ' ' . date('H.i.s', $p['selesai']) . ', bukti ' . h($p['bukti']) : '' ?></span></p>
 <div class="stack">
   <div class="stats">
     <div class="stat"><div class="si"><?= icon('star') ?></div><div><b><?= h(str_replace('.', ',', (string)$n['nilai'])) ?></b><span>nilai<?= $st === 'selesai' ? '' : ' sementara' ?></span></div></div>
