@@ -16,7 +16,7 @@ function kka_baris(): array
 }
 function kka_tabs(string $aktif, int $n): string
 {
-    return ui_tabs(['pantau' => ['Pantau peserta', url('admin/kka'), $n], 'rekap' => ['Rekap per butir', url('admin/kka/rekap'), null], 'kunci' => ['Naskah dan kunci', url('admin/kka/kunci'), 40]], $aktif);
+    return ui_tabs(['pantau' => ['Pantau peserta', url('admin/kka'), $n], 'rekap' => ['Rekap per butir', url('admin/kka/rekap'), null], 'kunci' => ['Naskah dan kunci', url('admin/kka/kunci'), 40], 'pratinjau' => ['Pratinjau soal', url('admin/kka/pratinjau'), null]], $aktif);
 }
 
 function h_admin_kka(): void
@@ -133,6 +133,38 @@ function h_admin_kka_reset(): void
     redirect('admin/kka');
 }
 
+/**
+ * Pratinjau soal untuk guru: tampilan ujian siswa yang sama persis (index.html + aset disisipkan langsung),
+ * tanpa masuk, tanpa timer, tanpa menyimpan ke server peserta. Hanya admin.
+ */
+function h_admin_kka_pratinjau(): void
+{
+    $dir = ASAS_WEB;
+    $html = (string)file_get_contents($dir . '/index.html');
+    $html = (string)preg_replace_callback('#<link rel="stylesheet" href="(kka\.css)\?v=[^"]*">#', fn($m) => '<style>' . file_get_contents($dir . '/' . $m[1]) . '</style>', $html);
+    $data = ['n' => kka_publik(), 'cek' => url('admin/kka/pratinjau/nilai'), 'csrf' => csrf(), 'panel' => url('admin/kka/kunci')];
+    $sisip = '<script>window.KKA_PRATINJAU=' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
+    $pertama = true;
+    $html = (string)preg_replace_callback('#<script src="(rumus|butir|kka)\.js\?v=[^"]*" defer></script>#', function ($m) use ($dir, $sisip, &$pertama) {
+        $o = ($pertama ? $sisip : '') . '<script>' . file_get_contents($dir . '/' . $m[1] . '.js') . '</script>';
+        $pertama = false;
+        return $o;
+    }, $html);
+    $html = str_replace('<title>', '<meta name="robots" content="noindex,nofollow"><title>Pratinjau · ', $html);
+    $html = (string)preg_replace('#<body([^>]*)>#', '<body$1><div class="pita-pratinjau">Pratinjau guru · jawaban tidak disimpan · <a href="' . h(url('admin/kka')) . '">Kembali ke panel</a></div>', $html, 1);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo $html;
+    exit;
+}
+/** Nilai jawaban pratinjau dengan kunci server (untuk mengecek kunci). Tidak menyimpan apa pun. */
+function h_admin_kka_pratinjau_nilai(): void
+{
+    $in = json_decode((string)file_get_contents('php://input', false, null, 0, 65537), true, 8);
+    $n = kka_nilai(kka_bersih(is_array($in['j'] ?? null) ? $in['j'] : []));
+    json_out(['ok' => true, 'nilai' => $n['nilai'], 'benar' => $n['benar'], 'isi' => $n['isi'], 'per' => $n['per']]);
+}
+
 $AK = ['mw_admin'];
 route('GET', '/admin/kka', 'h_admin_kka', $AK);
 route('POST', '/admin/kka/set', 'h_admin_kka_set', $AK);
@@ -141,5 +173,7 @@ route('POST', '/admin/kka/reset', 'h_admin_kka_reset', $AK);
 route('GET', '/admin/kka/hasil.csv', 'h_admin_kka_csv', $AK);
 route('GET', '/admin/kka/rekap', 'h_admin_kka_rekap', $AK);
 route('GET', '/admin/kka/kunci', 'h_admin_kka_kunci', $AK);
+route('GET', '/admin/kka/pratinjau', 'h_admin_kka_pratinjau', $AK);
+route('POST', '/admin/kka/pratinjau/nilai', 'h_admin_kka_pratinjau_nilai', $AK);
 route('GET', '/admin/kka/peserta/{id}', 'h_admin_kka_peserta', $AK);
 route('POST', '/admin/kka/peserta/{id}', 'h_admin_kka_peserta_aksi', $AK);

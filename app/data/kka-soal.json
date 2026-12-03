@@ -7,7 +7,7 @@
  "bagian": [
   {
    "kode": "A",
-   "judul": "Pilihan ganda",
+   "judul": "Etika digital",
    "dari": 1,
    "sampai": 25
   },
@@ -34,14 +34,8 @@
   {
    "no": 1,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Kerja Kelompok",
    "tokoh": "Raka",
-   "cerita": [
-    "Raka memotret Dimas yang tertidur saat kerja kelompok.",
-    "Dimas biasanya santai dan pernah membagikan foto lucunya sendiri.",
-    "Raka ingin memasukkan foto itu ke video kenangan yang hanya diputar sekali di kelas."
-   ],
    "tanya": "Apa yang sebaiknya Raka lakukan sebelum video diputar?",
    "opsi": {
     "A": "Memakainya, karena hanya diputar sekali",
@@ -49,18 +43,38 @@
     "C": "Menunjukkan foto itu kepada Dimas dan meminta izin",
     "D": "Meminta persetujuan mayoritas anggota kelompok"
    },
-   "kunci": "C"
+   "kunci": "C",
+   "situasi": [
+    "Raka memotret Dimas yang tertidur saat kerja kelompok. Dimas biasanya santai dan pernah membagikan foto lucunya sendiri.",
+    "Raka ingin memasukkan foto itu ke video kenangan yang hanya diputar sekali di kelas."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Tim Video Kenangan",
+    "sub": "4 anggota",
+    "pesan": [
+     {
+      "dari": "Raka",
+      "teks": "Dimas ketiduran pas kerja kelompok tadi 😂",
+      "media": "foto",
+      "ket": "Dimas tidur di meja"
+     },
+     {
+      "dari": "Raka",
+      "teks": "Masukin ke video kenangan yuk. Kan cuma diputar sekali di kelas"
+     },
+     {
+      "dari": "Tasya",
+      "teks": "Wkwk lucu banget 🤣"
+     }
+    ]
+   }
   },
   {
    "no": 2,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Pesan masuk",
    "tokoh": "Sinta",
-   "cerita": [
-    "Sinta mendapat pesan dari akun bernama mirip operatornya.",
-    "Pesan itu menyebut nomornya dengan benar dan meminta verifikasi lewat tautan agar kartu tidak diblokir."
-   ],
    "tanya": "Langkah manakah yang paling aman?",
    "opsi": {
     "A": "Mengabaikan tautan dan mengecek lewat layanan resmi",
@@ -68,19 +82,27 @@
     "C": "Membalas dan meminta bukti bahwa pengirim adalah petugas",
     "D": "Mengisi data selain kata sandi"
    },
-   "kunci": "A"
+   "kunci": "A",
+   "situasi": [
+    "Sinta mendapat pesan dari akun bernama mirip operatornya. Pesan itu menyebut nomornya dengan benar."
+   ],
+   "layar": {
+    "jenis": "notif",
+    "notif": [
+     {
+      "app": "Pesan",
+      "dari": "Operat0r-Seluler",
+      "waktu": "09.41",
+      "teks": "Yth. pelanggan 0812-3456-7890, kartu Anda akan DIBLOKIR hari ini. Verifikasi segera: cek-kartu-aman.xyz"
+     }
+    ]
+   }
   },
   {
    "no": 3,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Kelas",
    "tokoh": "Nadia",
-   "cerita": [
-    "Foto banjir dekat sekolah beredar bersama kabar libur.",
-    "Nadia mengenali lokasinya, tetapi tidak tahu kapan foto diambil.",
-    "Teman-teman mendesaknya memberi kabar."
-   ],
    "tanya": "Bagaimana Nadia sebaiknya merespons?",
    "opsi": {
     "A": "Meneruskan kabar dengan tambahan \"belum pasti\"",
@@ -88,18 +110,37 @@
     "C": "Meminta teman memilih percaya atau tidak",
     "D": "Mengatakan belum ada kepastian, lalu bertanya kepada wali kelas"
    },
-   "kunci": "D"
+   "kunci": "D",
+   "situasi": [
+    "Foto banjir dekat sekolah beredar bersama kabar libur. Nadia mengenali lokasinya, tetapi tidak tahu kapan foto itu diambil."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Grup Kelas",
+    "sub": "32 anggota",
+    "pesan": [
+     {
+      "dari": "Andre",
+      "teks": "BESOK LIBUR!! Sekolah kebanjiran 😱",
+      "media": "foto",
+      "ket": "Jalan banjir dekat sekolah"
+     },
+     {
+      "dari": "Maya",
+      "teks": "Nad, itu dekat rumahmu kan? Beneran?"
+     },
+     {
+      "dari": "Rio",
+      "teks": "Nadia jawab dong, cepetan 🙏"
+     }
+    ]
+   }
   },
   {
    "no": 4,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Asisten AI",
    "tokoh": "Bayu",
-   "cerita": [
-    "Bayu meminta AI memperbaiki cerita pengalaman pribadinya.",
-    "Hasilnya bagus, tetapi muncul kejadian dan perasaan yang tidak pernah ia alami."
-   ],
    "tanya": "Apa yang sebaiknya Bayu lakukan?",
    "opsi": {
     "A": "Mempertahankannya karena ide awalnya milik Bayu",
@@ -107,18 +148,30 @@
     "C": "Mempertahankan perasaan tambahan karena tak bisa dibuktikan",
     "D": "Menulis \"dibantu AI\" tanpa mengubah isi"
    },
-   "kunci": "B"
+   "kunci": "B",
+   "situasi": [
+    "Bayu meminta AI memperbaiki cerita pengalaman pribadinya tentang lomba lari.",
+    "Hasilnya bagus, tetapi muncul kejadian dan perasaan yang tidak pernah ia alami."
+   ],
+   "layar": {
+    "jenis": "ai",
+    "pesan": [
+     {
+      "dari": "aku",
+      "teks": "Tolong perbaiki ceritaku tentang lomba lari kemarin supaya lebih seru."
+     },
+     {
+      "dari": "AI",
+      "teks": "...Hujan deras mengguyur lintasan. Aku terjatuh dua kali dan lututku berdarah, tetapi aku bangkit sambil menahan tangis demi ibuku yang menonton di tribun..."
+     }
+    ]
+   }
   },
   {
    "no": 5,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Mira",
    "tokoh": "Lala",
-   "cerita": [
-    "Mira pernah menolong Lala memulihkan akun.",
-    "Ia menawarkan menyimpan kata sandi Lala di HP-nya agar kejadian itu tidak terulang."
-   ],
    "tanya": "Jawaban Lala yang paling tepat adalah ...",
    "opsi": {
     "A": "Setuju jika HP Mira memakai kunci layar",
@@ -126,18 +179,31 @@
     "C": "Berterima kasih, menolak, dan mengatur pemulihan akun sendiri",
     "D": "Memberikan kata sandi akun yang jarang dipakai"
    },
-   "kunci": "C"
+   "kunci": "C",
+   "situasi": [
+    "Mira pernah menolong Lala memulihkan akun. Sekarang Mira menawarkan sesuatu kepada Lala."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Mira",
+    "sub": "online",
+    "pesan": [
+     {
+      "dari": "Mira",
+      "teks": "La, ingat nggak waktu akunmu nggak bisa dibuka, terus aku bantu pulihkan?"
+     },
+     {
+      "dari": "Mira",
+      "teks": "Biar nggak terulang, kata sandimu aku simpan di HP-ku aja ya. Nanti kalau lupa, tinggal tanya aku 😊"
+     }
+    ]
+   }
   },
   {
    "no": 6,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Email",
    "tokoh": "Fajar",
-   "cerita": [
-    "Fajar menemukan akun siswa lain masih terbuka.",
-    "Ada email berjudul \"Tugas dikumpulkan hari ini\" yang belum terkirim."
-   ],
    "tanya": "Apa tindakan Fajar yang paling bertanggung jawab?",
    "opsi": {
     "A": "Mengirimkan email itu agar tidak terlambat",
@@ -145,18 +211,39 @@
     "C": "Membiarkan akun terbuka sampai pemiliknya datang besok",
     "D": "Memberi tahu pemilik atau guru dan mengamankan akun tanpa mengubah isinya"
    },
-   "kunci": "D"
+   "kunci": "D",
+   "situasi": [
+    "Di laboratorium komputer, Fajar menemukan akun email siswa lain masih terbuka. Pemiliknya sudah pulang."
+   ],
+   "layar": {
+    "jenis": "app",
+    "app": "Email",
+    "judul": "Draf · belum terkirim",
+    "baris": [
+     [
+      "Akun",
+      "putra.8c@sekolah.sch.id"
+     ],
+     [
+      "Kepada",
+      "Bu Wati (guru IPS)"
+     ],
+     [
+      "Judul",
+      "Tugas dikumpulkan hari ini"
+     ],
+     [
+      "Lampiran",
+      "tugas-ips-putra.pdf"
+     ]
+    ]
+   }
   },
   {
    "no": 7,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Tim Futsal",
    "tokoh": "Yoga",
-   "cerita": [
-    "Setelah tim kalah, Yoga mengejek dirinya sendiri di grup.",
-    "Teman-teman menambahkan ejekan dan Yoga membalas \"haha iya\"."
-   ],
    "tanya": "Apa yang sebaiknya kamu lakukan?",
    "opsi": {
     "A": "Mengalihkan ejekan, lalu menanyakan keadaan Yoga secara pribadi",
@@ -164,18 +251,39 @@
     "C": "Menunggu sampai Yoga mengaku tersinggung",
     "D": "Menegur seorang pengejek dengan kasar"
    },
-   "kunci": "A"
+   "kunci": "A",
+   "situasi": [
+    "Setelah tim kalah, Yoga mengejek dirinya sendiri di grup. Teman-teman lalu ikut menambahkan ejekan."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Grup Tim Futsal",
+    "sub": "10 anggota",
+    "pesan": [
+     {
+      "dari": "Yoga",
+      "teks": "Kalah gara-gara aku. Kiper paling payah sedunia 🤡"
+     },
+     {
+      "dari": "Dito",
+      "teks": "Emang wkwk, bolong terus"
+     },
+     {
+      "dari": "Feri",
+      "teks": "Itu kiper apa gawang kosong 😂"
+     },
+     {
+      "dari": "Yoga",
+      "teks": "haha iya"
+     }
+    ]
+   }
   },
   {
    "no": 8,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Kelas",
    "tokoh": "Putri",
-   "cerita": [
-    "Putri membagikan gambarnya dengan tulisan \"boleh dipakai teman-teman\".",
-    "Seorang teman ingin mencetaknya pada gantungan kunci untuk dijual."
-   ],
    "tanya": "Bagaimana seharusnya sikap teman itu?",
    "opsi": {
     "A": "Langsung mencetak karena sudah ada izin",
@@ -183,18 +291,33 @@
     "C": "Mencetak asalkan nama Putri dicantumkan",
     "D": "Mencetak lalu memberi Putri satu gantungan"
    },
-   "kunci": "B"
+   "kunci": "B",
+   "situasi": [
+    "Putri membagikan gambar buatannya di grup kelas."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Grup Kelas",
+    "sub": "32 anggota",
+    "pesan": [
+     {
+      "dari": "Putri",
+      "teks": "Gambar baruku! Boleh dipakai teman-teman ya 😊",
+      "media": "foto",
+      "ket": "Gambar kucing buatan Putri"
+     },
+     {
+      "dari": "Bagas",
+      "teks": "Keren! Mau aku cetak jadi gantungan kunci terus aku jual ah"
+     }
+    ]
+   }
   },
   {
    "no": 9,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Pustaka Musik",
    "tokoh": "Andi",
-   "cerita": [
-    "Andi menemukan musik berlabel \"gratis untuk pemakaian pribadi, cantumkan pembuat\".",
-    "Ia ingin memakainya dalam video promosi jualan."
-   ],
    "tanya": "Keputusan manakah yang tepat?",
    "opsi": {
     "A": "Memakainya karena berlabel gratis",
@@ -202,18 +325,35 @@
     "C": "Meminta izin atau mencari musik yang membolehkan promosi",
     "D": "Memakai potongan pendek saja"
    },
-   "kunci": "C"
+   "kunci": "C",
+   "situasi": [
+    "Andi ingin memakai musik ini dalam video promosi jualannya."
+   ],
+   "layar": {
+    "jenis": "app",
+    "app": "Pustaka Musik",
+    "judul": "Ceria Pagi.mp3",
+    "baris": [
+     [
+      "Pembuat",
+      "Lintang Nada"
+     ],
+     [
+      "Durasi",
+      "2:45"
+     ],
+     [
+      "Lisensi",
+      "Gratis untuk pemakaian pribadi, cantumkan pembuat"
+     ]
+    ]
+   }
   },
   {
    "no": 10,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Teman Game",
    "tokoh": "Rani",
-   "cerita": [
-    "Teman game Rani meminta foto untuk membuktikan Rani bukan penipu.",
-    "Ia lebih dulu mengirim foto remaja yang katanya dirinya."
-   ],
    "tanya": "Apa yang sebaiknya Rani lakukan?",
    "opsi": {
     "A": "Mengirim foto lama",
@@ -221,18 +361,33 @@
     "C": "Mengirim foto dengan filter",
     "D": "Menolak dan bercerita kepada orang tua"
    },
-   "kunci": "D"
+   "kunci": "D",
+   "situasi": [
+    "Rani mengenal teman ini dari gim daring dan belum pernah bertemu langsung."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Kiko_77",
+    "sub": "teman game",
+    "pesan": [
+     {
+      "dari": "Kiko_77",
+      "teks": "Ran, kirim fotomu dong. Biar aku yakin kamu bukan penipu"
+     },
+     {
+      "dari": "Kiko_77",
+      "teks": "Nih aku duluan 😊",
+      "media": "foto",
+      "ket": "Foto remaja yang katanya Kiko"
+     }
+    ]
+   }
   },
   {
    "no": 11,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Catatan Presentasi",
    "tokoh": "Eko",
-   "cerita": [
-    "Jawaban AI sama dengan sebuah blog tanpa sumber, tetapi berbeda dengan buku paket.",
-    "Eko harus presentasi besok."
-   ],
    "tanya": "Cara terbaik memastikan informasinya adalah ...",
    "opsi": {
     "A": "Memeriksa sumber tepercaya dan berkonsultasi dengan guru",
@@ -240,17 +395,39 @@
     "C": "Memilih buku tanpa memeriksa lagi",
     "D": "Menghapus bagian itu tanpa memberi tahu kelompok"
    },
-   "kunci": "A"
+   "kunci": "A",
+   "situasi": [
+    "Eko harus presentasi besok. Jawaban AI sama dengan sebuah blog tanpa sumber, tetapi berbeda dengan buku paket."
+   ],
+   "layar": {
+    "jenis": "app",
+    "app": "Catatan Presentasi",
+    "judul": "Titik didih air di puncak gunung",
+    "baris": [
+     [
+      "Jawaban AI",
+      "lebih dari 100 °C"
+     ],
+     [
+      "Blog (tanpa sumber)",
+      "lebih dari 100 °C"
+     ],
+     [
+      "Buku paket",
+      "kurang dari 100 °C"
+     ],
+     [
+      "Presentasi",
+      "besok, pukul 07.30"
+     ]
+    ]
+   }
   },
   {
    "no": 12,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Asisten AI",
    "tokoh": "Tia",
-   "cerita": [
-    "Tia ingin AI menganalisis nilai ulangannya dan memberi saran belajar."
-   ],
    "tanya": "Cara manakah yang paling aman?",
    "opsi": {
     "A": "Mengunggah foto rapor dengan sebagian nilai ditutup",
@@ -258,17 +435,26 @@
     "C": "Mengunggah rapor lalu meminta AI melupakannya",
     "D": "Memakai akun teman"
    },
-   "kunci": "B"
+   "kunci": "B",
+   "situasi": [
+    "Tia ingin AI menganalisis nilai ulangannya dan memberi saran belajar. Ia belum mengirim apa pun."
+   ],
+   "layar": {
+    "jenis": "ai",
+    "pesan": [
+     {
+      "dari": "AI",
+      "teks": "Halo! Ada yang bisa kubantu hari ini?"
+     }
+    ],
+    "draf": "Tolong analisis nilai ulanganku dan beri saran belajar. Ini datanya:"
+   }
   },
   {
    "no": 13,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Panitia Perpisahan",
    "tokoh": "Galih",
-   "cerita": [
-    "Untuk acara perpisahan, Galih ingin membuat suara tiruan gurunya dengan AI berisi pesan penyemangat."
-   ],
    "tanya": "Apa yang harus Galih lakukan terlebih dahulu?",
    "opsi": {
     "A": "Memastikan pesannya positif, lalu membuatnya",
@@ -276,17 +462,31 @@
     "C": "Meminta izin guru dan menjelaskan bahwa suaranya akan ditiru",
     "D": "Memastikan hasilnya tidak diunggah"
    },
-   "kunci": "C"
+   "kunci": "C",
+   "situasi": [
+    "Galih menjadi panitia acara perpisahan sekolah."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Panitia Perpisahan",
+    "sub": "8 anggota",
+    "pesan": [
+     {
+      "dari": "Galih",
+      "teks": "Ide: kita bikin suara tiruan Bu Ratna pakai AI, isinya pesan penyemangat buat angkatan kita 🎤"
+     },
+     {
+      "dari": "Sinta",
+      "teks": "Wah seru! Pasti pada kaget"
+     }
+    ]
+   }
   },
   {
    "no": 14,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Komentar baru",
    "tokoh": "Dewi",
-   "cerita": [
-    "Sebuah komentar kasar di video Dewi menunjukkan kesalahan takaran yang memang ada."
-   ],
    "tanya": "Bagaimana Dewi sebaiknya menanggapinya?",
    "opsi": {
     "A": "Menghapus komentar dan membiarkan takarannya",
@@ -294,17 +494,27 @@
     "C": "Mengoreksi sambil mempermalukan pengomentar",
     "D": "Meminta teman membela videonya"
    },
-   "kunci": "B"
+   "kunci": "B",
+   "situasi": [
+    "Dewi memeriksa ulang resepnya. Takaran gula di videonya memang salah tulis."
+   ],
+   "layar": {
+    "jenis": "notif",
+    "notif": [
+     {
+      "app": "Komentar baru",
+      "dari": "@rasa_jujur di \"Bolu Kukus Anti Gagal\"",
+      "waktu": "19.20",
+      "teks": "Resepnya ngawur! Gula 2 kg?? Harusnya 200 gram. Bikin malu aja 😡"
+     }
+    ]
+   }
   },
   {
    "no": 15,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Tugas Kelompok",
    "tokoh": "Hafiz",
-   "cerita": [
-    "Satu jam sebelum tenggat, Hafiz tahu Sari menyalin satu paragraf dari internet ke tugas kelompok."
-   ],
    "tanya": "Apa yang sebaiknya Hafiz lakukan?",
    "opsi": {
     "A": "Mengganti beberapa kata agar tak terlihat disalin",
@@ -312,18 +522,31 @@
     "C": "Menghapus nama Sari",
     "D": "Memberi tahu kelompok dan membantu menulis ulang beserta sumbernya"
    },
-   "kunci": "D"
+   "kunci": "D",
+   "situasi": [
+    "Satu jam sebelum tenggat, Hafiz tahu Sari menyalin satu paragraf dari internet ke tugas kelompok."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Grup Tugas Kelompok",
+    "sub": "tenggat pukul 14.00",
+    "pesan": [
+     {
+      "dari": "Sari",
+      "teks": "Paragraf 3 udah aku isi ya. Ambil dari internet biar cepat 👍"
+     },
+     {
+      "dari": "Lutfi",
+      "teks": "Sip, tinggal kumpulin"
+     }
+    ]
+   }
   },
   {
    "no": 16,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Grup Info Pelajaran",
    "tokoh": "Nino",
-   "cerita": [
-    "Grup kelas dibuat khusus untuk info pelajaran.",
-    "Nino ingin mempromosikan dagangan ibunya yang sedang sepi."
-   ],
    "tanya": "Langkah apa yang paling tepat?",
    "opsi": {
     "A": "Meminta izin pengelola grup lebih dulu",
@@ -331,18 +554,31 @@
     "C": "Mengirim malam hari saat grup sepi",
     "D": "Mengirim pesan pribadi berulang ke semua anggota"
    },
-   "kunci": "A"
+   "kunci": "A",
+   "situasi": [
+    "Nino ingin mempromosikan dagangan ibunya yang sedang sepi di grup ini."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "Grup Info Pelajaran 8A",
+    "sub": "33 anggota",
+    "pesan": [
+     {
+      "dari": "sistem",
+      "teks": "Grup ini khusus untuk info pelajaran."
+     },
+     {
+      "dari": "Pak Hadi",
+      "teks": "PR IPA dikumpulkan hari Kamis ya."
+     }
+    ]
+   }
   },
   {
    "no": 17,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Unggah status",
    "tokoh": "Vina",
-   "cerita": [
-    "Vina ingin mengunggah kartu pelajarnya.",
-    "Nomor induk sudah ditutup, tetapi nama, foto, sekolah, dan kode QR terlihat."
-   ],
    "tanya": "Penilaian manakah yang benar?",
    "opsi": {
     "A": "Aman karena nomor induk tertutup",
@@ -350,17 +586,43 @@
     "C": "Sebaiknya tidak diunggah, atau tutup semua data pengenal dan QR",
     "D": "Aman jika komentar dimatikan"
    },
-   "kunci": "C"
+   "kunci": "C",
+   "situasi": [
+    "Vina ingin mengunggah kartu pelajarnya ke status. Nomor induk sudah ia tutup."
+   ],
+   "layar": {
+    "jenis": "app",
+    "app": "Unggah status",
+    "judul": "Pratinjau: foto kartu pelajar",
+    "baris": [
+     [
+      "Nama",
+      "VINA AULIA (terlihat)"
+     ],
+     [
+      "Foto wajah",
+      "terlihat"
+     ],
+     [
+      "Sekolah",
+      "SMP Harapan Bangsa (terlihat)"
+     ],
+     [
+      "Nomor induk",
+      "████████ (ditutup)"
+     ],
+     [
+      "Kode QR",
+      "terlihat"
+     ]
+    ]
+   }
   },
   {
    "no": 18,
    "tipe": "pg",
-   "gaya": "chat",
    "app": "Nomor baru",
    "tokoh": "Bima",
-   "cerita": [
-    "Nomor baru mengaku Bima dan mengirim pesan suara yang sangat mirip suaranya untuk meminjam uang segera."
-   ],
    "tanya": "Apa yang harus dilakukan?",
    "opsi": {
     "A": "Percaya karena suaranya cocok",
@@ -368,17 +630,37 @@
     "C": "Meminta pesan suara kedua",
     "D": "Mengirim sebagian uang"
    },
-   "kunci": "B"
+   "kunci": "B",
+   "situasi": [
+    "Sebuah nomor baru mengaku sebagai Bima. Pesan suaranya terdengar sangat mirip suara Bima."
+   ],
+   "layar": {
+    "jenis": "chat",
+    "judul": "+62 813-0000-4217",
+    "sub": "nomor tidak dikenal",
+    "pesan": [
+     {
+      "dari": "+62 813…",
+      "teks": "Ini aku Bima. HP-ku hilang, pakai nomor ini dulu"
+     },
+     {
+      "dari": "+62 813…",
+      "teks": "",
+      "media": "suara",
+      "ket": "Pesan suara 0:12"
+     },
+     {
+      "dari": "+62 813…",
+      "teks": "Tolong pinjami 300 ribu sekarang ya, darurat banget 🙏"
+     }
+    ]
+   }
   },
   {
    "no": 19,
    "tipe": "pg",
-   "gaya": "notif",
    "app": "Pengingat",
    "tokoh": "Reza",
-   "cerita": [
-    "Reza membuat batas bermain gim pukul 21.00, tetapi sudah tiga kali melanggarnya."
-   ],
    "tanya": "Perubahan apa yang paling membantu?",
    "opsi": {
     "A": "Menghapus aturan karena gagal",
@@ -386,7 +668,27 @@
     "C": "Berjanji lebih keras tanpa mengubah kebiasaan",
     "D": "Memasang pengingat, menaruh HP di luar kamar, dan meminta dukungan keluarga"
    },
-   "kunci": "D"
+   "kunci": "D",
+   "situasi": [
+    "Reza membuat batas bermain gim pukul 21.00, tetapi minggu ini sudah tiga kali melanggarnya."
+   ],
+   "layar": {
+    "jenis": "notif",
+    "notif": [
+     {
+      "app": "Pengingat",
+      "dari": "Batas main gim",
+      "waktu": "21.00",
+      "teks": "Waktunya berhenti main gim 🎮"
+     },
+     {
+      "app": "Catatan",
+      "dari": "Minggu ini",
+      "waktu": "",
+      "teks": "Batas dilanggar 3 kali"
+     }
+    ]
+   }
   },
   {
    "no": 20,
@@ -560,6 +862,13 @@
      "B6": 42000,
      "B7": 2
     }
+   ],
+   "langkah": [
+    "Pikirkan dulu: kekurangan = target − total iuran. Lalu kekurangan dibagi rata ke siswa tambahan.",
+    "Total iuran adalah jumlah B2 sampai B5, ditulis SUM(B2:B5).",
+    "Kekurangan ditulis B6 − SUM(B2:B5). Bagi hasilnya dengan banyak siswa tambahan di B7.",
+    "Ketuk sel kuning B8, lalu tekan berurutan: =  (  B6  -  SUM  B2  :  B5  )  )  /  B7. Ketuk nama sel di tabel untuk memasukkannya.",
+    "Rumusnya harus terbaca =(B6-SUM(B2:B5))/B7. Tekan Selesai. Hasilnya muncul di B8."
    ]
   },
   {
@@ -620,6 +929,13 @@
      "C3": 6,
      "B4": 30000
     }
+   ],
+   "langkah": [
+    "Total tiap barang = harga × jumlah.",
+    "Ketuk D2, lalu tekan: =  B2  *  C2. Tekan Selesai. D2 berisi total roti.",
+    "Ketuk D3, lalu tekan: =  B3  *  C3. Tekan Selesai. D3 berisi total susu.",
+    "Kembalian = uang dibayar − (total roti + total susu).",
+    "Ketuk B5, lalu tekan: =  B4  -  (  D2  +  D3  ). Rumusnya =B4-(D2+D3). Tekan Selesai."
    ]
   },
   {
@@ -680,6 +996,13 @@
      "B3": 50,
      "B4": 65
     }
+   ],
+   "langkah": [
+    "Ketuk B7, lalu tekan: =  AVERAGE  B2  :  B5  ). Rumusnya =AVERAGE(B2:B5). Tekan Selesai.",
+    "Agar rata-rata 4 nilai tepat 80, jumlah keempat nilai harus 4 × 80 = 320.",
+    "Tiga nilai yang ada berjumlah 75 + 85 + 70. Nilai keempat = 320 dikurangi jumlah itu.",
+    "Ketuk B5 dan ketik angka hasil hitunganmu (cukup angka, tanpa =). Tekan Selesai.",
+    "Periksa B7. Jika sudah tepat 80, jawabanmu benar. Jika belum, ubah angka di B5."
    ]
   },
   {
@@ -755,6 +1078,13 @@
      "C4": 1000,
      "D4": 20
     }
+   ],
+   "langkah": [
+    "Untung tiap produk = (harga jual − modal) × terjual.",
+    "Ketuk E2, lalu tekan: =  (  C2  -  B2  )  *  D2. Tekan Selesai.",
+    "Lakukan hal yang sama untuk E3 dengan baris 3, dan E4 dengan baris 4.",
+    "Selisih = untung terbesar − untung terkecil, yaitu MAX(E2:E4) − MIN(E2:E4).",
+    "Ketuk B5, lalu tekan: =  MAX  E2  :  E4  )  -  MIN  E2  :  E4  ). Rumusnya =MAX(E2:E4)-MIN(E2:E4). Tekan Selesai."
    ]
   },
   {
@@ -811,6 +1141,13 @@
      "B5": 85,
      "B6": 60
     }
+   ],
+   "langkah": [
+    "Jumlah semua skor ditulis SUM(B2:B6). Skor tertinggi MAX(B2:B6), terendah MIN(B2:B6).",
+    "Buang yang tertinggi dan terendah: SUM(B2:B6) − MAX(B2:B6) − MIN(B2:B6).",
+    "Sisanya 3 skor, jadi hasilnya dibagi 3.",
+    "Ketuk B7, lalu tekan: =  (  SUM  B2 : B6  )  -  MAX  B2 : B6  )  -  MIN  B2 : B6  )  )  /  3.",
+    "Rumusnya harus terbaca =(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/3. Tekan Selesai."
    ]
   },
   {
@@ -818,11 +1155,18 @@
    "tipe": "roda",
    "judul": "Roda sandi",
    "cerita": [
-    "Pesan KBHB EBUB dibuat dengan memajukan tiap huruf 1 langkah."
+    "Pesan asli dibuat menjadi sandi dengan memajukan setiap huruf 1 langkah dalam abjad: A jadi B, B jadi C, sampai Z jadi A. Hasilnya: KBHB EBUB."
    ],
    "pesan": "KBHB EBUB",
    "tanya": "Apa pesan aslinya?",
-   "kunci": "JAGA DATA"
+   "kunci": "JAGA DATA",
+   "langkah": [
+    "Tekan Putar kanan 1 kali sampai tertulis Geser 1 (A sejajar B).",
+    "Lingkar DALAM = huruf sandi, lingkar LUAR = huruf asli.",
+    "Cari huruf sandi di lingkar dalam, lalu baca huruf luar yang sejajar dengannya. Contoh: K di dalam sejajar J di luar.",
+    "Lakukan untuk setiap huruf, lalu ketik pesan aslinya di kotak jawaban. Beri spasi di antara kata.",
+    "Tekan Simpan jawaban."
+   ]
   },
   {
    "no": 32,
@@ -830,12 +1174,19 @@
    "mode": "huruf",
    "judul": "HP keypad jadul",
    "cerita": [
-    "Pesan masuk: 5-2-4-2 / 2-55-88-66",
-    "(tanda - antarhuruf, / antarkata)"
+    "Di HP jadul, setiap tombol angka berisi beberapa huruf. Tombol ditekan berulang untuk memilih huruf: 2 = A, 22 = B, 222 = C.",
+    "Pesan masuk: 5-2-4-2 / 2-55-88-66 / 55-2-6-88. Tanda - memisahkan huruf, tanda / memisahkan kata."
    ],
-   "pesan": "5-2-4-2 / 2-55-88-66",
-   "tanya": "Kalimat apa yang tersimpan?",
-   "kunci": "JAGA AKUN"
+   "pesan": "5-2-4-2 / 2-55-88-66 / 55-2-6-88",
+   "tanya": "Kalimat apa yang tersimpan dalam pesan itu?",
+   "kunci": "JAGA AKUN KAMU",
+   "langkah": [
+    "Baca kode satu per satu. Contoh: 5 berarti tombol 5 ditekan 1 kali, yaitu J.",
+    "Di keypad bawah, tekan tombol yang sama sebanyak angka itu. Huruf di layar berganti setiap kali ditekan.",
+    "Setelah satu huruf selesai, tekan → Huruf berikut. Ini wajib jika huruf berikutnya memakai tombol yang sama (misalnya 2 lalu 2).",
+    "Di antara kata, tekan 0 Spasi.",
+    "Jika salah, tekan Hapus. Setelah selesai, tekan Simpan jawaban."
+   ]
   },
   {
    "no": 33,
@@ -843,33 +1194,51 @@
    "mode": "angka",
    "judul": "HP keypad mode angka",
    "cerita": [
-    "Balas pesan dengan kata SIAP dalam bentuk kode keypad."
+    "Balas pesan temanmu dengan kalimat OKE SIAP dalam bentuk kode keypad HP jadul."
    ],
-   "pesan": "SIAP",
-   "tanya": "Bagaimana kodenya?",
-   "kunci": "7777-444-2-7"
+   "pesan": "OKE SIAP",
+   "tanya": "Bagaimana kode keypad untuk OKE SIAP?",
+   "kunci": "666-55-33/7777-444-2-7",
+   "langkah": [
+    "Cari tombol yang memuat huruf yang kamu perlukan (lihat huruf kecil di bawah angka).",
+    "Tekan angka tombol itu sebanyak urutan hurufnya: huruf ke-1 cukup 1 kali, huruf ke-2 ditekan 2 kali, dan seterusnya.",
+    "Tekan - (Antarhuruf) di antara huruf, dan / (Antarkata) di antara kata.",
+    "Contoh: kata AB ditulis 2-22, dan kata AB CD ditulis 2-22/222-3.",
+    "Jika salah, tekan Hapus. Setelah selesai, tekan Simpan jawaban."
+   ]
   },
   {
    "no": 34,
    "tipe": "roda",
    "judul": "Roda sandi",
    "cerita": [
-    "Pesan IDNWD dibuat dengan menggeser semua huruf sama jauh.",
-    "Huruf pertama aslinya F."
+    "Pesan IDNWD dibuat dengan menggeser semua huruf sama jauh. Kamu tahu huruf pertama aslinya adalah F."
    ],
    "pesan": "IDNWD",
    "tanya": "Apa kata aslinya?",
-   "kunci": "FAKTA"
+   "kunci": "FAKTA",
+   "langkah": [
+    "Huruf sandi pertama adalah I, dan aslinya F.",
+    "Putar roda sampai huruf F di lingkar LUAR sejajar dengan huruf I di lingkar DALAM. Pergeseran ini berlaku untuk semua huruf.",
+    "Untuk tiap huruf sandi, cari di lingkar dalam lalu baca huruf luar yang sejajar.",
+    "Ketik kata aslinya di kotak jawaban, lalu tekan Simpan jawaban."
+   ]
   },
   {
    "no": 35,
    "tipe": "cermin",
    "judul": "Sandi cermin",
    "cerita": [
-    "Setiap huruf diganti dengan pasangannya: A-Z di baris atas, Z-A di baris bawah."
+    "Pada sandi cermin, setiap huruf ditukar dengan pasangannya dari ujung abjad yang berlawanan: A ↔ Z, B ↔ Y, C ↔ X, dan seterusnya."
    ],
    "tanya": "Apa sandi dari kata AMAN?",
-   "kunci": "ZNZM"
+   "kunci": "ZNZM",
+   "langkah": [
+    "Pada papan di bawah, tiap kotak berisi satu pasangan: huruf atas dan huruf pasangannya di bawah.",
+    "Ambil huruf pertama kata AMAN, yaitu A. Cari A di baris atas, lalu ketuk huruf pasangannya tepat di bawahnya.",
+    "Ulangi untuk M, A, dan N secara berurutan.",
+    "Jika salah ketuk, tekan Hapus. Setelah selesai, tekan Simpan jawaban."
+   ]
   },
   {
    "no": 36,
@@ -1037,7 +1406,7 @@
    "cerita": [
     "Timeline 0-20 detik: narasi \"potong buah\" detik 0-12, narasi \"tambahkan 2 sendok gula\" detik 12-16.",
     "Teks \"Tambahkan 2 sendok gula\" berdurasi 4 detik, awalnya mulai detik 4.",
-    "Narasi 100%, musik 100%."
+    "Volume awal: narasi 60%, musik 80%. Musiknya menenggelamkan suara narasi."
    ],
    "tanya": "Bagaimana mengatur teks dan suara agar penjelasan mudah diikuti?",
    "panjang": 20,
@@ -1064,7 +1433,19 @@
      10,
      30
     ],
-    "narasi": 100
+    "narasi": [
+     80,
+     100
+    ]
+   },
+   "langkah": [
+    "Geser teks dengan tombol ← 1 dtk dan 1 dtk → agar muncul tepat saat narasinya dibacakan.",
+    "Atur volume dengan tombol − dan +. Narasi harus terdengar jelas, musik cukup pelan sebagai latar.",
+    "Tekan Pratinjau tanpa suara untuk mengecek urutan teks dan narasi."
+   ],
+   "awal": {
+    "musik": 80,
+    "narasi": 60
    }
   }
  ]

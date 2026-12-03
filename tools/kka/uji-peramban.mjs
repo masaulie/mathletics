@@ -106,11 +106,13 @@ cek((await p.textContent('.hp-tulis')).trim() === '', 'keypad: huruf berikutnya 
 await hk(1); await hk(1); await hk(1);                              // 2 tiga kali -> C
 cek((await p.textContent('.hp-tulis')).trim() === 'C', 'keypad: tekan berulang mengganti huruf (2-2-2 = C)');
 await hk(11);
-for (const i of [4, 1, 3, 1, 10, 1, 4, 4, 7, 7, 5, 5]) await hk(i); // 5-2-4-2 / 2-55-88-66
-cek((await p.textContent('.hp-tulis')).replace(/ /g, ' ').trim() === 'JAGA AKUN', 'butir 32: keypad menghasilkan JAGA AKUN');
+for (const i of [4, 1, 3, 1, 10, 1, 4, 4, 7, 7, 5, 5, 10, 4, 4, 1, 5, 7, 7]) await hk(i); // 5-2-4-2 / 2-55-88-66 / 55-2-6-88
+cek((await p.textContent('.hp-tulis')).replace(/ /g, ' ').trim() === 'JAGA AKUN KAMU', 'butir 32: keypad menghasilkan JAGA AKUN KAMU');
+await p.locator('.simpan-jawab').click(); await p.waitForTimeout(300);
+cek((await p.textContent('.simpan-jawab')).includes('tersimpan'), 'tombol Simpan jawaban di butir isian');
 await ke(p, 33);
-for (const i of [6, 6, 6, 6, 9, 3, 3, 3, 9, 1, 9, 6]) await hk(i); // 7777-444-2-7
-cek((await p.textContent('.hp-tulis')).trim() === '7777-444-2-7', 'butir 33: kode 7777-444-2-7');
+for (const i of [5, 5, 5, 9, 4, 4, 9, 2, 2, 12, 6, 6, 6, 6, 9, 3, 3, 3, 9, 1, 9, 6]) await hk(i); // 666-55-33/7777-444-2-7
+cek((await p.textContent('.hp-tulis')).trim() === '666-55-33/7777-444-2-7', 'butir 33: kode 666-55-33/7777-444-2-7');
 await ke(p, 34); await p.fill('.isian-jawab input', 'FAKTA');
 await ke(p, 35);
 for (const h of ['Z', 'N', 'Z', 'M']) await p.locator(`.cm[aria-label="Huruf ${h}"]`).first().click();
@@ -135,8 +137,10 @@ for (const [bag, v] of [['Pembuka', 5], ['Bahan', 10], ['Langkah', 35], ['Penutu
 cek((await p.textContent('.dh-angka b')) === '60', 'butir 39: penghitung durasi 60');
 await ke(p, 40);
 for (let i = 0; i < 8; i++) await p.locator('.au-tombol .btn', { hasText: '1 dtk →' }).click();
-for (let i = 0; i < 8; i++) await p.locator('[aria-label="Volume musik turun 10%"]').click();
-cek((await p.textContent('.au-kendali')).includes('detik 12') && (await p.textContent('.au-kendali')).includes('musik 20%'), 'butir 40: teks detik 12, musik 20%');
+cek((await p.textContent('.au-kendali')).includes('musik 80%') && (await p.textContent('.au-kendali')).includes('narasi 60%'), 'butir 40: volume awal musik 80%, narasi 60%');
+for (let i = 0; i < 6; i++) await p.locator('[aria-label="Volume musik turun 10%"]').click();
+for (let i = 0; i < 3; i++) await p.locator('[aria-label="Volume narasi naik 10%"]').click();
+cek((await p.textContent('.au-kendali')).includes('detik 12') && (await p.textContent('.au-kendali')).includes('musik 20%') && (await p.textContent('.au-kendali')).includes('narasi 90%'), 'butir 40: teks detik 12, musik 20%, narasi 90%');
 cek(await p.textContent('#nIsi') === '40', 'semua 40 butir bertanda sudah dijawab');
 
 /* reset butir */

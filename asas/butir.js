@@ -13,7 +13,19 @@
     b.addEventListener('click', fn); return b;
   }
   function tanya(t) { return '<p class="tanya">' + esc(t) + '</p>'; }
-  function ceritaBlok(s) { return s.cerita ? '<div class="cerita-lab">' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : ''; }
+  function ceritaBlok(s) { return (s.cerita ? '<div class="cerita-lab">' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : '') + langkahBlok(s); }
+  /** Petunjuk langkah demi langkah (lab sandi dan spreadsheet). */
+  function langkahBlok(s, judul) { return s.langkah ? '<div class="langkah"><b>' + ic('lampu') + (judul || 'Cara mengerjakan') + '</b><ol>' + s.langkah.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : ''; }
+  /** Tombol Simpan jawaban untuk butir isian: menyimpan ke server sekarang dan menutup papan ketik HP. */
+  function tombolSimpan(c) {
+    var b = tombol('btn simpan-jawab', ic('simpan') + '<span>Simpan jawaban</span>', function () {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (!c.jawab()) { c.roti('Jawaban masih kosong.'); return; }
+      c.simpan(); b.classList.add('ok'); b.querySelector('span').textContent = 'Jawaban tersimpan'; c.getar(15);
+    });
+    b.segar = function () { b.classList.remove('ok'); b.querySelector('span').textContent = 'Simpan jawaban'; };
+    return b;
+  }
   /** Pilihan bersegmen: [[nilai, label], ...] */
   function segmen(pilihan, aktif, fn, cls) {
     var w = el('div', 'segmen' + (cls ? ' ' + cls : ''));
@@ -27,9 +39,40 @@
   /* =====================================================================
      A. Pilihan ganda: kartu cerita chat/notifikasi (1-19) dan layar AI tiruan (20-25)
      ===================================================================== */
+  /** Layar tiruan untuk butir 1-19: chat, notifikasi, asisten AI, atau kartu aplikasi. */
+  function situasiBlok(s) { return '<div class="situasi"><small>Situasi</small>' + s.situasi.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'; }
+  function gelembung(p, grup, i) {
+    if (p.dari === 'sistem') return '<div class="chat-sistem">' + esc(p.teks) + '</div>';
+    var aku = p.dari === 'aku', isi = '';
+    if (p.media === 'foto') isi += '<div class="chat-foto"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 3 3 3-3 5 5"/></svg></span><small>' + esc(p.ket || 'Foto') + '</small></div>';
+    if (p.media === 'suara') isi += '<div class="chat-suara"><span class="cs-main">' + ic('main') + '</span><span class="cs-gel">' + new Array(15).join('<i></i>') + '</span><small>' + esc(p.ket || '') + '</small></div>';
+    if (p.teks) isi += '<span>' + esc(p.teks) + '</span>';
+    return '<div class="gelembung' + (aku ? ' aku' : '') + '" style="--n:' + i + '">' + (grup && !aku ? '<b class="g-nama">' + esc(p.dari) + '</b>' : '') + isi + '</div>';
+  }
+  function layarTiruan(L) {
+    if (L.jenis === 'chat') {
+      var grup = /anggota|tenggat/.test(L.sub || ''), awal = L.judul.charAt(0) === '+' ? ic('suara') : esc(L.judul.charAt(0));
+      return '<div class="layar-chat"><div class="chat-kep"><span class="ava">' + awal + '</span><span><b>' + esc(L.judul) + '</b><small>' + esc(L.sub || '') + '</small></span></div>' +
+        '<div class="chat-isi">' + L.pesan.map(function (p, i) { return gelembung(p, grup, i); }).join('') + '</div></div>';
+    }
+    if (L.jenis === 'notif') {
+      return '<div class="layar-notif"><div class="notif-atas"><span>Layar kunci</span><span>' + ic('lonceng') + '</span></div>' + L.notif.map(function (n) {
+        return '<div class="notif"><span class="notif-ikon">' + ic('lonceng') + '</span><div class="notif-isi"><div class="notif-kep"><b>' + esc(n.app) + '</b><small>' + esc(n.waktu || 'baru saja') + '</small></div>' +
+          '<b class="notif-judul">' + esc(n.dari) + '</b><p>' + esc(n.teks) + '</p></div></div>';
+      }).join('') + '</div>';
+    }
+    if (L.jenis === 'ai') {
+      return '<div class="layar-ai"><div class="ai-kep"><span class="ai-logo">' + ic('bintang') + '</span><span><b>Asisten AI</b><small>Layar tiruan untuk ujian</small></span></div><div class="ai-isi">' +
+        L.pesan.map(function (p) { return p.dari === 'aku' ? '<div class="ai-aku"><p>' + esc(p.teks) + '</p></div>' : '<div class="ai-balas"><span class="ai-logo kecil">' + ic('bintang') + '</span><p>' + esc(p.teks) + '</p></div>'; }).join('') +
+        '</div><div class="ai-komposer"><span class="ai-draf' + (L.draf ? ' isi' : '') + '">' + esc(L.draf || 'Tulis pesan...') + '</span><span class="ai-kirim">' + ic('kirim') + '</span></div></div>';
+    }
+    return '<div class="layar-app"><div class="app-kep"><span class="app-ikon">' + ic(/email/i.test(L.app) ? 'kirim' : /musik/i.test(L.app) ? 'musik' : /status/i.test(L.app) ? 'awan' : 'teks') + '</span><span><b>' + esc(L.app) + '</b><small>' + esc(L.judul) + '</small></span></div>' +
+      '<dl>' + L.baris.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + esc(b[1]) + '</dd></div>'; }).join('') + '</dl></div>';
+  }
   function pg(s, w, c) {
-    var inisial = esc(s.tokoh.charAt(0));
-    if (s.gaya === 'ai') {
+    if (s.layar) {
+      w.innerHTML = situasiBlok(s) + layarTiruan(s.layar) + tanya(s.tanya);
+    } else if (s.gaya === 'ai') {
       w.innerHTML = '<div class="layar-ai"><div class="ai-kep"><span class="ai-logo">' + ic('bintang') + '</span><span><b>' + esc(s.app) + '</b><small>Layar tiruan untuk ujian</small></span></div>' +
         '<div class="ai-isi"><div class="ai-situasi"><small>Situasi ' + esc(s.tokoh) + '</small>' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' +
         '<div class="ai-balas"><span class="ai-logo kecil">' + ic('bintang') + '</span><p>Halo! Tulis permintaanmu, aku bantu sebisanya.</p></div></div>' +
@@ -39,7 +82,7 @@
         '<div class="notif"><span class="notif-ikon">' + ic('lonceng') + '</span><div class="notif-isi"><div class="notif-kep"><b>' + esc(s.app) + '</b><small>baru saja</small></div>' +
         '<b class="notif-judul">' + esc(s.tokoh) + '</b>' + s.cerita.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div></div></div>' + tanya(s.tanya);
     } else {
-      w.innerHTML = '<div class="layar-chat"><div class="chat-kep"><span class="ava">' + inisial + '</span><span><b>' + esc(s.app) + '</b><small>Cerita ' + esc(s.tokoh) + '</small></span></div>' +
+      w.innerHTML = '<div class="layar-chat"><div class="chat-kep"><span class="ava">' + esc(s.tokoh.charAt(0)) + '</span><span><b>' + esc(s.app) + '</b><small>Cerita ' + esc(s.tokoh) + '</small></span></div>' +
         '<div class="chat-isi">' + s.cerita.map(function (x, i) { return '<div class="gelembung" style="--n:' + i + '">' + esc(x) + '</div>'; }).join('') + '</div></div>' + tanya(s.tanya);
     }
     var ul = el('ul', 'opsi' + (s.gaya === 'ai' ? ' prompt' : ''));
@@ -65,7 +108,7 @@
     var ui = c.ui(), kol = s.kolom, bar = s.baris, isian = {}, angka = {};
     s.isian.forEach(function (a) { isian[a] = true; });
     (s.angka || []).forEach(function (a) { angka[a] = true; });
-    w.innerHTML = '<p class="judul-lab">' + esc(s.judul) + '</p>' + tanya(s.tanya) + '<div class="panduan">' + ic('lampu') + '<span><b>Panduan:</b> ' + esc(s.panduan) + '</span></div>' +
+    w.innerHTML = '<p class="judul-lab">' + esc(s.judul) + '</p>' + tanya(s.tanya) + '<div class="panduan">' + ic('lampu') + '<span><b>Panduan:</b> ' + esc(s.panduan) + '</span></div>' + (s.langkah ? '<details class="langkah-wadah" open><summary>Panduan langkah demi langkah</summary>' + langkahBlok({ langkah: ['Cara mengetik rumus: ketuk sel kuning, lalu pakai tombol yang muncul di bawah. Ketuk sel lain di tabel untuk memasukkan alamatnya. Tekan Selesai bila sudah.'].concat(s.langkah) }, 'Ikuti langkah ini') + '</details>' : '') +
       '<div class="lembar-info"><span><i class="sw-data"></i>Data (terkunci)</span><span><i class="sw-isian"></i>Sel isian</span></div>';
     var wrap = el('div', 'lembar-wrap'), t = el('table', 'lembar'), sel = {};
     var cg = '<colgroup><col class="c-no"></colgroup>', k;
@@ -78,6 +121,7 @@
     t.innerHTML = h + '</tbody>';
     Array.prototype.forEach.call(t.querySelectorAll('td'), function (td) { sel[td.dataset.a] = td; });
     wrap.appendChild(t); w.appendChild(wrap);
+    var bSimpan = tombolSimpan(c); w.appendChild(bSimpan);
     var pesan = el('p', 'lembar-pesan'); pesan.setAttribute('role', 'status'); w.appendChild(pesan);
 
     // bar rumus + papan tombol
@@ -135,7 +179,7 @@
     function tulis() {
       var j = jawab(), v = inp.value.slice(0, 120);
       if (v.trim() === '') delete j[ui.sel]; else j[ui.sel] = v;
-      c.set(Object.keys(j).length ? j : null);
+      c.set(Object.keys(j).length ? j : null); bSimpan.segar();
       segarkan();
     }
     function fokus(pos) { try { inp.focus({ preventScroll: true }); if (pos !== undefined) inp.setSelectionRange(pos, pos); } catch (e) {} }
@@ -194,8 +238,11 @@
     inp.addEventListener('input', function () {
       var p = inp.selectionStart, u = inp.value.toLocaleUpperCase('id'); if (u !== inp.value) { inp.value = u; try { inp.setSelectionRange(p, p); } catch (e) {} }
       if (!c.set(inp.value.trim() === '' ? null : inp.value)) inp.value = c.jawab() || '';
+      bS.segar();
     });
-    w.appendChild(lab); w.appendChild(inp); return w;
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bS.click(); } });
+    var bS = tombolSimpan(c);
+    w.appendChild(lab); w.appendChild(inp); w.appendChild(bS); return w;
   }
   function roda(s, w, c) {
     var ui = c.ui(); if (typeof ui.putar !== 'number') ui.putar = 0;
@@ -234,9 +281,10 @@
       : '<small>Balas dengan kata</small><div class="hp-pesan">' + esc(s.pesan) + '</div><small>Kode keypad</small><div class="hp-tulis" aria-live="polite"></div>';
     hp.appendChild(layar);
     var pad = el('div', 'hp-pad'); hp.appendChild(pad); w.appendChild(hp);
+    var bS = tombolSimpan(c); w.appendChild(bS);
     var tulisEl = layar.querySelector('.hp-tulis');
     function teks() { return c.jawab() || ''; }
-    function simpan(v) { if (!c.set(v === '' ? null : v.slice(0, 40))) return false; gambarTulis(); return true; }
+    function simpan(v) { if (!c.set(v === '' ? null : v.slice(0, 40))) return false; bS.segar(); gambarTulis(); return true; }
     function gambarTulis() {
       var v = teks(), t = ui.tunda;
       if (huruf && t && v.length) tulisEl.innerHTML = esc(v.slice(0, -1)).replace(/ /g, '&nbsp;') + '<u>' + esc(v.slice(-1)) + '</u><i class="kursor"></i>';
@@ -282,8 +330,9 @@
     aksi.appendChild(tombol('btn lembut kecil', ic('hapus') + '<span>Hapus</span>', function () { simpan((c.jawab() || '').slice(0, -1)); }));
     aksi.appendChild(tombol('btn lembut kecil', '<span>Hapus semua</span>', function () { simpan(''); }));
     hasil.appendChild(aksi);
-    w.appendChild(hasil); w.appendChild(kisi);
-    function simpan(v) { if (c.set(v === '' ? null : v.slice(0, 20))) gambarIsi(); }
+    var bS = tombolSimpan(c);
+    w.appendChild(hasil); w.appendChild(kisi); w.appendChild(bS);
+    function simpan(v) { if (c.set(v === '' ? null : v.slice(0, 20))) { gambarIsi(); bS.segar(); } }
     function tambah(h) { simpan((c.jawab() || '') + h); c.getar(8); }
     function gambarIsi() { var v = c.jawab() || ''; isi.textContent = v || '...'; isi.classList.toggle('kosong', !v); }
     gambarIsi();
@@ -460,21 +509,24 @@
   function audio(s, w, c) {
     var main = null, P = s.panjang, D = s.teks.durasi;
     w.innerHTML = '<p class="judul-lab">' + esc(s.judul) + '</p>' + ceritaBlok(s) + tanya(s.tanya);
+    var AW = s.awal || { musik: 100, narasi: 100 };
     var layar = el('div', 'au-layar', '<div class="au-video"><span class="au-buah"></span><span class="au-teks"></span></div><div class="au-status"><span class="au-narasi"></span><span class="au-meter"><i class="m-narasi"></i><i class="m-musik"></i></span></div>');
-    var tl = el('div', 'au-tl'), kendali = el('div', 'au-kendali');
-    w.appendChild(layar); w.appendChild(tl); w.appendChild(kendali);
-    function nilai() { return c.jawab() || { teks: s.teks.mulai, musik: 100, narasi: 100 }; }
+    var tl = el('div', 'au-tl'), leg = el('ul', 'au-legenda'), kendali = el('div', 'au-kendali');
+    w.appendChild(layar); w.appendChild(tl); w.appendChild(leg); w.appendChild(kendali);
+    function nilai() { return c.jawab() || { teks: s.teks.mulai, musik: AW.musik, narasi: AW.narasi }; }
     function simpan(x) { if (c.set(x)) gambarA(); c.getar(6); }
     function pct(d) { return (d / P * 100) + '%'; }
     function gelombang(n, tinggi) { var h = ''; for (var i = 0; i < n; i++) h += '<i style="height:' + Math.max(6, tinggi * (.45 + .55 * Math.abs(Math.sin(i * 1.7 + n)))) + '%"></i>'; return h; }
     function gambarA() {
       var x = nilai(), skala = '';
-      for (var d = 0; d <= P; d += 2) skala += '<span style="left:' + pct(d) + '">' + d + '</span>';
+      for (var d = 0; d <= P; d += 4) skala += '<span style="left:' + pct(d) + '">' + d + '</span>';
       tl.innerHTML = '<div class="au-skala">' + skala + '</div>' +
-        '<div class="au-jalur"><span class="au-lab">' + ic('suara') + 'Narasi</span><div class="au-isi">' + s.narasi.map(function (n) { return '<div class="au-blok narasi" style="left:' + pct(n.a) + ';width:' + pct(n.b - n.a) + '"><div class="au-gel">' + gelombang(Math.round((n.b - n.a) * 2), x.narasi) + '</div><span>' + esc(n.t) + '</span></div>'; }).join('') + '</div></div>' +
-        '<div class="au-jalur"><span class="au-lab">' + ic('teks') + 'Teks</span><div class="au-isi"><div class="au-blok teks" style="left:' + pct(x.teks) + ';width:' + pct(D) + '"><span>' + esc(s.teks.t) + '</span></div></div></div>' +
+        '<div class="au-jalur"><span class="au-lab">' + ic('suara') + 'Narasi</span><div class="au-isi">' + s.narasi.map(function (n, i) { return '<div class="au-blok narasi" style="left:' + pct(n.a) + ';width:' + pct(n.b - n.a) + '"><div class="au-gel">' + gelombang(Math.round((n.b - n.a) * 2), x.narasi) + '</div><span>N' + (i + 1) + '</span></div>'; }).join('') + '</div></div>' +
+        '<div class="au-jalur"><span class="au-lab">' + ic('teks') + 'Teks</span><div class="au-isi"><div class="au-blok teks" style="left:' + pct(x.teks) + ';width:' + pct(D) + '"><span>T</span></div></div></div>' +
         '<div class="au-jalur"><span class="au-lab">' + ic('musik') + 'Musik</span><div class="au-isi"><div class="au-blok musik" style="left:0;width:100%"><div class="au-gel">' + gelombang(40, x.musik) + '</div></div></div></div>' +
         '<div class="au-kepala"></div>';
+      leg.innerHTML = s.narasi.map(function (n, i) { return '<li><i class="lg-narasi">N' + (i + 1) + '</i><span>Narasi detik ' + n.a + '-' + n.b + ': <b>"' + esc(n.t) + '"</b></span></li>'; }).join('') +
+        '<li><i class="lg-teks">T</i><span>Teks layar detik ' + x.teks + '-' + (x.teks + D) + ': <b>"' + esc(s.teks.t) + '"</b></span></li>';
       kendali.innerHTML = '';
       var gt = el('div', 'au-baris', '<span class="au-nama">' + ic('teks') + 'Teks mulai detik <b>' + x.teks + '</b> sampai ' + (x.teks + D) + '</span>');
       var gk = el('div', 'au-tombol');

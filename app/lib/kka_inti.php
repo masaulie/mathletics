@@ -152,9 +152,10 @@ function kka_bersih_satu(array $s, $x)
         case 'audio':
             if (!is_array($x)) return null;
             $maks = (int)$s['panjang'] - (int)$s['teks']['durasi'];
-            $t = $x['teks'] ?? $s['teks']['mulai']; $m = $x['musik'] ?? 100; $n = $x['narasi'] ?? 100;
+            $aw = $s['awal'] ?? ['musik' => 100, 'narasi' => 100];
+            $t = $x['teks'] ?? $s['teks']['mulai']; $m = $x['musik'] ?? $aw['musik']; $n = $x['narasi'] ?? $aw['narasi'];
             $ok = fn($v) => is_int($v) && $v >= 0 && $v <= 100 && $v % 10 === 0;
-            return ['teks' => is_int($t) && $t >= 0 && $t <= $maks ? $t : (int)$s['teks']['mulai'], 'musik' => $ok($m) ? $m : 100, 'narasi' => $ok($n) ? $n : 100];
+            return ['teks' => is_int($t) && $t >= 0 && $t <= $maks ? $t : (int)$s['teks']['mulai'], 'musik' => $ok($m) ? $m : (int)$aw['musik'], 'narasi' => $ok($n) ? $n : (int)$aw['narasi']];
     }
     return null;
 }
@@ -232,7 +233,7 @@ function kka_benar(array $s, $x): bool
             foreach ($k as $b => $v) if (($x[$b] ?? null) !== $v) return false;
             return true;
         case 'audio':
-            return $x['teks'] === $k['teks'] && $x['musik'] >= $k['musik'][0] && $x['musik'] <= $k['musik'][1] && $x['narasi'] === $k['narasi'];
+            return $x['teks'] === $k['teks'] && $x['musik'] >= $k['musik'][0] && $x['musik'] <= $k['musik'][1] && (is_array($k['narasi']) ? $x['narasi'] >= $k['narasi'][0] && $x['narasi'] <= $k['narasi'][1] : $x['narasi'] === $k['narasi']);
     }
     return false;
 }
@@ -280,7 +281,7 @@ function kka_ringkas_kunci(array $s): string
         case 'menu': return 'Makanan: Bakso, Mi Ayam, Nasi Goreng | Minuman: Es Teh, Jus Jeruk, Es Campur | harga cokelat tua | 1-2 huruf';
         case 'klip': $t = array_column($s['klip'], 't', 'id'); return implode(' > ', array_map(fn($i) => $t[$i], $k));
         case 'durasi': return implode(', ', array_map(fn($b) => $b['t'] . ' ' . $k[$b['id']], $s['bagian'])) . ' = 60 dtk';
-        case 'audio': return 'teks mulai detik ' . $k['teks'] . ', musik ' . $k['musik'][0] . '-' . $k['musik'][1] . '%, narasi ' . $k['narasi'] . '%';
+        case 'audio': return 'teks mulai detik ' . $k['teks'] . ', musik ' . $k['musik'][0] . '-' . $k['musik'][1] . '%, narasi ' . (is_array($k['narasi']) ? $k['narasi'][0] . '-' . $k['narasi'][1] : $k['narasi']) . '%';
     }
     return is_string($k) ? $k : '';
 }

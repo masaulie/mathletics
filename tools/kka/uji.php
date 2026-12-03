@@ -89,7 +89,7 @@ cek($n['nilai'] == 2.5 && $n['benar'] === 1, 'satu benar = 2,5');
 cek(kka_nilai([])['nilai'] == 0.0, 'kosong = 0');
 // isian liar dibuang
 $b = kka_bersih(['1' => 'E', '26' => ['B8' => '=1', 'A1' => 'curang', 'Z9' => 'x'], '31' => ['bukan teks'], '36' => ['promo' => ['u' => 'raksasa']], '40' => ['teks' => 99, 'musik' => 15], '99' => 'A', 'x' => 1]);
-cek(!isset($b['1']) && $b['26'] === ['B8' => '=1'] && !isset($b['31']) && !isset($b['99']) && $b['36']['promo']['u'] === 'sedang' && $b['40']['teks'] === 4 && $b['40']['musik'] === 100, 'pembersihan jawaban liar');
+cek(!isset($b['1']) && $b['26'] === ['B8' => '=1'] && !isset($b['31']) && !isset($b['99']) && $b['36']['promo']['u'] === 'sedang' && $b['40']['teks'] === 4 && $b['40']['musik'] === 80 && $b['40']['narasi'] === 60, 'pembersihan jawaban liar');
 cek(mb_strlen(kka_bersih(['26' => ['B8' => '=' . str_repeat('1+', 200) . '1']])['26']['B8']) === 120, 'isian sel dipotong 120');
 // ID peserta
 cek(kka_id_sah('9C-07') && kka_id_sah('8A-32') && !kka_id_sah('9C-../x') && !kka_id_sah('9C-7') && !kka_id_sah('9C-SITI'), 'validasi ID');

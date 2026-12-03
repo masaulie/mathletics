@@ -10,7 +10,7 @@ foreach ($naskah['bagian'] as $b) $bagian[$b['dari']] = $b;
   <h3 style="margin:8px 0 0">Bagian <?= h($b['kode']) ?> · <?= h($b['judul']) ?> <span class="mute" style="font-weight:600">(<?= $b['dari'] ?>-<?= $b['sampai'] ?>)</span></h3>
 <?php endif; ?>
   <div class="box" id="no<?= (int)$s['no'] ?>">
-    <p style="margin:0 0 6px"><b><?= (int)$s['no'] ?>.</b> <?php if (!empty($s['judul'])): ?><b><?= h($s['judul']) ?>.</b> <?php endif; ?><?= h(implode(' ', $s['cerita'] ?? [])) ?> <b><?= h($s['tanya']) ?></b></p>
+    <p style="margin:0 0 6px"><b><?= (int)$s['no'] ?>.</b> <?php if (!empty($s['judul'])): ?><b><?= h($s['judul']) ?>.</b> <?php endif; ?><?= h(implode(' ', $s['situasi'] ?? $s['cerita'] ?? [])) ?> <b><?= h($s['tanya']) ?></b></p>
     <?php if ($s['tipe'] === 'pg'): ?>
       <ol type="A" style="margin:4px 0 6px 18px;padding:0"><?php foreach ($s['opsi'] as $h => $o): ?><li<?= $h === $s['kunci'] ? ' style="font-weight:800;color:#15803d"' : '' ?>><?= h($o) ?></li><?php endforeach; ?></ol>
     <?php elseif ($s['tipe'] === 'sheet'): ?>
