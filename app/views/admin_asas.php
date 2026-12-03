@@ -2,7 +2,7 @@
 $title = 'ASAS IPS 7';
 $lab = ['selesai' => ['Terkirim', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'kuning'], 'menunggu' => ['Menunggu kiriman', 'kuning'], 'habis' => ['Waktu habis', 'merah']];
 ?>
-<?= ui_head('Ujian ASAS IPS 7 ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/asas/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(asas_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"')) ?>
+<?= ui_head('Ujian ASAS IPS 7 ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/asas/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(asas_url('ips/'), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"')) ?>
 <?= ui_tabs(['pantau' => ['Pantau peserta', url('admin/asas'), $semua], 'soal' => ['Soal', url('admin/asas/soal'), $nSoal]], 'pantau') ?>
 <div class="stack">
   <div class="kpis" style="margin:0">

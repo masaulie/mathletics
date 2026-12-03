@@ -109,7 +109,7 @@
     if (c && c.ver === ver) { Q = c.q; return Promise.resolve(); }
     var n = 0;
     return (function coba() {
-      return fetch('data/soal-' + ver + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('soal'); return r.json(); })
+      return fetch('../data/soal-' + ver + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('soal'); return r.json(); })
         .catch(function (e) { if (++n >= 8) throw e; return tunda(900 * n * acak(.6, 1.4)).then(coba); });
     })().then(function (q) { Q = q; tulis(KUNCI_Q, { ver: ver, q: q }); });
   }
@@ -283,7 +283,7 @@
     k.querySelector('.teks').textContent = s.t;
     if (s.g && s.g.f) {
       var gb = el('button', 'gbr'); gb.type = 'button'; gb.setAttribute('aria-label', 'Perbesar gambar');
-      var im = new Image(); im.alt = 'Gambar soal ' + (cur + 1); if (s.g.w) { im.width = s.g.w; im.height = s.g.h; } im.src = 'gambar/' + encodeURIComponent(s.g.f);
+      var im = new Image(); im.alt = 'Gambar soal ' + (cur + 1); if (s.g.w) { im.width = s.g.w; im.height = s.g.h; } im.src = '../gambar/' + encodeURIComponent(s.g.f);
       gb.appendChild(im); gb.addEventListener('click', function () { var L = lapis('<img alt="" src="' + esc(im.src) + '">', 'zoom', {}); L.bolehEsc = true; L.addEventListener('click', function () { tutup(L); }); });
       k.appendChild(gb);
     }

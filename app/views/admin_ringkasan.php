@@ -9,7 +9,7 @@ $nBad = count(array_filter($cek, fn($c) => $c[0] === 'bad'));
 $lulusPct = $s['dinilai'] ? (int)round($s['lulus'] / $s['dinilai'] * 100) : null;
 $sub = $nTugas ? "Ada <b>$nTugas</b> hal yang perlu ditindaklanjuti" . ($nBad ? " dan <b>$nBad</b> masalah konten." : '.') : ($nBad ? "Tidak ada tugas, tapi ada <b>$nBad</b> masalah konten yang perlu dicek." : 'Semua beres. Tidak ada yang menunggu.');
 ?>
-<?= ui_head(h($salam . ($nama !== '' ? ', ' . $nama : '')), [], ($asasBuka ? '<a class="badge kuning" href="' . h(url('admin/asas')) . '">Ujian ASAS sedang dibuka</a>' : '') . ui_btn(url('admin/pratinjau'), 'Pratinjau dashboard', 'eye'), $sub) ?>
+<?= ui_head(h($salam . ($nama !== '' ? ', ' . $nama : '')), [], ($asasBuka ? '<a class="badge kuning" href="' . h(url('admin/asas')) . '">Ujian ASAS IPS sedang dibuka</a>' : '') . (!empty($kkaBuka) ? '<a class="badge kuning" href="' . h(url('admin/kka')) . '">Ujian ASAS KKA sedang dibuka</a>' : '') . ui_btn(url('admin/pratinjau'), 'Pratinjau dashboard', 'eye'), $sub) ?>
 
 <div class="kpis">
   <a class="kpi <?= $s['menunggu'] ? 'hot ac' : 'ac' ?>" href="<?= h(url('admin/pendaftaran?status=menunggu_konfirmasi')) ?>"><span class="ki"><?= ico('wallet') ?></span><span><span class="kl">Bukti bayar menunggu</span><span class="kv"><?= (int)$s['menunggu'] ?></span><span class="ks"><?= (int)$s['belum_bayar'] ?> pendaftar belum bayar</span></span></a>

@@ -8,7 +8,7 @@ RewriteBase /
 RewriteCond %{HTTP_HOST} ^(www\.)?mathletics\.id$ [NC]
 RewriteCond %{REQUEST_METHOD} GET
 RewriteRule ^(index\.html)?$ https://asas.mathletics.id/ [R=302,L]
-RewriteRule ^admin/?$ https://mathletics.id/admin/asas [R=302,L]
+RewriteRule ^admin/?$ https://mathletics.id/admin/kka [R=302,L]
 </IfModule>
 
 <IfModule mod_headers.c>

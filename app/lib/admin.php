@@ -49,6 +49,7 @@ function h_admin(): void
     if ($cpns) foreach (all('SELECT se.user_id AS id, u.nama, se.selesai AS waktu, se.total, se.lulus, t.judul AS ket FROM cpns_sesi se JOIN users u ON u.id=se.user_id JOIN cpns_tryout t ON t.id=se.tryout_id WHERE se.selesai IS NOT NULL ORDER BY se.selesai DESC LIMIT 6') as $r) $baru[] = ['tryout', $r];
     usort($baru, fn($a, $b) => strcmp((string)$b[1]['waktu'], (string)$a[1]['waktu']));
     $asas = function_exists('asas_set') ? asas_set() : [];
+    $kka = function_exists('kka_set') ? kka_set() : [];
     view('admin_ringkasan', [
         's' => $s, 'cpns' => $cpns,
         'konfirmasi' => all("SELECT d.id, d.nama_anak, d.diperbarui, p.nama AS paket_nama, p.harga FROM pendaftaran d JOIN paket p ON p.id=d.paket_id WHERE d.status='menunggu_konfirmasi' ORDER BY d.diperbarui LIMIT 10"),
@@ -60,6 +61,7 @@ function h_admin(): void
         'cek' => konten_cek(),
         'baru' => array_slice($baru, 0, 8),
         'asasBuka' => !empty($asas['buka']),
+        'kkaBuka' => !empty($kka['buka']),
     ], 'admin');
 }
 

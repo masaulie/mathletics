@@ -20,7 +20,7 @@ const kelas = ['7A', '7B', '7C', '7D'];
 const ss = Array.from({ length: N }, (_, i) => ({ d: randomBytes(16).toString('hex'), kelas: kelas[i % 4], absen: Math.floor(i / 4) + 1, nama: 'UJI BEBAN ' + 'ABCDEFGHIJ'[i % 10], j: {}, v: 0 }));
 const serentak = async (nama, f) => { const s = performance.now(); await Promise.all(ss.map(f)); console.log(nama.padEnd(22), ((performance.now() - s) / 1000).toFixed(2) + ' dtk untuk', N, 'siswa sekaligus'); };
 await serentak('mulai', async s => { const j = await api('mulai', { d: s.d, kelas: s.kelas, absen: s.absen, nama: s.nama }); if (!j.ok) throw new Error(JSON.stringify(j)); s.id = j.id; s.soal = j.soal; });
-await serentak('unduh soal', async s => { const r = await fetch(`${U}/data/soal-${s.soal}.json`); s.q = (await r.json()).length; });
+await serentak('unduh soal', async s => { const r = await fetch(new URL(`../data/soal-${s.soal}.json`, U + "/")); s.q = (await r.json()).length; });
 for (let g = 1; g <= GEL; g++) await serentak('simpan gelombang ' + g, async s => { for (let k = 0; k < 12; k++) s.j[1 + Math.floor(Math.random() * 50)] = 'ABCD'[Math.floor(Math.random() * 4)]; s.v++; const j = await api('simpan', { id: s.id, d: s.d, v: s.v, j: s.j, r: [1, 2] }); if (j.v !== s.v) throw new Error('v beda ' + s.id); });
 await serentak('power-up', s => api('pu', { id: s.id, d: s.d, p: 'tanya', s: 5 }));
 let ok = 0;

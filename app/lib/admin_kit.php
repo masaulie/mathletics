@@ -85,8 +85,9 @@ function admin_menu(): array
             ['/admin/cpns/soal', 'Bank soal', 'db', 0, []],
             ['/admin/cpns/bab', 'Materi', 'bookopen', 0, []],
         ]],
-        ['ASAS IPS 7', [
-            ['/admin/asas', 'Ujian ASAS', 'monitor', 0, []],
+        ['ASAS', [
+            ['/admin/asas', 'IPS 7', 'monitor', 0, []],
+            ['/admin/kka', 'Koding & KA', 'monitor', 0, []],
         ]],
         ['Sistem', [
             ['/admin/pratinjau', 'Pratinjau & cek konten', 'eye', 0, []],

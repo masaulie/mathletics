@@ -17,10 +17,10 @@ for blok in re.split(r'\n\s*\n', (R/'tools/asas/soal.txt').read_text().strip()):
 (R/'app/data/asas-soal.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
 print(len(out), 'soal,', sum(s['tipe'] == 'pgk' for s in out), 'PGK')
 print(' '.join(f"{s['id']}{s['kunci']}" for s in out))
-ix = R/'asas/index.html'
+ix = R/'asas/ips/index.html'
 if ix.exists():
     t = ix.read_text()
     for f in ('app.css', 'app.js'):
-        h = hashlib.md5((R/'asas'/f).read_bytes()).hexdigest()[:8]
+        h = hashlib.md5((R/'asas/ips'/f).read_bytes()).hexdigest()[:8]
         t = re.sub(re.escape(f) + r'(\?v=\w+)?"', f'{f}?v={h}"', t)
     ix.write_text(t)

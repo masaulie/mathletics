@@ -1,0 +1,131 @@
+{
+ "catatan": "Contoh jawaban per butir untuk tes penilaian server (tools/kka/uji.php) dan tes ujung ke ujung. 'benar' wajib diterima, 'salah' wajib ditolak. Butir 1-25 (pilihan ganda) diuji otomatis dari kuncinya.",
+ "26": {
+  "benar": [
+   {"B8": "=(B6-SUM(B2:B5))/B7"},
+   {"B8": "=(B6-(B2+B3+B4+B5))/B7"},
+   {"B8": "= ( b6 - sum(b2:b5) ) / b7"},
+   {"B8": "=(B6-SUM(B2;B3;B4;B5))/B7"},
+   {"B8": "=B6/B7-SUM(B2:B5)/B7"}
+  ],
+  "salah": [
+   {"B8": "5000"},
+   {"B8": "=5000"},
+   {"B8": "=20000/4"},
+   {"B8": "=(50000-SUM(B2:B5))/4"},
+   {"B8": "=(B6-30000)/B7"},
+   {"B8": "=B6-SUM(B2:B5)/B7"},
+   {"B8": "=SUM(B2:B5)/B7"},
+   {"B8": "=(B6-SUM(B2:B5)"},
+   {}
+  ]
+ },
+ "27": {
+  "benar": [
+   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-D2-D3"},
+   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-SUM(D2:D3)"},
+   {"B5": "=B4-(B2*C2+B3*C3)"},
+   {"D2": "=C2*B2", "D3": "=C3*B3", "B5": "=B4-(D2+D3)"}
+  ],
+  "salah": [
+   {"B5": "28000"},
+   {"B5": "28.000"},
+   {"D2": "12000", "D3": "10000", "B5": "=B4-D2-D3"},
+   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=50000-D2-D3"},
+   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=D2+D3"},
+   {"D2": "=B2*C2", "D3": "=B3*C3", "B5": "=B4-D2"},
+   {"D2": "=B2*C2", "D3": "=B3*C3"}
+  ]
+ },
+ "28": {
+  "benar": [
+   {"B5": "90", "B7": "=AVERAGE(B2:B5)"},
+   {"B5": "=B6*4-SUM(B2:B4)", "B7": "=AVERAGE(B2:B5)"},
+   {"B5": "90", "B7": "=average(B2:B5)"},
+   {"B5": "90", "B7": "=AVERAGE(B2;B3;B4;B5)"}
+  ],
+  "salah": [
+   {"B5": "90", "B7": "80"},
+   {"B5": "90", "B7": "=80"},
+   {"B5": "90", "B7": "=(B2+B3+B4+B5)/4"},
+   {"B5": "80", "B7": "=AVERAGE(B2:B5)"},
+   {"B5": "90", "B7": "=AVERAGE(B2:B4)"},
+   {"B5": "90", "B7": "=AVERAGE(B2:B6)"},
+   {"B5": "90"},
+   {"B7": "=AVERAGE(B2:B5)"}
+  ]
+ },
+ "29": {
+  "benar": [
+   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
+   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=E3-E4"},
+   {"E2": "=C2*D2-B2*D2", "E3": "=C3*D3-B3*D3", "E4": "=C4*D4-B4*D4", "B5": "=MAX(E2;E3;E4)-MIN(E2;E3;E4)"}
+  ],
+  "salah": [
+   {"B5": "15000"},
+   {"E2": "20000", "E3": "30000", "E4": "15000", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
+   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)"},
+   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=MAX(E2:E4)+MIN(E2:E4)"},
+   {"E2": "=C2-B2*D2", "E3": "=C3-B3*D3", "E4": "=C4-B4*D4", "B5": "=MAX(E2:E4)-MIN(E2:E4)"},
+   {"E2": "=(C2-B2)*D2", "E3": "=(C3-B3)*D3", "E4": "=(C4-B4)*D4", "B5": "=30000-15000"}
+  ]
+ },
+ "30": {
+  "benar": [
+   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/3"},
+   {"B7": "=(B2+B3+B6)/3"},
+   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/(5-2)"}
+  ],
+  "salah": [
+   {"B7": "60"},
+   {"B7": "=180/3"},
+   {"B7": "=AVERAGE(B2:B6)"},
+   {"B7": "=(SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6))/5"},
+   {"B7": "=SUM(B2:B6)-MAX(B2:B6)-MIN(B2:B6)/3"},
+   {"B7": "=(SUM(B2:B6)-90-20)/3"}
+  ]
+ },
+ "31": {"benar": ["JAGA DATA", "jaga data", "  Jaga   Data "], "salah": ["JAGADATA", "LCIC FCVC", "KBHB EBUB", "JAGA DATA!"]},
+ "32": {"benar": ["JAGA AKUN", "jaga akun", "JAGA  AKUN "], "salah": ["JAGAAKUN", "JAGA AKUM", "JKUN", "5242 255886"]},
+ "33": {"benar": ["7777-444-2-7", " 7777 - 444 - 2 - 7 "], "salah": ["7777444-2-7", "7-4-2-7", "7777-444-2-7-", "SIAP", "7777-444-22-7"]},
+ "34": {"benar": ["FAKTA", "fakta", " Fakta "], "salah": ["FAKTA.", "IDNWD", "HCMVC", "F A K T A"]},
+ "35": {"benar": ["ZNZM", "znzm"], "salah": ["AMAN", "ZMZN", "NZNM", "ZNZ"]},
+ "36": {
+  "benar": [
+   {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "sedang", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
+   {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "sedang", "t": "tebal"}, "harga": {"u": "sedang", "t": "tipis"}}
+  ],
+  "salah": [
+   {"promo": {"u": "sedang", "t": "tipis"}, "menu": {"u": "sedang", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
+   {"promo": {"u": "besar", "t": "tipis"}, "menu": {"u": "sedang", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
+   {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "besar", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
+   {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "kecil", "t": "tipis"}, "harga": {"u": "sedang", "t": "tipis"}},
+   {"promo": {"u": "besar", "t": "tebal"}, "menu": {"u": "sedang", "t": "tipis"}, "harga": {"u": "besar", "t": "tipis"}}
+  ]
+ },
+ "37": {
+  "benar": [
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum", "Es Campur": "minum"}, "warna": "cokelat", "huruf": 1},
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum", "Es Campur": "minum"}, "warna": "cokelat", "huruf": 2}
+  ],
+  "salah": [
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum", "Es Campur": "minum"}, "warna": "cokelat", "huruf": 3},
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum", "Es Campur": "minum"}, "warna": "kuning", "huruf": 1},
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum", "Es Campur": "makan"}, "warna": "cokelat", "huruf": 1},
+   {"kel": {"Bakso": "makan", "Mi Ayam": "makan", "Nasi Goreng": "makan", "Es Teh": "minum", "Jus Jeruk": "minum"}, "warna": "cokelat", "huruf": 1},
+   {"kel": {}, "warna": "cokelat", "huruf": 2}
+  ]
+ },
+ "38": {
+  "benar": [["cuplik", "bahan", "potong", "tuang", "hasil"]],
+  "salah": [["bahan", "potong", "tuang", "hasil", "cuplik"], ["cuplik", "bahan", "potong", "tuang"], ["cuplik", "potong", "bahan", "tuang", "hasil"], ["hasil", "bahan", "potong", "tuang", "cuplik"]]
+ },
+ "39": {
+  "benar": [{"pembuka": 5, "bahan": 10, "langkah": 35, "hasil": 7, "penutup": 3}],
+  "salah": [{"pembuka": 20, "bahan": 10, "langkah": 35, "hasil": 7, "penutup": 3}, {"pembuka": 5, "bahan": 10, "langkah": 35, "penutup": 3}, {"pembuka": 5, "bahan": 25, "langkah": 50, "hasil": 7, "penutup": 15}, {"pembuka": 5, "bahan": 10, "langkah": 35, "hasil": 7, "penutup": 15}]
+ },
+ "40": {
+  "benar": [{"teks": 12, "musik": 10, "narasi": 100}, {"teks": 12, "musik": 20, "narasi": 100}, {"teks": 12, "musik": 30, "narasi": 100}],
+  "salah": [{"teks": 4, "musik": 20, "narasi": 100}, {"teks": 12, "musik": 0, "narasi": 100}, {"teks": 12, "musik": 40, "narasi": 100}, {"teks": 12, "musik": 20, "narasi": 90}, {"teks": 12, "musik": 100, "narasi": 100}, {"teks": 11, "musik": 20, "narasi": 100}, {"teks": 0, "musik": 100, "narasi": 100}]
+ }
+}
