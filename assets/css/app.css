@@ -1480,3 +1480,13 @@ body.cpns.login{padding-bottom:0}
   .bn-rm.r6{left:38%;top:38%;animation-delay:-3s;animation-duration:9.5s}
 }
 @keyframes rmGerak{0%,100%{transform:translate(0,0);opacity:.75}50%{transform:translate(8px,-12px);opacity:1}}
+/* tombol banner: liquid glass pink */
+.bn-cta .btn{isolation:isolate;border-radius:999px;background:linear-gradient(180deg,rgba(251,113,133,.92),rgba(225,29,72,.95));border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 14px 28px -12px rgba(225,29,72,.7),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -8px 14px -8px rgba(136,19,55,.5)}
+.bn-cta .btn::before{content:"";position:absolute;left:8%;right:8%;top:1px;height:48%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.bn-cta .bn-link{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;text-decoration:none;color:var(--r700);
+  background:linear-gradient(180deg,rgba(255,241,242,.85),rgba(254,205,211,.6));border:1px solid #fff;
+  box-shadow:0 12px 24px -14px rgba(225,29,72,.5),inset 0 0 0 1px rgba(225,29,72,.14),inset 0 1px 1px #fff;transition:transform .3s var(--ease),box-shadow .3s ease}
+.bn-cta .bn-link::before{content:"";position:absolute;left:8%;right:8%;top:1px;height:48%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));z-index:-1}
+.bn-cta .bn-link:hover{transform:translateY(-3px);color:var(--r800);box-shadow:0 16px 28px -14px rgba(225,29,72,.6),inset 0 0 0 1px rgba(225,29,72,.22),inset 0 1px 1px #fff}
+.bn-cta{gap:.7rem}
