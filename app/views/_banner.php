@@ -9,25 +9,30 @@ $tombol = function (?array $c, string $kelas): string {
     $luar = str_starts_with($c[1], 'http');
     return '<a class="' . $kelas . '" href="' . h($c[1]) . '"' . ($c[2] ?? '') . ($luar ? ' rel="noopener"' : '') . '>' . h($c[0]) . ($kelas === 'btn' ? ' ' . icon('arrow') : '') . '</a>';
 };
-$hias = fn(string $img): array => str_contains($img, 'cpns')
-    ? ['π', 'TWK + TIU + TKP', '65 · 80 · 166', '110 soal']
-    : ['π', 'a² + b² = c²', '∫ f(x) dx'];
+$soal = fn(string $img): array => str_contains($img, 'cpns')
+    ? [['Deret TIU', '3, 7, 15, 31, ?', '63 (×2 + 1)']]
+    : [['Pythagoras', '3² + 4² = ?', '25 = 5²']];
+$credIc = ['book', 'shield', 'star'];
 ?>
 <section class="bn-sec" aria-roledescription="carousel" aria-label="Sorotan Mathletics">
   <div class="wrap">
     <div class="bn" data-bn>
       <div class="bn-track">
         <?php foreach ($slides as $i => $s): $tag = $i === 0 ? 'h1' : 'h2'; ?>
-        <article class="bn-slide<?= $i === 0 ? ' on' : '' ?>" id="bn-<?= $i ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> dari <?= count($slides) ?>: <?= h($s['tab']) ?>"<?= $i ? ' aria-hidden="true"' : '' ?>>
+        <article class="bn-slide<?= $i === 0 ? ' on' : '' ?> bn-<?= str_contains($s['img'], 'cpns') ? 'cpns' : 'mat' ?>" id="bn-<?= $i ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> dari <?= count($slides) ?>: <?= h($s['tab']) ?>"<?= $i ? ' aria-hidden="true"' : '' ?>>
           <div class="bn-media">
             <picture class="bn-foto">
               <source media="(max-width:1023px)" srcset="<?= h(asset('img/' . $s['imgHp'])) ?>" width="900" height="720">
               <img src="<?= h(asset('img/' . $s['img'])) ?>" alt="<?= h($s['alt']) ?>" width="1920" height="1072"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?>>
             </picture>
             <span class="foto-wm" aria-hidden="true">Math<b>letics</b></span>
-            <div class="bn-hias" aria-hidden="true">
-              <svg class="bn-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 7"/></svg>
-              <?php foreach ($hias($s['img']) as $k => $f): ?><span class="bn-f bf<?= $k + 1 ?>"><?= h($f) ?></span><?php endforeach; ?>
+            <div class="bn-hias">
+              <?php foreach ($s['cred'] ?? [] as $k => [$cb, $cs]): ?>
+              <div class="bn-fc c<?= $k + 1 ?>" aria-hidden="true"><span class="bn-fc-ic"><?= icon($credIc[$k] ?? 'check') ?></span><span><b><?= h($cb) ?></b><small><?= h($cs) ?></small></span></div>
+              <?php endforeach; ?>
+              <?php foreach ($soal($s['img']) as $k => [$sl, $sq, $sa]): ?>
+              <button type="button" class="bn-soal s<?= $k + 1 ?>" data-soal aria-label="<?= h($sl . ': ' . $sq . ' Ketuk untuk melihat jawaban') ?>"><small><?= h($sl) ?></small><span class="q"><?= h($sq) ?></span><span class="a"><?= h($sa) ?></span><em>Ketuk untuk jawaban</em></button>
+              <?php endforeach; ?>
             </div>
             <?php if (!empty($s['tag'])): ?>
             <p class="bn-nama"><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></p>

@@ -228,6 +228,11 @@
       jalan();
     });
 
+    /* soal mini di banner: ketuk untuk melihat jawaban */
+    document.querySelectorAll('[data-soal]').forEach(function (b) {
+      b.addEventListener('click', function () { b.classList.toggle('buka'); });
+    });
+
     /* contoh soal dengan kunci di atribut data-kunci (halaman CPNS) */
     document.querySelectorAll('.soalcard[data-kunci]').forEach(function (c) {
       var kunci = c.getAttribute('data-kunci'), selesai = false, bh = c.querySelector('.bahas');
