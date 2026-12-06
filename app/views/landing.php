@@ -13,12 +13,12 @@ $slides = [
      'judul' => 'Belajar Matematika langsung dari alumni Matematika UI.',
      'isi' => 'Kelas online kecil yang dipandu Master Teacher Mathletics. Mulai dari tes diagnostik, lalu fokus ke bab yang masih lemah sampai benar-benar paham.',
      'img' => 'banner-matematika.webp', 'imgHp' => 'banner-matematika-hp.webp', 'alt' => 'Master Teacher Mathletics berjaket almamater Universitas Indonesia',
-     'cred' => $cred, 'cta' => ['Lihat program', '#program'], 'cta2' => ['Cara daftar', '#daftar']],
+     'cred' => $cred, 'tag' => ['Master Teacher', 'Mas Aulie'], 'cta' => ['Lihat program', '#program'], 'cta2' => ['Cara daftar', '#daftar']],
     ['tab' => 'Persiapan CPNS', 'kicker' => 'Persiapan SKD CPNS 2026',
      'judul' => 'Siapkan SKD bersama ASN yang lolos di peringkat pertama.',
      'isi' => 'Materi TWK, TIU, dan TKP yang runtut, ' . $cpnsLabel . ' soal berpembahasan, dan tryout simulasi CAT 110 soal 100 menit.',
      'img' => 'banner-cpns.webp', 'imgHp' => 'banner-cpns-hp.webp', 'alt' => 'Master Teacher Mathletics berseragam batik KORPRI',
-     'cred' => $cred, 'cta' => ['Buka cpns.mathletics.id', cpns_url()], 'cta2' => null],
+     'cred' => $cred, 'tag' => ['Master Teacher', 'Mas Aulie'], 'cta' => ['Buka cpns.mathletics.id', cpns_url()], 'cta2' => null],
 ];
 
 $program = [

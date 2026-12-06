@@ -183,9 +183,8 @@
       var nav = bn.parentElement.querySelector('.bn-nav');
       if (slides.length < 2 || !nav) return;
       var tabs = [].slice.call(nav.querySelectorAll('.bn-tab')), jeda = nav.querySelector('[data-jeda]');
-      var DURASI = 7000, aktif = 0, timer = null, ditahan = false;
-      var hemat = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var dijeda = hemat;
+      var DURASI = 5000, aktif = 0, timer = null, ditahan = false;
+      var dijeda = false;
       nav.style.setProperty('--bn-durasi', DURASI / 1000 + 's');
       function ke(i) {
         aktif = (i + slides.length) % slides.length;
@@ -216,8 +215,6 @@
           jalan();
         });
       }
-      bn.addEventListener('mouseenter', function () { ditahan = true; jalan(); });
-      bn.addEventListener('mouseleave', function () { ditahan = false; jalan(); });
       bn.addEventListener('focusin', function () { ditahan = true; jalan(); });
       bn.addEventListener('focusout', function () { ditahan = false; jalan(); });
       document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(timer); nav.classList.remove('main'); } else jalan(); });

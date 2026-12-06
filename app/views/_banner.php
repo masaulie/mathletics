@@ -16,10 +16,18 @@ $tombol = function (?array $c, string $kelas): string {
       <div class="bn-track">
         <?php foreach ($slides as $i => $s): $tag = $i === 0 ? 'h1' : 'h2'; ?>
         <article class="bn-slide<?= $i === 0 ? ' on' : '' ?>" id="bn-<?= $i ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> dari <?= count($slides) ?>: <?= h($s['tab']) ?>"<?= $i ? ' aria-hidden="true"' : '' ?>>
-          <picture class="bn-foto">
-            <source media="(max-width:1023px)" srcset="<?= h(asset('img/' . $s['imgHp'])) ?>" width="900" height="720">
-            <img src="<?= h(asset('img/' . $s['img'])) ?>" alt="<?= h($s['alt']) ?>" width="1920" height="1072"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?>>
-          </picture>
+          <div class="bn-media">
+            <picture class="bn-foto">
+              <source media="(max-width:1023px)" srcset="<?= h(asset('img/' . $s['imgHp'])) ?>" width="900" height="720">
+              <img src="<?= h(asset('img/' . $s['img'])) ?>" alt="<?= h($s['alt']) ?>" width="1920" height="1072"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?>>
+            </picture>
+            <?php if (!empty($s['tag'])): ?>
+            <div class="bn-tag" aria-hidden="true">
+              <span class="bn-tag-ic"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.6 2.1 3.3-.3.9 3.2 2.9 1.7-1.2 3.1 1.2 3.1-2.9 1.7-.9 3.2-3.3-.3L12 22l-2.6-2.1-3.3.3-.9-3.2-2.9-1.7 1.2-3.1-1.2-3.1 2.9-1.7.9-3.2 3.3.3z" fill="currentColor"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></span>
+            </div>
+            <?php endif; ?>
+          </div>
           <div class="bn-isi">
             <p class="bn-kicker"><?= h($s['kicker']) ?></p>
             <<?= $tag ?> class="bn-judul"><?= $s['judul'] ?></<?= $tag ?>>

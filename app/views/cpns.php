@@ -35,12 +35,12 @@ $slides = [
      'judul' => 'Siapkan SKD bersama ASN yang lolos di peringkat pertama.',
      'isi' => 'Materi TWK, TIU, dan TKP yang runtut, ' . $soalLabel . ' soal berpembahasan, dan tryout simulasi CAT 110 soal 100 menit. Mulai gratis dari HP.',
      'img' => 'banner-cpns.webp', 'imgHp' => 'banner-cpns-hp.webp', 'alt' => 'Master Teacher Mathletics berseragam batik KORPRI',
-     'cred' => $cred, 'cta' => $u ? ['Lanjut belajar', cu('dashboard')] : ['Daftar gratis', cu('daftar')], 'cta2' => ['Lihat paket', '#program']],
+     'cred' => $cred, 'tag' => ['Master Teacher', 'Mas Aulie'], 'cta' => $u ? ['Lanjut belajar', cu('dashboard')] : ['Daftar gratis', cu('daftar')], 'cta2' => ['Lihat paket', '#program']],
     ['tab' => 'Bimbel Matematika', 'kicker' => 'Kelas Matematika Mathletics',
      'judul' => 'TIU numerik jadi ringan kalau dasar Matematikanya kuat.',
      'isi' => 'Diajar langsung oleh alumni Matematika UI. Mathletics juga membuka kelas Matematika untuk SD, SMP, dan SMA.',
      'img' => 'banner-matematika.webp', 'imgHp' => 'banner-matematika-hp.webp', 'alt' => 'Master Teacher Mathletics berjaket almamater Universitas Indonesia',
-     'cred' => $cred, 'cta' => ['Kunjungi mathletics.id', main_url('')], 'cta2' => null],
+     'cred' => $cred, 'tag' => ['Master Teacher', 'Mas Aulie'], 'cta' => ['Kunjungi mathletics.id', main_url('')], 'cta2' => null],
 ];
 
 $alur = [
