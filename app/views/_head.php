@@ -30,7 +30,7 @@ $kanonik = $kanonik ?? abs_url(ltrim(current_path(), '/'));
 <?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="<?= h(asset('css/app.css')) ?>">
 <?php if (!empty($adminUi)): ?>
 <link rel="stylesheet" href="<?= h(asset('css/admin.css')) ?>">

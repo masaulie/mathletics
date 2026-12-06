@@ -9,6 +9,9 @@ $tombol = function (?array $c, string $kelas): string {
     $luar = str_starts_with($c[1], 'http');
     return '<a class="' . $kelas . '" href="' . h($c[1]) . '"' . ($c[2] ?? '') . ($luar ? ' rel="noopener"' : '') . '>' . h($c[0]) . ($kelas === 'btn' ? ' ' . icon('arrow') : '') . '</a>';
 };
+$hias = fn(string $img): array => str_contains($img, 'cpns')
+    ? ['π', 'TWK + TIU + TKP', '65 · 80 · 166', '110 soal']
+    : ['π', 'a² + b² = c²', '∫ f(x) dx'];
 ?>
 <section class="bn-sec" aria-roledescription="carousel" aria-label="Sorotan Mathletics">
   <div class="wrap">
@@ -21,11 +24,13 @@ $tombol = function (?array $c, string $kelas): string {
               <source media="(max-width:1023px)" srcset="<?= h(asset('img/' . $s['imgHp'])) ?>" width="900" height="720">
               <img src="<?= h(asset('img/' . $s['img'])) ?>" alt="<?= h($s['alt']) ?>" width="1920" height="1072"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?>>
             </picture>
-            <?php if (!empty($s['tag'])): ?>
-            <div class="bn-tag" aria-hidden="true">
-              <span class="bn-tag-ic"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.6 2.1 3.3-.3.9 3.2 2.9 1.7-1.2 3.1 1.2 3.1-2.9 1.7-.9 3.2-3.3-.3L12 22l-2.6-2.1-3.3.3-.9-3.2-2.9-1.7 1.2-3.1-1.2-3.1 2.9-1.7.9-3.2 3.3.3z" fill="currentColor"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></span>
+            <span class="foto-wm" aria-hidden="true">Math<b>letics</b></span>
+            <div class="bn-hias" aria-hidden="true">
+              <svg class="bn-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 7"/></svg>
+              <?php foreach ($hias($s['img']) as $k => $f): ?><span class="bn-f bf<?= $k + 1 ?>"><?= h($f) ?></span><?php endforeach; ?>
             </div>
+            <?php if (!empty($s['tag'])): ?>
+            <p class="bn-nama"><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></p>
             <?php endif; ?>
           </div>
           <div class="bn-isi">

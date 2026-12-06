@@ -72,6 +72,7 @@ require __DIR__ . '/_banner.php';
       <p class="mute sec-lead">Mulai gratis, lalu naik ke paket yang paling cocok dengan cara belajarmu. Aktivasi cepat lewat admin.</p>
     </div>
     <div class="pg-wide">
+      <span class="foto-wm" aria-hidden="true">Math<b>letics</b></span>
       <img src="<?= h(asset('img/program-cpns-lebar.webp')) ?>" alt="Dua pegawai berseragam batik KORPRI" width="1600" height="893" loading="lazy">
       <div class="pg-wide-isi">
         <span class="pg-kode"><img src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">SKD CPNS</span>

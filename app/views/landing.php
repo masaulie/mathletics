@@ -67,7 +67,7 @@ require __DIR__ . '/_banner.php';
     <div class="pg">
       <?php foreach ($program as $p): ?>
       <article class="pg-card pg-<?= strtolower($p['kode']) ?>">
-        <figure class="pg-foto"><img src="<?= h(asset('img/' . $p['img'])) ?>" alt="<?= h($p['alt']) ?>" width="800" height="600" loading="lazy"></figure>
+        <figure class="pg-foto"><span class="foto-wm" aria-hidden="true">Math<b>letics</b></span><img src="<?= h(asset('img/' . $p['img'])) ?>" alt="<?= h($p['alt']) ?>" width="800" height="600" loading="lazy"></figure>
         <div class="pg-isi">
           <div class="pg-meta">
             <span class="pg-kode"><?php if ($p['kode'] === 'CPNS'): ?><img src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26"><?php endif; ?><?= h($p['kode']) ?></span>

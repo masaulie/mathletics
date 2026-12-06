@@ -12,7 +12,7 @@ $nama = setting('nama_usaha', 'Mathletics');
 <?php require __DIR__ . '/_bg.php'; ?>
 <header class="liquid">
   <div class="in">
-    <a class="brand" href="<?= h(url('')) ?>" aria-label="<?= h($nama) ?>"><?= brand_mark() ?><span>Math<b>letics</b></span></a>
+    <a class="brand" href="<?= h(url('')) ?>" aria-label="<?= h($nama) ?>"><span>Math<b>letics</b></span></a>
     <nav class="nav" aria-label="Menu utama">
       <a class="pillbtn opt" href="<?= h(url('') . '#program') ?>">Program</a>
       <a class="pillbtn opt" href="<?= h(url('tka-smp')) ?>">Kelas SMP</a>
@@ -28,7 +28,7 @@ $nama = setting('nama_usaha', 'Mathletics');
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="<?= h(url('')) ?>"><?= brand_mark() ?><span>Math<b>letics</b></span></a>
+        <a class="brand" href="<?= h(url('')) ?>"><span>Math<b>letics</b></span></a>
         <p class="mute foot-about">Bimbingan Matematika online untuk SD, SMP, SMA, dan persiapan CPNS. Kelas kecil, tes diagnostik, dan materi yang bisa dibuka kapan saja.</p>
       </div>
       <nav aria-label="Tautan situs">
