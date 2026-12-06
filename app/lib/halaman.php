@@ -44,6 +44,43 @@ function cpns_host_guard(): void
     exit;
 }
 
+/* ---------- media sosial (Pengaturan > Beranda) ---------- */
+const SOSMED = [
+    'instagram' => ['Instagram', 'https://www.instagram.com/%s/', 'mathletics.id'],
+    'tiktok' => ['TikTok', 'https://www.tiktok.com/@%s', 'mathletics.id'],
+    'youtube' => ['YouTube', 'https://www.youtube.com/@%s', 'mathletics.id'],
+    'facebook' => ['Facebook', 'https://www.facebook.com/%s', ''],
+];
+/** Akun media sosial yang terisi. Nilai boleh nama akun (mathletics.id / @mathletics.id) atau tautan lengkap. */
+function sosmed_list(): array
+{
+    $out = [];
+    foreach (SOSMED as $k => [$nama, $pola, $bawaan]) {
+        $v = trim(setting('sosmed_' . $k, $bawaan));
+        if ($v === '' || $v === '-') continue;
+        if (preg_match('#^https?://#i', $v)) {
+            $url = $v;
+            $seg = basename(rtrim((string)parse_url($v, PHP_URL_PATH), '/'));
+            $akun = $seg !== '' ? '@' . ltrim($seg, '@') : $nama;
+        } else {
+            $akun = '@' . ltrim($v, '@');
+            $url = sprintf($pola, rawurlencode(ltrim($v, '@')));
+        }
+        $out[] = ['kode' => $k, 'nama' => $nama, 'akun' => $akun, 'url' => $url];
+    }
+    return $out;
+}
+function sosmed_ikon(string $k): string
+{
+    $p = [
+        'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>',
+        'tiktok' => '<path fill="currentColor" d="M16.2 2.5c.4 2.5 1.9 4.1 4.4 4.3v3.3c-1.6.1-3.1-.4-4.4-1.3v6.5a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.4a2.7 2.7 0 1 0 1.8 2.5V2.5h3.2z"/>',
+        'youtube' => '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#fff"/>',
+        'facebook' => '<path fill="currentColor" d="M13.6 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6V21h3.1z"/>',
+    ];
+    return '<svg class="sm-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
+}
+
 /* ---------- halaman ---------- */
 function tka_tanggal(): string
 {

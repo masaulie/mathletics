@@ -24,6 +24,13 @@
     <div class="field"><label for="pengajar_nama">Nama pengajar</label><input type="text" id="pengajar_nama" name="pengajar_nama" value="<?= h(setting('pengajar_nama')) ?>"></div>
     <div class="field"><label for="pengajar_bio">Profil pengajar</label><textarea id="pengajar_bio" name="pengajar_bio" rows="5"><?= h(setting('pengajar_bio')) ?></textarea><div class="hint">Latar belakang dan pengalaman mengajar. Bagian "Pengajar" baru tampil di beranda kalau nama dan profil sama-sama terisi.</div></div>
     <div class="field"><label for="testimoni">Testimoni</label><textarea id="testimoni" name="testimoni" rows="5" placeholder="Ibu Rina, orang tua siswa | Anak saya jadi berani bertanya."><?= h(setting('testimoni')) ?></textarea><div class="hint">Satu testimoni per baris, format: <code>Nama | isi testimoni</code>. Pakai hanya testimoni asli dan sudah diizinkan. Kosong berarti bagian ini tidak tampil.</div></div>
+    <h3 style="margin-top:1.4rem">Media sosial</h3>
+    <p class="hint" style="margin-top:0">Tampil di bagian "Ikuti kami" di beranda mathletics.id dan cpns.mathletics.id. Isi nama akun (contoh: mathletics.id) atau tautan lengkap. Kosongkan untuk menyembunyikan.</p>
+    <div class="grid2">
+      <?php foreach (SOSMED as $k => [$nm, , $bawaan]): ?>
+      <div class="field"><label for="sosmed_<?= $k ?>"><?= h($nm) ?></label><input type="text" id="sosmed_<?= $k ?>" name="sosmed_<?= $k ?>" value="<?= h(setting('sosmed_' . $k, $bawaan)) ?>" placeholder="mathletics.id"></div>
+      <?php endforeach; ?>
+    </div>
     <div class="field"><label for="garansi">Jaminan atau kebijakan pengembalian</label><textarea id="garansi" name="garansi" rows="4"><?= h(setting('garansi')) ?></textarea><div class="hint">Tampil di beranda dan di halaman Syarat. Tulis hanya yang benar-benar Anda berikan. Kosong berarti tidak tampil.</div></div>
   </section>
   <section data-tab="cpns">

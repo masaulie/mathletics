@@ -696,6 +696,7 @@ function h_admin_pengaturan_simpan(): void
     set_setting('tka_label', mb_substr(post('tka_label'), 0, 60));
     set_setting('tka_info', mb_substr(post('tka_info'), 0, 500));
     set_setting('pengajar_nama', mb_substr(post('pengajar_nama'), 0, 120));
+    foreach (array_keys(SOSMED) as $k) set_setting('sosmed_' . $k, mb_substr(post('sosmed_' . $k), 0, 200));
     set_setting('pengajar_bio', mb_substr(post('pengajar_bio'), 0, 2000));
     set_setting('garansi', mb_substr(post('garansi'), 0, 1000));
     set_setting('testimoni', mb_substr(post('testimoni'), 0, 4000));

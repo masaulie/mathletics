@@ -298,7 +298,7 @@
       }, tunda + 450);
     }
 
-    if (!('IntersectionObserver' in window) || !document.querySelector('.cp-hero')) return;
+    if (!('IntersectionObserver' in window) || !document.querySelector('.pk-grid')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var target = document.querySelectorAll('.pk-kartu, .alurbelajar li, .cp-split, .pk-tabel-wrap, .soalcard, .calc, .skdcard, .peta-kol, .alur li, .faq details, .cp-wait, .sec-head');
     var io = new IntersectionObserver(function (es) {

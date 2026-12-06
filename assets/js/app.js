@@ -177,6 +177,60 @@
       }
     }
 
+    /* banner foto beranda: berganti otomatis, bisa dipilih dan dijeda */
+    document.querySelectorAll('[data-bn]').forEach(function (bn) {
+      var slides = [].slice.call(bn.querySelectorAll('.bn-slide'));
+      var nav = bn.parentElement.querySelector('.bn-nav');
+      if (slides.length < 2 || !nav) return;
+      var tabs = [].slice.call(nav.querySelectorAll('.bn-tab')), jeda = nav.querySelector('[data-jeda]');
+      var DURASI = 7000, aktif = 0, timer = null, ditahan = false;
+      var hemat = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var dijeda = hemat;
+      nav.style.setProperty('--bn-durasi', DURASI / 1000 + 's');
+      function ke(i) {
+        aktif = (i + slides.length) % slides.length;
+        slides.forEach(function (s, k) { s.classList.toggle('on', k === aktif); if (k === aktif) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+        tabs.forEach(function (t, k) { t.classList.toggle('on', k === aktif); t.setAttribute('aria-selected', k === aktif ? 'true' : 'false'); });
+        jalan();
+      }
+      function jalan() {
+        clearTimeout(timer);
+        nav.classList.remove('main');
+        if (dijeda || ditahan) return;
+        void nav.offsetWidth;   // ulang animasi garis kemajuan
+        nav.classList.add('main');
+        timer = setTimeout(function () { ke(aktif + 1); }, DURASI);
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { ke(k); }); });
+      nav.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        ke(aktif + (e.key === 'ArrowRight' ? 1 : -1));
+        tabs[aktif].focus();
+      });
+      if (jeda) {
+        jeda.setAttribute('aria-pressed', dijeda ? 'true' : 'false');
+        jeda.addEventListener('click', function () {
+          dijeda = !dijeda;
+          jeda.setAttribute('aria-pressed', dijeda ? 'true' : 'false');
+          jeda.setAttribute('aria-label', dijeda ? 'Lanjutkan pergantian banner' : 'Jeda pergantian banner');
+          jalan();
+        });
+      }
+      bn.addEventListener('mouseenter', function () { ditahan = true; jalan(); });
+      bn.addEventListener('mouseleave', function () { ditahan = false; jalan(); });
+      bn.addEventListener('focusin', function () { ditahan = true; jalan(); });
+      bn.addEventListener('focusout', function () { ditahan = false; jalan(); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(timer); nav.classList.remove('main'); } else jalan(); });
+      var x0 = null;
+      bn.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      bn.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) ke(aktif + (dx < 0 ? 1 : -1));
+      });
+      jalan();
+    });
+
     /* contoh soal dengan kunci di atribut data-kunci (halaman CPNS) */
     document.querySelectorAll('.soalcard[data-kunci]').forEach(function (c) {
       var kunci = c.getAttribute('data-kunci'), selesai = false, bh = c.querySelector('.bahas');
