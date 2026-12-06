@@ -21,7 +21,7 @@ foreach (preg_split('/\R/', trim(setting('testimoni'))) ?: [] as $baris) {
     if ($tn !== '' && $ti !== '') $testi[] = [$tn, $ti];
 }
 
-$title = 'Bimbel Matematika Online ' . $tkaLabel;
+$title = 'Kelas Matematika ' . $tkaLabel;
 $desc = 'Kelas Matematika online untuk ' . $tkaLabel . ($maks ? ', maksimal ' . $maks . ' siswa per kelas' : '') . '. Mulai dari tes diagnostik gratis, lalu belajar sesuai topik yang masih lemah.';
 
 $faq = [
@@ -33,7 +33,7 @@ $faq = [
 ];
 
 $schema = ['@context' => 'https://schema.org', '@graph' => [
-    ['@type' => 'EducationalOrganization', 'name' => setting('nama_usaha', 'Mathletics'), 'url' => abs_url(''), 'description' => $desc],
+    ['@type' => 'Course', 'name' => 'Kelas Matematika ' . $tkaLabel, 'description' => $desc, 'provider' => ['@type' => 'EducationalOrganization', 'name' => setting('nama_usaha', 'Mathletics'), 'url' => abs_url('')]],
     ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faq)],
 ]];
 ?>
@@ -156,7 +156,7 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
     <?php else: ?>
       <p class="mute">Paket belum dibuka. Coba tes diagnostik dulu<?= $wa ? ' atau tanya kami lewat WhatsApp' : '' ?>.</p>
     <?php endif; ?>
-    <p class="mute jenjang-lain">Anak di SD atau SMA? <a href="#jalur">Lihat jalur lain</a>.</p>
+    <p class="mute jenjang-lain">Anak di SD atau SMA, atau sedang menyiapkan CPNS? <a href="<?= h(url('') . '#program') ?>">Lihat semua program Mathletics</a>.</p>
   </div>
 </section>
 
@@ -194,35 +194,6 @@ $schema = ['@context' => 'https://schema.org', '@graph' => [
   </div>
 </section>
 <?php endif; ?>
-
-<section class="sec jalur-sec" id="jalur" aria-labelledby="jalurH">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Jalur belajar lain</span><h2 id="jalurH">Bukan anak SMP? Kami juga punya jalurnya.</h2></div>
-    <div class="jalur">
-      <article class="jalur-kartu">
-        <img src="<?= h(asset('img/sekolah.svg')) ?>" alt="Ilustrasi siswa SD, SMP, dan SMA berseragam" width="640" height="480" loading="lazy">
-        <div class="jalur-isi">
-          <span class="eyebrow">Sekolah &middot; SD, SMP, SMA</span>
-          <h3>Matematika sekolah, dari dasar sampai ujian akhir.</h3>
-          <p class="mute">Kelas TKA SMP sudah berjalan. SD dan SMA menyusul, tinggalkan nomor WhatsApp supaya kamu dikabari duluan.</p>
-          <div class="cta">
-            <a class="btn sm" href="#paket">Lihat kelas SMP</a>
-            <button type="button" class="btn sm ghost" data-jenjang="sekolah">Kabari untuk SD/SMA</button>
-          </div>
-        </div>
-      </article>
-      <article class="jalur-kartu gelap">
-        <img src="<?= h(asset('img/cpns-kartu.svg')) ?>" alt="Ilustrasi pegawai negeri sipil berseragam khaki di depan Monas" width="480" height="360" loading="lazy">
-        <div class="jalur-isi">
-          <span class="eyebrow eyebrow-w eyebrow-logo"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">Baru &middot; CPNS 2026</span>
-          <h3>Mau jadi PNS? Siapkan SKD-nya di sini.</h3>
-          <p>Materi TWK, TIU, TKP lengkap, ratusan soal berpembahasan, dan tryout simulasi CAT. Daftar akunnya gratis.</p>
-          <div class="cta"><a class="btn sm white" href="<?= h(cpns_url()) ?>">Buka situs CPNS <?= icon('arrow') ?></a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sec" id="tka">
   <div class="wrap">

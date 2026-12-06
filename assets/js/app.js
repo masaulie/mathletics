@@ -159,6 +159,7 @@
             dlg.close();
             var target = document.getElementById('paket');
             if (target) target.scrollIntoView({ behavior: 'smooth' });
+            else location.href = ML.base + '/tka-smp#paket';
           } else {
             dlg.querySelectorAll('.pjl button').forEach(function (x) { x.classList.toggle('on', x === b); });
             $('tungguJudul').textContent = b.getAttribute('data-nama');

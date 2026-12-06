@@ -53,11 +53,25 @@ function tka_tanggal(): string
 
 function h_home(): void
 {
+    $kelas = null;
+    foreach (paket_aktif_smp() as $p) if ($p['tipe'] === 'kelas') { $kelas = $p; break; }
+    $cpns = 0;
+    try {
+        cpns_siap();
+        $cpns = array_sum(cpns_jml_per_subtes());
+    } catch (Throwable $e) {
+        error_log('[mathletics home] ' . $e->getMessage());
+    }
+    view('landing', ['kelas' => $kelas, 'diag' => tes_diagnostik(), 'cpnsSoal' => $cpns]);
+}
+
+function h_tka_smp(): void
+{
     $paket = paket_aktif_smp();
     $kelas = null;
     foreach ($paket as $p) if ($p['tipe'] === 'kelas') { $kelas = $p; break; }
     $silabus = $kelas ? all('SELECT urut, judul, topik FROM pertemuan WHERE paket_id=? ORDER BY urut', [$kelas['id']]) : [];
-    view('beranda', ['paket' => $paket, 'diag' => tes_diagnostik(), 'kelas' => $kelas, 'silabus' => $silabus, 'tka' => tka_tanggal()]);
+    view('tka_smp', ['paket' => $paket, 'diag' => tes_diagnostik(), 'kelas' => $kelas, 'silabus' => $silabus, 'tka' => tka_tanggal()]);
 }
 
 function h_privasi(): void
@@ -82,7 +96,7 @@ function h_sitemap(): void
 {
     $u = [''];
     if (!is_cpns_host()) {
-        $u = array_merge($u, ['paket', 'tes', 'privasi', 'syarat']);
+        $u = array_merge($u, ['tka-smp', 'paket', 'tes', 'privasi', 'syarat']);
         foreach (all("SELECT slug FROM paket WHERE status='aktif'") as $p) $u[] = 'paket/' . $p['slug'];
     } else {
         $u = array_merge($u, cpns_sitemap());
@@ -211,6 +225,7 @@ function h_qris(): void
 }
 
 route('GET', '/', 'h_home');
+route('GET', '/tka-smp', 'h_tka_smp');
 route('GET', '/paket', 'h_paket_list');
 route('GET', '/paket/{slug}', 'h_paket_detail');
 route('POST', '/paket/{slug}', 'h_daftar_post');
