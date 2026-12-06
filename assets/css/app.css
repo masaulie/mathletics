@@ -1313,7 +1313,8 @@ body.cpns.login{padding-bottom:0}
 .pg-smp{--g1:rgba(37,99,235,.5);--g2:rgba(14,165,233,.4)}
 .pg-sma{--g1:rgba(71,85,105,.5);--g2:rgba(148,163,184,.5)}
 .pg-cpns{--g1:rgba(30,58,138,.55);--g2:rgba(234,179,8,.45)}
-.pg-foto{margin:0;background:#f3f4f7;aspect-ratio:4/3;overflow:hidden}
+.pg-foto{position:relative;margin:0;background:#f3f4f7;aspect-ratio:4/3;overflow:hidden}
+.pg-foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(251,113,133,.42) 0%,rgba(253,164,175,.18) 35%,rgba(255,228,230,0) 65%)}
 .pg-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease2)}
 .pg-card:hover .pg-foto img{transform:scale(1.03)}
 .pg-isi{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 1.2rem 1.25rem;flex:1}
