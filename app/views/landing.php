@@ -67,12 +67,12 @@ require __DIR__ . '/_banner.php';
     <div class="pg">
       <?php foreach ($program as $p): ?>
       <article class="pg-card pg-<?= strtolower($p['kode']) ?>">
-        <figure class="pg-foto"><span class="foto-wm" aria-hidden="true">Math<b>letics</b></span><img src="<?= h(asset('img/' . $p['img'])) ?>" alt="<?= h($p['alt']) ?>" width="800" height="600" loading="lazy"></figure>
-        <div class="pg-isi">
+        <figure class="pg-foto"><span class="foto-wm" aria-hidden="true">Math<b>letics</b></span><img src="<?= h(asset('img/' . $p['img'])) ?>" alt="<?= h($p['alt']) ?>" width="800" height="600" loading="lazy">
           <div class="pg-meta">
             <span class="pg-kode"><?php if ($p['kode'] === 'CPNS'): ?><img src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26"><?php endif; ?><?= h($p['kode']) ?></span>
             <span class="pg-status<?= $p['buka'] ? ' on' : '' ?>"><?= $p['buka'] ? 'Sudah dibuka' : 'Segera dibuka' ?></span>
-          </div>
+          </div></figure>
+        <div class="pg-isi">
           <h3><?= h($p['judul']) ?></h3>
           <p><?= h($p['isi']) ?></p>
           <?php if (!empty($p['harga'])): ?><p class="pg-harga">Mulai <b class="num"><?= h($p['harga']) ?></b></p><?php endif; ?>
