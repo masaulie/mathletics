@@ -9,9 +9,10 @@ $tombol = function (?array $c, string $kelas): string {
     $luar = str_starts_with($c[1], 'http');
     return '<a class="' . $kelas . '" href="' . h($c[1]) . '"' . ($c[2] ?? '') . ($luar ? ' rel="noopener"' : '') . '>' . h($c[0]) . ($kelas === 'btn' ? ' ' . icon('arrow') : '') . '</a>';
 };
+$math = true;   // KaTeX untuk rumus melayang
 $rumus = fn(string $img): array => str_contains($img, 'cpns')
-    ? ['TWK + TIU + TKP ≥ 311', '3, 7, 15, 31, 63']
-    : ['a² + b² = c²', 'f(x) = ax² + bx + c'];
+    ? ['$\Sigma$', '$\log_2 8 = 3$', '$u_n = 2u_{n-1} + 1$', '$\sqrt[3]{27} = 3$', '$x^2 - y^2 = (x+y)(x-y)$', '$\dfrac{a}{b} \times 100\%$']
+    : ['$\pi$', '$a^2 + b^2 = c^2$', '$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$', '$\sqrt{144} = 12$', '$(a+b)^2 = a^2 + 2ab + b^2$', '$\int_0^1 x\,dx = \tfrac{1}{2}$'];
 $credIc = ['book', 'shield', 'star'];
 ?>
 <section class="bn-sec" aria-roledescription="carousel" aria-label="Sorotan Mathletics">
@@ -27,13 +28,17 @@ $credIc = ['book', 'shield', 'star'];
             </picture>
             <span class="foto-wm" aria-hidden="true">Math<b>letics</b></span>
             <div class="bn-hias">
-              <?php foreach ($s['cred'] ?? [] as $k => [$cb, $cs]): ?>
-              <div class="bn-fc c<?= $k + 1 ?>" aria-hidden="true"><span class="bn-fc-ic"><?= icon($credIc[$k] ?? 'check') ?></span><span><b><?= h($cb) ?></b><small><?= h($cs) ?></small></span></div>
-              <?php endforeach; ?>
               <?php foreach ($rumus($s['img']) as $k => $r): ?><span class="bn-rm r<?= $k + 1 ?>" aria-hidden="true"><?= h($r) ?></span><?php endforeach; ?>
             </div>
             <?php if (!empty($s['tag'])): ?>
-            <p class="bn-nama"><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></p>
+            <div class="bn-nama">
+              <small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b>
+              <?php if (!empty($s['cred'])): ?>
+              <ul class="bn-pill" aria-hidden="true">
+                <?php foreach ($s['cred'] as $k => [$cb, $cs]): ?><li><?= icon($credIc[$k] ?? 'check') ?><span><b><?= h($cb) ?></b><small><?= h($cs) ?></small></span></li><?php endforeach; ?>
+              </ul>
+              <?php endif; ?>
+            </div>
             <?php endif; ?>
           </div>
           <div class="bn-isi">
