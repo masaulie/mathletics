@@ -11,6 +11,8 @@
       <h2><?= h($alur['judul']) ?></h2>
       <p class="mute sec-lead"><?= h($alur['lead']) ?></p>
     </div>
+    <div class="ad-card">
+    <div class="ad-head"><span class="ad-logo">Math<b>letics</b></span><span class="ad-head-t">Alur pendaftaran</span></div>
     <ol class="ad">
       <?php foreach ($alur['langkah'] as $i => [$j, $t]): ?>
       <li class="ad-step">
@@ -55,6 +57,7 @@
       </li>
       <?php endforeach; ?>
     </ol>
+    </div>
     <div class="ad-cta">
       <a class="btn" href="<?= h($alur['cta'][1]) ?>"><?= h($alur['cta'][0]) ?> <?= icon('arrow') ?></a>
       <?php if (!empty($alur['cta2'])): ?><a class="btn ghost" href="<?= h($alur['cta2'][1]) ?>"><?= h($alur['cta2'][0]) ?></a><?php endif; ?>

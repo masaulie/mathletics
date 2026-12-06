@@ -9,9 +9,9 @@ $tombol = function (?array $c, string $kelas): string {
     $luar = str_starts_with($c[1], 'http');
     return '<a class="' . $kelas . '" href="' . h($c[1]) . '"' . ($c[2] ?? '') . ($luar ? ' rel="noopener"' : '') . '>' . h($c[0]) . ($kelas === 'btn' ? ' ' . icon('arrow') : '') . '</a>';
 };
-$soal = fn(string $img): array => str_contains($img, 'cpns')
-    ? [['Deret TIU', '3, 7, 15, 31, ?', '63 (×2 + 1)']]
-    : [['Pythagoras', '3² + 4² = ?', '25 = 5²']];
+$rumus = fn(string $img): array => str_contains($img, 'cpns')
+    ? ['TWK + TIU + TKP ≥ 311', '3, 7, 15, 31, 63']
+    : ['a² + b² = c²', 'f(x) = ax² + bx + c'];
 $credIc = ['book', 'shield', 'star'];
 ?>
 <section class="bn-sec" aria-roledescription="carousel" aria-label="Sorotan Mathletics">
@@ -30,9 +30,7 @@ $credIc = ['book', 'shield', 'star'];
               <?php foreach ($s['cred'] ?? [] as $k => [$cb, $cs]): ?>
               <div class="bn-fc c<?= $k + 1 ?>" aria-hidden="true"><span class="bn-fc-ic"><?= icon($credIc[$k] ?? 'check') ?></span><span><b><?= h($cb) ?></b><small><?= h($cs) ?></small></span></div>
               <?php endforeach; ?>
-              <?php foreach ($soal($s['img']) as $k => [$sl, $sq, $sa]): ?>
-              <button type="button" class="bn-soal s<?= $k + 1 ?>" data-soal aria-label="<?= h($sl . ': ' . $sq . ' Ketuk untuk melihat jawaban') ?>"><small><?= h($sl) ?></small><span class="q"><?= h($sq) ?></span><span class="a"><?= h($sa) ?></span><em>Ketuk untuk jawaban</em></button>
-              <?php endforeach; ?>
+              <?php foreach ($rumus($s['img']) as $k => $r): ?><span class="bn-rm r<?= $k + 1 ?>" aria-hidden="true"><?= h($r) ?></span><?php endforeach; ?>
             </div>
             <?php if (!empty($s['tag'])): ?>
             <p class="bn-nama"><small><?= h($s['tag'][0]) ?></small><b><?= h($s['tag'][1]) ?></b></p>
