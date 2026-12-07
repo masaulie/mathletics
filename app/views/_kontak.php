@@ -13,7 +13,7 @@ $sosmed = sosmed_list();
         <p>Soal jadwal kelas, pilihan paket, cara bayar, atau akun yang belum masuk. Ceritakan saja kebutuhanmu, admin bantu sampai jelas.</p>
         <?php if ($waNo !== ''): ?>
           <a class="kt-wa" href="<?= h(wa_link($waNo, $waTeks)) ?>" rel="noopener">
-            <span class="kt-wa-ic"><?= icon('chat') ?></span>
+            <span class="kt-wa-ic"><?= wa_ikon() ?></span>
             <span><b>Chat admin via WhatsApp</b><small><?= h($waTampil) ?></small></span>
             <?= icon('arrow') ?>
           </a>

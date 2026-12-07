@@ -201,6 +201,9 @@
         timer = setTimeout(function () { ke(aktif + 1); }, DURASI);
       }
       tabs.forEach(function (t, k) { t.addEventListener('click', function () { ke(k); }); });
+      bn.querySelectorAll('[data-geser]').forEach(function (b) {
+        b.addEventListener('click', function () { ke(aktif + parseInt(b.getAttribute('data-geser'), 10)); b.blur(); ditahan = false; jalan(); });
+      });
       nav.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         ke(aktif + (e.key === 'ArrowRight' ? 1 : -1));
@@ -227,6 +230,65 @@
       });
       jalan();
     });
+
+    /* alur daftar di HP: carousel geser dengan titik dan panah */
+    document.querySelectorAll('[data-ad]').forEach(function (ol) {
+      var card = ol.closest('.ad-card'), steps = [].slice.call(ol.children), dots = card ? [].slice.call(card.querySelectorAll('.ad-dots i')) : [];
+      var mq = window.matchMedia('(max-width:859px)'), aktif = 0, t = null, sentuh = false;
+      function tandai() {
+        var i = Math.round(ol.scrollLeft / ol.clientWidth);
+        aktif = Math.max(0, Math.min(steps.length - 1, i));
+        dots.forEach(function (d, k) { d.classList.toggle('on', k === aktif); });
+      }
+      function ke(i) { aktif = (i + steps.length) % steps.length; ol.scrollTo({ left: aktif * ol.clientWidth, behavior: 'smooth' }); }
+      function auto() {
+        clearInterval(t);
+        if (!mq.matches || sentuh) return;
+        t = setInterval(function () { if (!document.hidden) ke(aktif + 1); }, 4500);
+      }
+      ol.addEventListener('scroll', function () { requestAnimationFrame(tandai); }, { passive: true });
+      ol.addEventListener('touchstart', function () { sentuh = true; clearInterval(t); }, { passive: true });
+      if (card) card.querySelectorAll('[data-ad-geser]').forEach(function (b) {
+        b.addEventListener('click', function () { sentuh = true; clearInterval(t); ke(aktif + parseInt(b.getAttribute('data-ad-geser'), 10)); });
+      });
+      dots.forEach(function (d, k) { d.addEventListener('click', function () { sentuh = true; clearInterval(t); ke(k); }); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) auto(); else clearInterval(t); }, { threshold: .4 }).observe(ol);
+      }
+      (mq.addEventListener ? mq.addEventListener('change', auto) : mq.addListener(auto));
+    });
+
+    /* kartu program: muncul bergiliran, kilau saat terlihat, miring mengikuti kursor */
+    var pgCards = [].slice.call(document.querySelectorAll('.pg-card'));
+    if (pgCards.length) {
+      document.documentElement.classList.add('pg-js');
+      pgCards.forEach(function (c, i) { c.style.setProperty('--i', i % 4); });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pg-in'); io.unobserve(e.target); } });
+        }, { threshold: .2 });
+        pgCards.forEach(function (c) { io.observe(c); });
+      } else pgCards.forEach(function (c) { c.classList.add('pg-in'); });
+      if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        pgCards.forEach(function (c) {
+          var f = c.querySelector('.pg-foto'), raf = 0;
+          c.addEventListener('pointermove', function (e) {
+            if (raf) return;
+            raf = requestAnimationFrame(function () {
+              raf = 0;
+              var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+              c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+              c.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+              if (f) { f.style.setProperty('--mx', (x * -10).toFixed(1) + 'px'); f.style.setProperty('--my', (y * -8).toFixed(1) + 'px'); }
+            });
+          });
+          c.addEventListener('pointerleave', function () {
+            c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
+            if (f) { f.style.removeProperty('--mx'); f.style.removeProperty('--my'); }
+          });
+        });
+      }
+    }
 
     /* contoh soal dengan kunci di atribut data-kunci (halaman CPNS) */
     document.querySelectorAll('.soalcard[data-kunci]').forEach(function (c) {

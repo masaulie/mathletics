@@ -55,6 +55,10 @@ $credIc = ['book', 'shield', 'star'];
         </article>
         <?php endforeach; ?>
       </div>
+      <?php if (count($slides) > 1): ?>
+      <button type="button" class="bn-arah kiri" data-geser="-1" aria-label="Banner sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="bn-arah kanan" data-geser="1" aria-label="Banner berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <?php endif; ?>
     </div>
     <?php if (count($slides) > 1): ?>
     <div class="bn-nav" role="tablist" aria-label="Pilih banner">

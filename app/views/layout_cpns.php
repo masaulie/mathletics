@@ -84,7 +84,7 @@ $belajar = $u && preg_match('#^/cpns/(dashboard|latihan|hasil|akun)(/|$)#', $rp)
   <a href="<?= h(cu('akun')) ?>"<?= $on('akun') ?>><?= icon('user') ?>Akun</a>
 </nav>
 <?php elseif ($wa): ?>
-<a class="wafab" href="<?= h(wa_link($wa, $waTeks)) ?>" rel="noopener" aria-label="Chat WhatsApp"><?= icon('chat') ?><span>Tanya via WhatsApp</span></a>
+<a class="wafab" href="<?= h(wa_link($wa, $waTeks)) ?>" rel="noopener" aria-label="Chat WhatsApp"><?= wa_ikon() ?><span>Tanya via WhatsApp</span></a>
 <?php endif; ?>
 <script defer src="<?= h(asset('js/cpns.js')) ?>"></script>
 </body>

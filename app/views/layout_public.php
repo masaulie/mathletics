@@ -52,7 +52,7 @@ $nama = setting('nama_usaha', 'Mathletics');
   </div>
 </footer>
 <?php if ($wa): ?>
-<a class="wafab" href="<?= h(wa_link($wa, 'Halo, saya mau tanya soal kelas Mathletics.')) ?>" rel="noopener" aria-label="Chat WhatsApp"><?= icon('chat') ?><span>Tanya via WhatsApp</span></a>
+<a class="wafab" href="<?= h(wa_link($wa, 'Halo, saya mau tanya soal kelas Mathletics.')) ?>" rel="noopener" aria-label="Chat WhatsApp"><?= wa_ikon() ?><span>Tanya via WhatsApp</span></a>
 <?php endif; ?>
 <?php require __DIR__ . '/_popup.php'; ?>
 </body>
