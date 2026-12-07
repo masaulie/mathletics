@@ -1559,7 +1559,7 @@ body.pub .bn-arah{-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;bac
 .bn-arah.kiri:hover{transform:translateX(-3px)}.bn-arah.kanan:hover{transform:translateX(3px)}
 .bn-arah:active{transform:scale(.92)}
 .bn-arah:focus-visible{outline:2px solid #e11d48;outline-offset:3px}
-@media(max-width:1023px){.bn{container-type:inline-size}.bn-arah{top:calc(40cqw - 1.25rem);width:2.5rem;height:2.5rem;margin-top:0;border-radius:.75rem}.bn-arah svg{width:17px;height:17px}.bn-arah.kiri{left:.55rem}.bn-arah.kanan{right:.55rem}}
+@media(max-width:1023px){.bn{container-type:inline-size}.bn-arah{top:calc(40 * var(--u) - 1.25rem);width:2.5rem;height:2.5rem;margin-top:0;border-radius:.75rem}.bn-arah svg{width:17px;height:17px}.bn-arah.kiri{left:.55rem}.bn-arah.kanan{right:.55rem}}
 
 /* ===== kartu program interaktif ===== */
 .pg{perspective:1100px}
@@ -1591,19 +1591,19 @@ body.pub .bn-arah{-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;bac
 @media(max-width:1179px){
   .bn{container-type:inline-size}
   .bn-cred{display:none}
-  .bn-nama{left:4cqw;right:3cqw;bottom:3.6cqw}
-  .bn-nama>small{font-size:clamp(.56rem,2.5cqw,.72rem)}
-  .bn-nama>b{font-size:clamp(1.2rem,7.4cqw,2.3rem);margin-top:.25rem}
-  .bn-pill{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:1.3cqw;list-style:none;margin:0;padding:0}
-  .bn-pill li{display:flex;align-items:center;gap:1.4cqw;padding:1.1cqw 2.2cqw 1.1cqw 1.6cqw;border-radius:2.4cqw;color:var(--ink);text-shadow:none;
+  .bn-nama{left:calc(4 * var(--u));right:calc(3 * var(--u));bottom:calc(3.6 * var(--u))}
+  .bn-nama>small{font-size:clamp(.56rem,calc(2.5 * var(--u)),.72rem)}
+  .bn-nama>b{font-size:clamp(1.2rem,calc(7.4 * var(--u)),2.3rem);margin-top:.25rem}
+  .bn-pill{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:calc(1.3 * var(--u));list-style:none;margin:0;padding:0}
+  .bn-pill li{display:flex;align-items:center;gap:calc(1.4 * var(--u));padding:calc(1.1 * var(--u)) calc(2.2 * var(--u)) calc(1.1 * var(--u)) calc(1.6 * var(--u));border-radius:calc(2.4 * var(--u));color:var(--ink);text-shadow:none;
     background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.9);
     box-shadow:0 8px 18px -10px rgba(225,29,72,.5),inset 0 1px 1px #fff;animation:pillMasuk .6s var(--ease2) both}
   .bn-pill li:nth-child(2){animation-delay:.12s}.bn-pill li:nth-child(3){animation-delay:.24s}
-  .bn-pill .ic{width:3.4cqw;height:3.4cqw;max-width:15px;max-height:15px;flex:none;color:#e11d48}
-  .bn-pill b{display:block;font:800 clamp(.5rem,2.75cqw,.76rem)/1.15 var(--f)}
-  .bn-pill small{display:block;font:600 clamp(.42rem,2.2cqw,.62rem)/1.2 var(--f);letter-spacing:0;text-transform:none;color:var(--mute)}
-  .bn-rm{font-size:clamp(.58rem,3.3cqw,1rem)}
-  .bn-rm.r1{font-size:clamp(1rem,6cqw,1.7rem)}
+  .bn-pill .ic{width:calc(3.4 * var(--u));height:calc(3.4 * var(--u));max-width:15px;max-height:15px;flex:none;color:#e11d48}
+  .bn-pill b{display:block;font:800 clamp(.5rem,calc(2.75 * var(--u)),.76rem)/1.15 var(--f)}
+  .bn-pill small{display:block;font:600 clamp(.42rem,calc(2.2 * var(--u)),.62rem)/1.2 var(--f);letter-spacing:0;text-transform:none;color:var(--mute)}
+  .bn-rm{font-size:clamp(.58rem,calc(3.3 * var(--u)),1rem)}
+  .bn-rm.r1{font-size:clamp(1rem,calc(6 * var(--u)),1.7rem)}
   .bn-mat .r1,.bn-cpns .r1{left:5%;top:17%}
   .bn-mat .r2{left:57%;top:5%}
   .bn-mat .r3{left:54%;top:15%}
@@ -1636,4 +1636,8 @@ body.pub .bn-arah{-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;bac
   .ad-dots i.on{width:1.6rem;background:linear-gradient(90deg,#fb7185,#e11d48)}
 }
 /* panah banner menyesuaikan lebar HP */
-@media(max-width:1023px){.bn-arah{width:clamp(2rem,9cqw,2.6rem);height:clamp(2rem,9cqw,2.6rem);top:calc(40cqw - clamp(1rem,4.5cqw,1.3rem))}}
+@media(max-width:1023px){.bn-arah{width:clamp(2rem,calc(9 * var(--u)),2.6rem);height:clamp(2rem,calc(9 * var(--u)),2.6rem);top:calc(40 * var(--u) - clamp(1rem,calc(4.5 * var(--u)),1.3rem))}}
+
+/* satuan lebar banner: cqw bila didukung, cadangan lebar layar untuk Safari lama (iOS 15 ke bawah) */
+.bn{--u:calc((min(100vw,1180px) - 2.5rem) / 100)}
+@supports(container-type:inline-size){.bn{--u:1cqw}}

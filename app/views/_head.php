@@ -13,6 +13,9 @@ $kanonik = $kanonik ?? abs_url(ltrim(current_path(), '/'));
 <title><?= h(($title ?? '') !== '' ? $title . ' · ' : '') ?><?= h($namaUsaha) ?></title>
 <meta name="description" content="<?= h($desc) ?>">
 <meta name="theme-color" content="#e11d48">
+<link rel="icon" href="<?= h(asset('img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+<link rel="icon" href="<?= h(asset('img/favicon-192.png')) ?>" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="<?= h(asset('img/apple-touch-icon.png')) ?>">
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex,nofollow">
 <?php else: ?>

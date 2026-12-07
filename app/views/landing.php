@@ -4,7 +4,7 @@ $cpnsLabel = $cpnsSoal >= 100 ? (floor($cpnsSoal / 50) * 50) . '+' : ($cpnsSoal 
 $hargaKelas = $kelas ? rupiah($kelas['harga']) : 'Rp350.000';
 $waTeks = 'Halo admin Mathletics, saya mau tanya soal kelas Matematika.';
 
-$title = 'Bimbel Matematika Online SD, SMP, SMA, dan Persiapan CPNS';
+$title = 'Bimbel Online TKA, SNBT, CPNS';
 $desc = 'Mathletics adalah bimbingan belajar Matematika online bersama Master Teacher alumni FMIPA Universitas Indonesia: kelas SD, TKA SMP, SMA dan UTBK, serta persiapan SKD CPNS.';
 
 $cred = [['Alumni', 'FMIPA Universitas Indonesia'], ['ASN', 'Kementerian Agama'], ['Peringkat 1', 'di formasi CPNS-nya']];
