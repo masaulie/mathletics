@@ -7,7 +7,7 @@ $waTeks = 'Halo admin Mathletics, saya mau tanya soal kelas Matematika.';
 $title = 'Bimbel Online TKA, SNBT, CPNS';
 $desc = 'Mathletics adalah bimbingan belajar Matematika online bersama Master Teacher alumni FMIPA Universitas Indonesia: kelas SD, TKA SMP, SMA dan UTBK, serta persiapan SKD CPNS.';
 
-$cred = [['Alumni', 'FMIPA Universitas Indonesia'], ['ASN', 'Kementerian Agama'], ['Peringkat 1', 'di formasi CPNS-nya']];
+$cred = [['Alumni', 'FMIPA Universitas Indonesia'], ['ASN', 'Kementerian Agama'], ['Peringkat #1', 'di tes pada formasi']];
 $slides = [
     ['tab' => 'Bimbel Matematika', 'kicker' => 'Bimbel Matematika SD, SMP, SMA',
      'judul' => 'Belajar Matematika langsung dari alumni Matematika UI.',

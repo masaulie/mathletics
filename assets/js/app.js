@@ -231,6 +231,32 @@
       jalan();
     });
 
+    /* navbar: menu HP dan penanda bagian yang sedang dibaca */
+    var navBtn = document.querySelector('.nav-menu'), navPanel = $('navPanel');
+    if (navBtn && navPanel) {
+      var tutupNav = function () { navPanel.hidden = true; navBtn.setAttribute('aria-expanded', 'false'); navBtn.setAttribute('aria-label', 'Buka menu'); };
+      navBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var buka = navPanel.hidden;
+        navPanel.hidden = !buka;
+        navBtn.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        navBtn.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
+      });
+      navPanel.addEventListener('click', function (e) { if (e.target.closest('a')) tutupNav(); });
+      document.addEventListener('click', function (e) { if (!navPanel.hidden && !navPanel.contains(e.target)) tutupNav(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !navPanel.hidden) { tutupNav(); navBtn.focus(); } });
+    }
+    var spy = [].slice.call(document.querySelectorAll('.nav-a[data-spy]')).map(function (a) { return [a, $(a.getAttribute('data-spy'))]; }).filter(function (x) { return x[1]; });
+    if (spy.length && 'IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          spy.forEach(function (x) { x[0].classList.toggle('on', x[1] === e.target); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      spy.forEach(function (x) { io2.observe(x[1]); });
+    }
+
     /* alur daftar di HP: carousel geser dengan titik dan panah */
     document.querySelectorAll('[data-ad]').forEach(function (ol) {
       var card = ol.closest('.ad-card'), steps = [].slice.call(ol.children), dots = card ? [].slice.call(card.querySelectorAll('.ad-dots i')) : [];

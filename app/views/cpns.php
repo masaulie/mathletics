@@ -29,7 +29,7 @@ $paket = [
      'cta' => $u ? 'Buka dasbor' : 'Daftar gratis', 'ctaHp' => $u ? 'Dasbor' : 'Daftar', 'href' => cu($u ? 'dashboard' : 'daftar')],
 ];
 $waTeks = 'Halo admin Mathletics, saya mau tanya soal persiapan CPNS.';
-$cred = [['Alumni', 'FMIPA Universitas Indonesia'], ['ASN', 'Kementerian Agama'], ['Peringkat 1', 'di formasi CPNS-nya']];
+$cred = [['Alumni', 'FMIPA Universitas Indonesia'], ['ASN', 'Kementerian Agama'], ['Peringkat #1', 'di tes pada formasi']];
 $slides = [
     ['tab' => 'Persiapan SKD CPNS', 'kicker' => 'Persiapan SKD CPNS 2026',
      'judul' => 'Siapkan SKD bersama ASN yang lolos di peringkat pertama.',

@@ -14,12 +14,21 @@ $nama = setting('nama_usaha', 'Mathletics');
   <div class="in">
     <a class="brand" href="<?= h(url('')) ?>" aria-label="<?= h($nama) ?>"><span>Math<b>letics</b></span></a>
     <nav class="nav" aria-label="Menu utama">
-      <a class="pillbtn opt" href="<?= h(url('') . '#program') ?>">Program</a>
-      <a class="pillbtn opt" href="<?= h(url('tka-smp')) ?>">Kelas SMP</a>
-      <a class="pillbtn opt" href="<?= h(url('tes')) ?>">Tes gratis</a>
-      <a class="pillbtn cpnsbtn" href="<?= h(cpns_url()) ?>"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26">CPNS</a>
-      <?php if ($u): ?><a class="pillbtn solid" href="<?= h(url(home_for($u))) ?>">Buka akun</a><?php else: ?><a class="pillbtn solid" href="<?= h(url('masuk')) ?>"><?= icon('out') ?>&nbsp;Masuk</a><?php endif; ?>
+      <div class="nav-grup">
+        <a class="nav-a" href="<?= h(url('') . '#program') ?>" data-spy="program">Program</a>
+        <a class="nav-a" href="<?= h(url('') . '#daftar') ?>" data-spy="daftar">Cara daftar</a>
+        <a class="nav-a" href="<?= h(url('') . '#kontak') ?>" data-spy="kontak">Hubungi admin</a>
+      </div>
+      <a class="pillbtn cpnsbtn" href="<?= h(cpns_url()) ?>"><img class="korpri-ic" src="<?= h(asset('img/korpri.webp')) ?>" alt="" width="29" height="26"><span>CPNS</span></a>
+      <?php if ($u): ?><a class="pillbtn solid" href="<?= h(url(home_for($u))) ?>">Buka akun</a><?php else: ?><a class="pillbtn solid" href="<?= h(url('masuk')) ?>"><?= icon('out') ?><span>Masuk</span></a><?php endif; ?>
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="navPanel" aria-label="Buka menu"><i></i><i></i><i></i></button>
     </nav>
+  </div>
+  <div class="nav-panel" id="navPanel" hidden>
+    <a href="<?= h(url('') . '#program') ?>"><b>Program</b><small>SD, SMP, SMA, dan CPNS</small></a>
+    <a href="<?= h(url('') . '#daftar') ?>"><b>Cara daftar</b><small>Isi formulir, bayar, terima akun</small></a>
+    <a href="<?= h(url('') . '#kontak') ?>"><b>Hubungi admin</b><small>Tanya langsung via WhatsApp</small></a>
+    <a href="<?= h(url('') . '#sosmed') ?>"><b>Media sosial</b><small>Ikuti @mathletics.id</small></a>
   </div>
 </header>
 <?php $fl = flash_html(flashes()); if ($fl !== '') echo '<div class="wrap flashwrap">' . $fl . '</div>'; ?>

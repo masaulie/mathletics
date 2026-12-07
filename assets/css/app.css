@@ -1641,3 +1641,41 @@ body.pub .bn-arah{-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;bac
 /* satuan lebar banner: cqw bila didukung, cadangan lebar layar untuk Safari lama (iOS 15 ke bawah) */
 .bn{--u:calc((min(100vw,1180px) - 2.5rem) / 100)}
 @supports(container-type:inline-size){.bn{--u:1cqw}}
+
+/* ===== navbar mengikuti isi beranda ===== */
+#program,#daftar,#kontak,#sosmed{scroll-margin-top:92px}
+.liquid .in{position:relative}
+.nav{gap:.5rem}
+.nav-grup{display:flex;align-items:center;gap:.15rem;padding:.25rem;border-radius:.95rem;background:linear-gradient(180deg,rgba(255,241,242,.8),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(225,29,72,.1),inset 0 1px 1px #fff}
+.nav-a{position:relative;height:32px;display:inline-flex;align-items:center;padding:0 .85rem;border-radius:.7rem;font:700 .78rem var(--f);color:var(--ink2);text-decoration:none;transition:color .25s,background .25s,box-shadow .25s}
+.nav-a:hover{color:var(--r600);background:rgba(255,255,255,.85)}
+.nav-a.on{color:var(--r700);background:#fff;box-shadow:0 4px 12px -6px rgba(225,29,72,.45),inset 0 0 0 1px rgba(225,29,72,.14)}
+.liquid .pillbtn{border-radius:.85rem}
+.pillbtn.solid{gap:.35rem}
+.nav-menu{display:none}
+.nav-panel{display:none}
+@media(max-width:860px){
+  .nav-grup{display:none}
+  .nav{gap:.35rem}
+  .liquid .pillbtn{height:36px;padding:0 .75rem;font-size:.72rem}
+  .nav-menu{display:inline-grid;place-content:center;gap:4px;width:38px;height:36px;padding:0;border-radius:.8rem;cursor:pointer;
+    background:linear-gradient(180deg,rgba(255,241,242,.95),rgba(254,205,211,.6));border:1px solid #fff;box-shadow:inset 0 0 0 1px rgba(225,29,72,.14),0 6px 14px -8px rgba(225,29,72,.45)}
+  .nav-menu i{display:block;width:16px;height:2px;border-radius:2px;background:var(--r700);transition:transform .3s var(--ease2),opacity .2s}
+  .nav-menu[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav-menu[aria-expanded=true] i:nth-child(2){opacity:0}
+  .nav-menu[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-panel{display:grid;gap:.3rem;max-width:1180px;margin:.45rem auto 0;padding:.45rem;pointer-events:auto;border-radius:1.25rem;background:#fff;border:1px solid #fff;
+    box-shadow:0 18px 40px -16px rgba(15,23,42,.3),-14px 20px 40px -26px rgba(225,29,72,.5);transform-origin:top;animation:panelBuka .28s var(--ease2)}
+  .nav-panel[hidden]{display:none}
+  .nav-panel a{display:flex;flex-direction:column;gap:.1rem;padding:.7rem .85rem;border-radius:.85rem;text-decoration:none;color:var(--ink)}
+  .nav-panel a:active,.nav-panel a:hover{background:var(--r50)}
+  .nav-panel b{font:800 .9rem var(--f)}
+  .nav-panel small{font-size:.74rem;color:var(--mute)}
+}
+@media(max-width:380px){
+  .liquid .in{padding-left:.75rem}
+  .brand{font-size:1.05rem}
+  .liquid .pillbtn{padding:0 .6rem}
+  .cpnsbtn span{display:none}
+}
+@keyframes panelBuka{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
