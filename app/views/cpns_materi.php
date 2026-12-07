@@ -24,7 +24,7 @@ $no = 0;
   </div>
 </section>
 
-<?php foreach (CPNS_URUT as $k): if (empty($grup[$k])) continue; ?>
+<?php foreach (CPNS_URUT as $k): $js = $jalur['sub'][$k]; if (!$js['unit']) continue; ?>
 <section class="sec subtes-sec" id="<?= strtolower($k) ?>">
   <div class="wrap">
     <header class="subtes-head">
@@ -34,24 +34,32 @@ $no = 0;
         <p class="mute"><?= h($info[$k]) ?> <b><?= CPNS_JUMLAH[$k] ?> soal di SKD, ambang batas <?= CPNS_AMBANG[$k] ?>.</b></p>
       </div>
     </header>
-    <?php foreach ($grup[$k] as $kel => $list): ?>
-      <?php if ($kel !== '-'): ?><h3 class="kelompok"><?= h($kel) ?></h3><?php endif; ?>
-      <div class="babgrid">
-        <?php foreach ($list as $b): $no++; $p = $prog[(int)$b['id']] ?? null; $n = $jml[(int)$b['id']] ?? 0; $pct = $p && $n ? min(100, (int)round($p['n'] / $n * 100)) : 0; ?>
-        <article class="babcard">
-          <span class="bab-no num"><?= str_pad((string)$no, 2, '0', STR_PAD_LEFT) ?></span>
-          <h4><a href="<?= h(cu('materi/' . $b['slug'])) ?>"><?= h($b['judul']) ?></a></h4>
-          <p class="mute"><?= h($b['ringkas']) ?></p>
-          <div class="bab-meta"><span><?= icon('list') ?><?= $n ?> soal</span><?php if ($p): ?><span class="ok"><?= icon('check') ?><?= cpns_akurasi($p, $k) ?>% akurat</span><?php endif; ?></div>
-          <?php if ($u): ?><div class="bar thin" title="<?= $pct ?>% soal sudah dikerjakan"><i style="width:<?= $pct ?>%"></i></div><?php endif; ?>
-          <div class="bab-aksi">
-            <a class="btn sm ghost" href="<?= h(cu('materi/' . $b['slug'])) ?>">Baca materi</a>
-            <a class="btn sm" href="<?= h(cu('latihan/' . $b['slug'])) ?>">Latihan</a>
-          </div>
-        </article>
-        <?php endforeach; ?>
-      </div>
-    <?php endforeach; ?>
+    <div class="mu-grid">
+      <?php foreach ($js['unit'] as $un): ?>
+      <article class="mu w-<?= h($un['warna']) ?>">
+        <header class="mu-h">
+          <small><?= h($k) ?> &middot; Unit <?= $un['no'] ?></small>
+          <h3><?= h($un['judul']) ?></h3>
+          <?php if ($u): ?><span class="mu-p"><i style="width:<?= $un['total'] ? round($un['selesai'] / $un['total'] * 100) : 0 ?>%"></i></span><small class="mu-pt"><?= $un['selesai'] ?>/<?= $un['total'] ?> langkah tuntas</small><?php else: ?><small class="mu-pt"><?= count($un['babs']) ?> bab &middot; <?= $un['total'] ?> langkah</small><?php endif; ?>
+        </header>
+        <ol class="mu-bab">
+          <?php foreach ($un['babs'] as $b): $no++; $ls = $jalur['bab'][(int)$b['id']] ?? []; $n = $jml[(int)$b['id']] ?? 0; $done = count(array_filter($ls, fn($l) => $l['selesai'])); $tuntas = $ls && $done === count($ls); ?>
+          <li class="<?= $tuntas ? 'tuntas' : ($done ? 'jalan' : '') ?>">
+            <a class="mu-no" href="<?= h(cu('materi/' . $b['slug'])) ?>" aria-hidden="true" tabindex="-1"><?= $tuntas ? icon('check') : str_pad((string)$no, 2, '0', STR_PAD_LEFT) ?></a>
+            <div class="mu-t">
+              <h4><a href="<?= h(cu('materi/' . $b['slug'])) ?>"><?= h($b['judul']) ?></a></h4>
+              <p><?= h($b['ringkas']) ?></p>
+              <div class="mu-langkah" aria-label="Langkah bab">
+                <?php foreach ($ls as $l): ?><a class="<?= $l['selesai'] ? 'ok' : '' ?> j-<?= $l['jenis'] ?>" href="<?= h($l['url']) ?>" title="<?= h($l['judul']) ?>"><?= $l['jenis'] === 'baca' ? 'Baca' : 'L' . $l['set'] ?></a><?php endforeach; ?>
+                <span class="mu-n"><?= $n ?> soal</span>
+              </div>
+            </div>
+          </li>
+          <?php endforeach; ?>
+        </ol>
+      </article>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 <?php endforeach; ?>

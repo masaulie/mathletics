@@ -6,7 +6,7 @@
   function post(url, data) {
     var fd = new FormData();
     Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-    return fetch(url, { method: 'POST', body: fd, headers: { 'X-CSRF': (window.ML || {}).csrf || '' }, credentials: 'same-origin' });
+    return fetch(url, { method: 'POST', body: fd, headers: { 'X-CSRF': (window.ML || {}).csrf || '' }, credentials: 'same-origin', keepalive: true });
   }
   /* kelas tombol opsi setelah dijawab */
   function tandai(ul, s, pilih) {
@@ -40,105 +40,130 @@
     });
 
     /* ---------- latihan per bab ---------- */
-    var ld = $('ltData');
+    /* ---------- latihan mode fokus: pilih, periksa, lanjut ---------- */
+    var ld = $('lsData');
     if (ld) (function () {
       var D = JSON.parse(ld.textContent), S = D.soal, tkp = D.sub === 'TKP';
       if (!S.length) return;
-      var jawab = {}, baru = {};
-      S.forEach(function (s) { if (s.sudah) jawab[s.id] = s.sudah; });
-      var urut = S.map(function (_, i) { return i; }), pos = 0, filter = 'semua';
-      var peta = $('ltPeta');
-      S.forEach(function (s, i) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
-        b.addEventListener('click', function () { setFilter('semua'); pos = i; render(); });
-        peta.appendChild(b);
-      });
-      function status(s) {
-        var p = jawab[s.id]; if (!p) return '';
-        var n = nilaiOf(s, p);
-        return tkp ? (n === 5 ? 'ok' : (n >= 3 ? 'mid' : 'no')) : (n ? 'ok' : 'no');
-      }
-      function paint() {
-        var benar = 0, dij = 0, tot = 0;
-        S.forEach(function (s, i) {
-          var st = status(s), b = peta.children[i];
-          b.className = (st ? 'st-' + st : '') + (urut[pos] === i ? ' cur' : '');
-          if (jawab[s.id]) { dij++; var n = nilaiOf(s, jawab[s.id]); tot += n; if (!tkp && n) benar++; }
-        });
-        $('ltBenar').textContent = tkp ? (dij ? (tot / dij).toFixed(1).replace('.', ',') : '0') : benar;
-        $('ltBar').style.width = Math.round(dij / S.length * 100) + '%';
-      }
-      function setFilter(f) {
-        filter = f;
-        document.querySelectorAll('.lt-filter button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
-        urut = S.map(function (_, i) { return i; }).filter(function (i) {
-          var s = S[i];
-          if (f === 'belum') return !jawab[s.id];
-          if (f === 'salah') return jawab[s.id] && status(s) !== 'ok';
-          return true;
-        });
-        pos = 0;
-      }
-      document.querySelectorAll('.lt-filter button').forEach(function (b) {
-        b.addEventListener('click', function () { setFilter(b.getAttribute('data-f')); render(); });
-      });
+      var pos = 0, pilih = null, fase = 'pilih', benar = 0, total = 0, dijawab = 0, runtun = 0, salah = 0, t0 = Date.now();
+      var bawah = $('lsBawah'), btn = $('lsPeriksa'), lewati = $('lsLewati'), bar = $('lsBar');
       function render() {
-        var card = $('ltCard');
-        if (!urut.length) {
-          $('ltNo').textContent = ''; $('ltStatus').textContent = '';
-          $('ltTeks').innerHTML = filter === 'belum' ? '<b>Semua soal sudah kamu kerjakan.</b> Keren! Coba saring "Perlu diulang" atau lanjut ke bab berikutnya.' : '<b>Tidak ada soal yang perlu diulang.</b> Akurasimu di bab ini sempurna.';
-          $('ltOpsi').innerHTML = ''; $('ltBahas').style.display = 'none';
-          $('ltPos').textContent = 0; $('ltTot').textContent = 0; paint(); return;
-        }
-        var i = urut[pos], s = S[i], p = (filter === 'salah' && !baru[s.id]) ? null : jawab[s.id];
-        $('ltPos').textContent = pos + 1; $('ltTot').textContent = urut.length;
-        $('ltNo').textContent = 'Soal ' + (i + 1);
-        $('ltTeks').innerHTML = s.teks;
-        var ul = $('ltOpsi'); ul.innerHTML = '';
-        K.forEach(function (k) {
+        var s = S[pos]; pilih = null; fase = 'pilih';
+        $('lsTeks').innerHTML = s.teks;
+        var ul = $('lsOpsi'); ul.innerHTML = '';
+        K.forEach(function (k, i) {
           var li = document.createElement('li'), b = document.createElement('button');
           b.type = 'button'; b.setAttribute('data-k', k);
-          b.innerHTML = '<span class="k">' + k + '</span><span class="ot">' + s.opsi[k] + '</span>';
+          b.innerHTML = '<span class="k">' + (i + 1) + '</span><span class="ot">' + s.opsi[k] + '</span>';
           if (/^<img/.test(s.opsi[k])) b.classList.add('opimg');
-          b.addEventListener('click', function () { jawabSoal(s, k); });
+          b.addEventListener('click', function () { pilihOpsi(k); });
           li.appendChild(b); ul.appendChild(li);
         });
-        var bh = $('ltBahas');
-        if (p) {
-          tandai(ul, s, p);
-          var n = nilaiOf(s, p);
-          $('ltStatus').textContent = tkp ? 'Skor ' + n + ' dari 5' : (n ? 'Benar' : 'Belum tepat');
-          $('ltStatus').className = 'lt-st ' + status(s);
-          bh.innerHTML = '<b>Pembahasan.</b> ' + (s.bahas || 'Pembahasan belum tersedia.');
-          bh.style.display = 'block';
-        } else { $('ltStatus').textContent = ''; bh.style.display = 'none'; }
-        $('ltPrev').disabled = pos === 0;
-        $('ltNext').textContent = pos >= urut.length - 1 ? 'Selesai, kembali ke materi' : 'Soal berikutnya →';
-        paint(); math(card);
+        bawah.className = 'ls-bawah'; btn.textContent = 'Periksa'; btn.disabled = true; lewati.hidden = false;
+        $('lsSoal').classList.remove('masuk'); void $('lsSoal').offsetWidth; $('lsSoal').classList.add('masuk');
+        math($('lsSoal'));
       }
-      function jawabSoal(s, k) {
-        if (jawab[s.id] && !(filter === 'salah' && !baru[s.id])) return;
-        baru[s.id] = true; jawab[s.id] = k; render();
-        var sv = $('ltSaved'); sv.textContent = 'Menyimpan...';
-        post(D.url, { soal: s.id, pilihan: k }).then(function (r) { sv.textContent = r.ok ? 'Tersimpan' : 'Gagal menyimpan, coba muat ulang halaman.'; })
-          .catch(function () { sv.textContent = 'Koneksi putus. Jawaban ini belum tersimpan.'; });
+      function pilihOpsi(k) {
+        if (fase !== 'pilih') return;
+        pilih = k; btn.disabled = false;
+        $('lsOpsi').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
       }
-      $('ltPrev').addEventListener('click', function () { if (pos > 0) { pos--; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
-      $('ltNext').addEventListener('click', function () {
-        if (pos >= urut.length - 1) { var a = document.querySelector('.crumbs a:nth-of-type(2)'); if (a) location.href = a.href; return; }
-        pos++; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      function periksa() {
+        var s = S[pos], n = nilaiOf(s, pilih), ok = tkp ? n >= 4 : n === 1;
+        fase = 'cek'; dijawab++; total += n; if (!tkp && n) benar++;
+        tandai($('lsOpsi'), s, pilih);
+        if (ok) runtun++; else { runtun = 0; salah++; }
+        var rt = $('lsRuntun');
+        if (runtun >= 2) { rt.textContent = runtun + ' beruntun'; rt.classList.remove('pop'); void rt.offsetWidth; rt.classList.add('pop'); } else rt.textContent = '';
+        bawah.className = 'ls-bawah ' + (ok ? 'benar' : (tkp && n === 3 ? 'cukup' : 'salah'));
+        $('lsUmpanJudul').textContent = tkp ? (n === 5 ? 'Sangat ideal! Skor 5' : 'Skor ' + n + ' dari 5') : (ok ? pujian() : 'Kurang tepat. Jawaban: ' + s.benar);
+        $('lsBahas').innerHTML = s.bahas || '';
+        math($('lsBahas'));
+        btn.textContent = pos >= S.length - 1 ? 'Selesai' : 'Lanjut'; lewati.hidden = true;
+        majuBar(pos + 1);
+        post(D.url, { soal: s.id, pilihan: pilih }).catch(function () { $('lsUmpanJudul').textContent += ' (belum tersimpan, cek koneksi)'; });
+      }
+      function pujian() { var p = ['Benar! Mantap.', 'Tepat sekali!', 'Keren, benar!', 'Betul!', 'Hebat, lanjut!']; return p[Math.floor(Math.random() * p.length)]; }
+      function majuBar(n) { bar.querySelector('i').style.width = (n / S.length * 100) + '%'; bar.setAttribute('aria-valuenow', n); }
+      function lanjut() { if (pos >= S.length - 1) return selesai(); pos++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      function selesai() {
+        $('lsSoal').hidden = true; bawah.hidden = true;
+        var ak = dijawab ? Math.round((tkp ? total / (dijawab * 5) : benar / dijawab) * 100) : 0;
+        var dt = Math.round((Date.now() - t0) / 1000);
+        $('lsAkurasi').textContent = ak + '%';
+        $('lsBenar').textContent = tkp ? (dijawab ? (total / dijawab).toFixed(1).replace('.', ',') : '0') : benar + '/' + dijawab;
+        $('lsWaktu').textContent = Math.floor(dt / 60) + ':' + String(dt % 60).padStart(2, '0');
+        $('lsJudulAkhir').textContent = ak >= 90 ? 'Sempurna!' : (ak >= 70 ? 'Langkah selesai!' : 'Selesai, terus berlatih!');
+        $('lsKetAkhir').textContent = ak >= 70 ? 'Satu langkah lagi tuntas di jalur belajarmu.' : 'Langkahnya tetap tercatat. Ulangi soal yang salah supaya makin mantap.';
+        if (salah && !tkp || (tkp && ak < 80)) $('lsUlang').hidden = false;
+        $('lsAkhir').hidden = false; $('lsAkhir').classList.add('masuk');
+        majuBar(S.length);
+      }
+      btn.addEventListener('click', function () { if (fase === 'pilih' && pilih) periksa(); else if (fase === 'cek') lanjut(); });
+      lewati.addEventListener('click', function () { if (fase !== 'pilih') return; S.push(S.splice(pos, 1)[0]); render(); });
       document.addEventListener('keydown', function (e) {
-        if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey || !urut.length) return;
-        var k = e.key.toUpperCase();
-        if (K.indexOf(k) > -1) jawabSoal(S[urut[pos]], k);
-        else if (e.key === 'ArrowRight') $('ltNext').click();
-        else if (e.key === 'ArrowLeft') $('ltPrev').click();
+        if (e.metaKey || e.ctrlKey || e.altKey || $('lsSoal').hidden) return;
+        var i = ['1', '2', '3', '4', '5'].indexOf(e.key), j = K.indexOf(e.key.toUpperCase());
+        if (i > -1) pilihOpsi(K[i]); else if (j > -1) pilihOpsi(K[j]);
+        else if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
       });
-      var firstOpen = S.findIndex(function (s) { return !jawab[s.id]; });
-      pos = firstOpen > 0 ? firstOpen : 0;
       render();
     })();
+
+    /* ---------- jalur belajar di dasbor ---------- */
+    var jl = document.querySelector('.jl-main');
+    if (jl) (function () {
+      var tabs = [].slice.call(jl.querySelectorAll('.jl-tab')), subs = [].slice.call(jl.querySelectorAll('.jl-sub'));
+      function pilihSub(k) {
+        tabs.forEach(function (t) { var on = t.getAttribute('data-sub') === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        subs.forEach(function (s) { s.hidden = s.getAttribute('data-sub') !== k; });
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { tutup(); pilihSub(t.getAttribute('data-sub')); }); });
+      var buka = null;
+      function tutup() { if (!buka) return; buka.querySelector('.jl-pop').hidden = true; buka.querySelector('.jl-btn').setAttribute('aria-expanded', 'false'); buka.classList.remove('buka'); buka = null; }
+      jl.querySelectorAll('.jl-node').forEach(function (n) {
+        n.querySelector('.jl-btn').addEventListener('click', function (e) {
+          e.stopPropagation();
+          var sama = buka === n; tutup(); if (sama) return;
+          n.querySelector('.jl-pop').hidden = false; n.querySelector('.jl-btn').setAttribute('aria-expanded', 'true'); n.classList.add('buka'); buka = n;
+        });
+      });
+      document.addEventListener('click', function (e) { if (buka && !buka.contains(e.target)) tutup(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+      // arahkan ke langkah tertentu (#b3-s2) atau ke langkah aktif
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target || !target.classList.contains('jl-node')) target = jl.querySelector('.jl-sub:not([hidden]) .st-aktif');
+      if (target) {
+        var sub = target.closest('.jl-sub'); if (sub) pilihSub(sub.getAttribute('data-sub'));
+        if (location.hash) target.classList.add('sorot');
+        setTimeout(function () { target.scrollIntoView({ block: 'center', behavior: location.hash ? 'smooth' : 'auto' }); if (!location.hash) window.scrollTo(0, 0); }, 120);
+      }
+    })();
+
+    /* ---------- bab dibaca sampai akhir: tandai langkah "Baca materi" selesai ---------- */
+    var akhirBab = document.querySelector('[data-baca]');
+    if (akhirBab && 'IntersectionObserver' in window) {
+      var tercatat = false, mulaiBaca = Date.now();
+      var catat = function () {
+        if (tercatat) return; tercatat = true;
+        post(akhirBab.getAttribute('data-baca-url'), { bab: akhirBab.getAttribute('data-baca') }).then(function (r) {
+          if (r.ok) document.querySelectorAll('[data-langkah-baca]').forEach(function (x) { x.classList.add('st-selesai'); x.classList.remove('st-aktif'); });
+        }).catch(function () { tercatat = false; });
+      };
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && Date.now() - mulaiBaca > 15000) catat(); }).observe(akhirBab);
+      document.querySelectorAll('[data-selesai-baca]').forEach(function (a) { a.addEventListener('click', catat); });
+    }
+
+    /* ---------- catat waktu belajar aktif (tiap 30 detik saat tab terbuka dan dipakai) ---------- */
+    var detakUrl = document.body.getAttribute('data-detak');
+    if (detakUrl) {
+      var aktifTerakhir = Date.now();
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function () { aktifTerakhir = Date.now(); }, { passive: true }); });
+      setInterval(function () {
+        if (document.hidden || Date.now() - aktifTerakhir > 120000) return;
+        post(detakUrl, {}).catch(function () { });
+      }, 30000);
+    }
 
     /* ---------- tryout simulasi CAT ---------- */
     var cd = $('catData');

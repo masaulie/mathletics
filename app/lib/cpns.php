@@ -5,7 +5,7 @@ declare(strict_types=1);
    Platform belajar CPNS (cpns.mathletics.id, juga /cpns di domain utama)
    ===================================================================== */
 
-const CPNS_SKEMA = '1';
+const CPNS_SKEMA = '2';
 const CPNS_URUT = ['TWK', 'TIU', 'TKP'];
 const CPNS_NAMA = ['TWK' => 'Tes Wawasan Kebangsaan', 'TIU' => 'Tes Intelegensia Umum', 'TKP' => 'Tes Karakteristik Pribadi'];
 const CPNS_AMBANG = ['TWK' => 65, 'TIU' => 80, 'TKP' => 166];
@@ -95,6 +95,18 @@ function cpns_tabel(bool $mysql): array
   nilai TINYINT NOT NULL DEFAULT 0,
   waktu DATETIME NOT NULL,
   PRIMARY KEY (user_id, soal_id)
+)$e"],
+        'cpns_baca' => ["CREATE TABLE cpns_baca (
+  user_id INT NOT NULL,
+  bab_id INT NOT NULL,
+  waktu DATETIME NOT NULL,
+  PRIMARY KEY (user_id, bab_id)
+)$e"],
+        'cpns_waktu' => ["CREATE TABLE cpns_waktu (
+  user_id INT NOT NULL,
+  tgl DATE NOT NULL,
+  detik INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, tgl)
 )$e"],
         'cpns_premium' => ["CREATE TABLE cpns_premium (
   user_id INT NOT NULL PRIMARY KEY,
@@ -395,7 +407,7 @@ function cpns_akurasi(array $p, string $subtes): int
 function h_cpns_materi(): void
 {
     cpns_siap();
-    view('cpns_materi', ['babs' => cpns_bab_semua(), 'jml' => cpns_jml_soal(), 'prog' => cpns_progres(me())], 'cpns');
+    view('cpns_materi', ['babs' => cpns_bab_semua(), 'jml' => cpns_jml_soal(), 'prog' => cpns_progres(me()), 'jalur' => cpns_jalur(me())], 'cpns');
 }
 
 function h_cpns_bab(array $a): void
@@ -412,6 +424,7 @@ function h_cpns_bab(array $a): void
     $contoh = all('SELECT * FROM cpns_soal WHERE bab_id=? AND aktif=1 AND contoh=1 ORDER BY id LIMIT 4', [$b['id']]);
     if (!$contoh) $contoh = all('SELECT * FROM cpns_soal WHERE bab_id=? AND aktif=1 ORDER BY id LIMIT 2', [$b['id']]);
     $u = me();
+    $jl = cpns_jalur($u);
     view('cpns_bab', [
         'b' => $b, 'sama' => $sama,
         'prev' => $idx !== false && $idx > 0 ? $sama[$idx - 1] : null,
@@ -419,6 +432,8 @@ function h_cpns_bab(array $a): void
         'contoh' => array_map(fn($s) => cpns_soal_js($s, $b['subtes'], true), $contoh),
         'jml' => (int)val('SELECT COUNT(*) FROM cpns_soal WHERE bab_id=? AND aktif=1', [$b['id']]),
         'prog' => cpns_progres($u)[(int)$b['id']] ?? null,
+        'langkah' => $u ? ($jl['bab'][(int)$b['id']] ?? []) : [],
+        'unit' => $jl['unitBab'][(int)$b['id']] ?? null,
         'math' => true,
     ], 'cpns');
 }
@@ -618,7 +633,10 @@ function h_cpns_dashboard(): void
     $riwayat = all('SELECT se.*, t.judul, t.jenis FROM cpns_sesi se JOIN cpns_tryout t ON t.id=se.tryout_id WHERE se.user_id=? AND se.selesai IS NOT NULL ORDER BY se.id DESC LIMIT 8', [$u['id']]);
     $jalan = one('SELECT se.token, t.judul FROM cpns_sesi se JOIN cpns_tryout t ON t.id=se.tryout_id WHERE se.user_id=? AND se.selesai IS NULL AND se.batas > ? ORDER BY se.id DESC LIMIT 1', [$u['id'], now()]);
     $tryoutGratis = one("SELECT * FROM cpns_tryout WHERE status='aktif' AND premium=0 AND jenis='SKD' ORDER BY urut, id LIMIT 1");
-    view('cpns_dashboard', compact('u', 'babs', 'jml', 'prog', 'sub', 'saran', 'saranLemah', 'riwayat', 'jalan', 'tryoutGratis') + ['premium' => cpns_premium_sampai((int)$u['id'])], 'cpns');
+    $jalur = cpns_jalur($u);
+    $akt = cpns_aktivitas((int)$u['id']);
+    $detik = cpns_detik_total((int)$u['id']);
+    view('cpns_dashboard', compact('u', 'babs', 'jml', 'prog', 'sub', 'saran', 'saranLemah', 'riwayat', 'jalan', 'tryoutGratis', 'jalur', 'akt', 'detik') + ['premium' => cpns_premium_sampai((int)$u['id'])], 'cpns');
 }
 
 /* ---------- latihan per bab ---------- */
@@ -629,14 +647,39 @@ function h_cpns_latihan(array $a): void
     $u = me();
     $soal = all('SELECT * FROM cpns_soal WHERE bab_id=? AND aktif=1 ORDER BY id', [$b['id']]);
     $sudah = [];
-    foreach (all('SELECT l.soal_id, l.pilihan FROM cpns_latihan l JOIN cpns_soal s ON s.id=l.soal_id WHERE l.user_id=? AND s.bab_id=?', [$u['id'], $b['id']]) as $r) $sudah[(int)$r['soal_id']] = $r['pilihan'];
-    $data = array_map(function ($s) use ($b, $sudah) {
-        $o = cpns_soal_js($s, $b['subtes'], true);
-        $o['sudah'] = $sudah[(int)$s['id']] ?? null;
-        return $o;
-    }, $soal);
-    $sama = all('SELECT slug, judul FROM cpns_bab WHERE subtes=? AND aktif=1 ORDER BY urut, id', [$b['subtes']]);
-    view('cpns_latihan', ['b' => $b, 'data' => $data, 'sama' => $sama, 'math' => true], 'cpns');
+    foreach (all('SELECT l.soal_id, l.pilihan, l.nilai FROM cpns_latihan l JOIN cpns_soal s ON s.id=l.soal_id WHERE l.user_id=? AND s.bab_id=?', [$u['id'], $b['id']]) as $r) $sudah[(int)$r['soal_id']] = ['p' => $r['pilihan'], 'n' => (int)$r['nilai']];
+    $jmlSet = count(cpns_bagi_set(count($soal)));
+    $set = max(0, min($jmlSet, (int)qs('set')));
+    $ulang = qs('ulang') === '1';
+    if ($set) {
+        $ids = array_flip(cpns_soal_set(array_map(fn($s) => (int)$s['id'], $soal), $set));
+        $soal = array_values(array_filter($soal, fn($s) => isset($ids[(int)$s['id']])));
+    }
+    $semuaSet = $soal;
+    if ($ulang) {
+        $soal = array_values(array_filter($soal, function ($s) use ($sudah, $b) {
+            $x = $sudah[(int)$s['id']] ?? null;
+            return $x && ($b['subtes'] === 'TKP' ? $x['n'] < 5 : $x['n'] < 1);
+        }));
+        if (!$soal) $soal = $semuaSet;
+    } else {
+        // lanjutkan dari soal yang belum dijawab; kalau semua sudah, ulangi semuanya
+        $belum = array_values(array_filter($soal, fn($s) => !isset($sudah[(int)$s['id']])));
+        if ($belum) $soal = $belum;
+    }
+    $data = array_map(fn($s) => cpns_soal_js($s, $b['subtes'], true), $soal);
+    $jalur = cpns_jalur($u);
+    $idLangkah = 'b' . (int)$b['id'] . '-s' . ($set ?: 1);
+    $berikut = $set ? cpns_langkah_berikut($jalur, $idLangkah) : null;
+    $unit = $jalur['unitBab'][(int)$b['id']] ?? ['sub' => $b['subtes'], 'no' => 1, 'judul' => '', 'warna' => 'rose'];
+    view('cpns_latihan', [
+        'b' => $b, 'data' => $data, 'set' => $set, 'jmlSet' => $jmlSet, 'ulang' => $ulang, 'unit' => $unit,
+        'totalSet' => count($semuaSet), 'sudahSet' => count(array_filter($semuaSet, fn($s) => isset($sudah[(int)$s['id']]))),
+        'kembali' => cu('dashboard') . '#' . ($set ? $idLangkah : 'b' . (int)$b['id'] . '-baca'),
+        'lanjut' => $berikut ? $berikut['url'] : cu('dashboard') . '#' . $idLangkah,
+        'lanjutLabel' => $berikut ? ($berikut['jenis'] === 'baca' ? 'Lanjut: baca ' . $berikut['bab']['judul'] : 'Lanjut ke langkah berikutnya') : 'Kembali ke jalur belajar',
+        'math' => true, 'fokus' => true,
+    ], 'cpns');
 }
 
 function h_cpns_latihan_jawab(): void

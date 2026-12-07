@@ -77,9 +77,9 @@ require __DIR__ . '/_banner.php';
           <p><?= h($p['isi']) ?></p>
           <?php if (!empty($p['harga'])): ?><p class="pg-harga">Mulai <b class="num"><?= h($p['harga']) ?></b></p><?php endif; ?>
           <?php if ($p['aksi'][0] === 'link'): ?>
-            <a class="pg-btn" href="<?= h($p['aksi'][1]) ?>"<?= str_starts_with($p['aksi'][1], 'http') ? ' rel="noopener"' : '' ?>><?= h($p['aksi'][2]) ?> <?= icon('arrow') ?></a>
+            <a class="pg-btn" href="<?= h($p['aksi'][1]) ?>"<?= str_starts_with($p['aksi'][1], 'http') ? ' rel="noopener"' : '' ?>><span><?= h($p['aksi'][2]) ?></span><?= icon('arrow') ?></a>
           <?php else: ?>
-            <button type="button" class="pg-btn alt" data-jenjang="<?= h($p['aksi'][1]) ?>"><?= h($p['aksi'][2]) ?></button>
+            <button type="button" class="pg-btn alt" data-jenjang="<?= h($p['aksi'][1]) ?>"><?= icon('bell') ?><span><?= h($p['aksi'][2]) ?></span></button>
           <?php endif; ?>
         </div>
       </article>

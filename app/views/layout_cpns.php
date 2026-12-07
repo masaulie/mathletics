@@ -15,8 +15,10 @@ $on = function (string $p) use ($rp): string {
 };
 $belajar = $u && preg_match('#^/cpns/(dashboard|latihan|hasil|akun)(/|$)#', $rp) === 1;
 ?>
-<body class="pub cpns<?= $u ? ' login' : '' ?>">
+<?php $fokus = !empty($fokus); ?>
+<body class="pub cpns<?= $u ? ' login' : '' ?><?= $fokus ? ' fokus' : '' ?>"<?= $u ? ' data-detak="' . h(cu('detak')) . '"' : '' ?>>
 <?php require __DIR__ . '/_bg.php'; ?>
+<?php if (!$fokus): ?>
 <header class="liquid">
   <div class="in">
     <a class="brand brand-cpns" href="<?= h(cu('')) ?>" aria-label="<?= h($nama) ?> CPNS"><span>Math<b>letics</b></span><?= $badgeCpns ?></a>
@@ -44,10 +46,12 @@ $belajar = $u && preg_match('#^/cpns/(dashboard|latihan|hasil|akun)(/|$)#', $rp)
   </div>
 </nav>
 <?php endif; ?>
+<?php endif; ?>
 <main id="isi">
 <?php $fl = flash_html(flashes()); if ($fl !== '') echo '<div class="wrap flashwrap">' . $fl . '</div>'; ?>
 <?= $content ?>
 </main>
+<?php if (!$fokus): ?>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -85,6 +89,7 @@ $belajar = $u && preg_match('#^/cpns/(dashboard|latihan|hasil|akun)(/|$)#', $rp)
 </nav>
 <?php elseif ($wa): ?>
 <a class="wafab" href="<?= h(wa_link($wa, $waTeks)) ?>" rel="noopener" aria-label="Chat WhatsApp"><?= wa_ikon() ?><span>Tanya via WhatsApp</span></a>
+<?php endif; ?>
 <?php endif; ?>
 <script defer src="<?= h(asset('js/cpns.js')) ?>"></script>
 </body>
