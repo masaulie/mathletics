@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASAS Koding dan Kecerdasan Artifisial</title>
+<meta name="description" content="Asesmen Sumatif Akhir Semester Koding dan Kecerdasan Artifisial.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e11d48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23e11d48'/%3E%3Cpath d='M10 9l-5 5 5 5M18 9l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@600;800&amp;display=swap" media="print" id="huruf">
+<link rel="stylesheet" href="kka.css?v=45768b8f">
+</head>
+<body data-fase="muat">
+<div class="latar" aria-hidden="true"><i></i><i></i></div>
+
+<!-- ===== halaman masuk ===== -->
+<main id="v-masuk" class="layar masuk" hidden>
+  <div class="masuk-kartu">
+    <div class="masuk-logo" aria-hidden="true"><svg class="ic"><use href="#i-kode"/></svg></div>
+    <h1>ASAS Koding dan <em>Kecerdasan Artifisial</em></h1>
+    <ul class="masuk-info">
+      <li><b id="infoN">40</b><span>butir</span></li><li><b id="infoMenit">90</b><span>menit</span></li><li><b id="infoBag">4</b><span>bagian</span></li>
+    </ul>
+    <ul class="daftar-bag" id="daftarBag">
+      <li><i>A</i><span>Etika digital</span><b>25 soal</b></li><li><i>B</i><span>Olah data</span><b>5 soal</b></li><li><i>C</i><span>Enkripsi data</span><b>5 soal</b></li><li><i>D</i><span>Studio desain dan video</span><b>5 soal</b></li>
+    </ul>
+    <form id="fMasuk" novalidate autocomplete="off">
+      <div class="isian"><label for="nama">Nama lengkap</label>
+        <input id="nama" type="text" maxlength="60" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="NAMA LENGKAP KAMU" required></div>
+      <div class="isian"><label for="absen">Nomor absen</label>
+        <input id="absen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Contoh: 7" required></div>
+      <div class="isian"><span class="label" id="lblKelas">Kelas</span>
+        <div class="pilih-kelas" id="kelas" role="radiogroup" aria-labelledby="lblKelas" tabindex="-1"></div></div>
+      <p class="galat" id="galatMasuk" role="alert"></p>
+      <button class="btn besar" type="submit"><span>Mulai</span><svg class="ic"><use href="#i-panah"/></svg></button>
+    </form>
+  </div>
+</main>
+
+<!-- ===== ruang ujian ===== -->
+<div id="v-ujian" class="layar ujian" hidden>
+  <header class="kepala">
+    <div class="kepala-in">
+      <div class="merek"><b>ASAS <em>KKA</em></b><small id="siapa"></small></div>
+      <div class="status" id="status" role="status"><i></i><span>Tersimpan</span></div>
+      <div class="waktu" id="waktu" role="timer" aria-label="Sisa waktu"><svg class="ic"><use href="#i-jam"/></svg><b id="jam">60:00</b></div>
+      <button type="button" class="bulat" id="bPanel" aria-label="Buka daftar nomor"><svg class="ic"><use href="#i-kisi"/></svg></button>
+    </div>
+    <div class="maju"><i id="maju"></i></div>
+  </header>
+
+  <div class="badan">
+    <section class="panggung" id="panggung" aria-live="polite"></section>
+    <aside class="panel" id="panel" aria-label="Daftar nomor">
+      <div class="panel-kep"><h2>Daftar nomor</h2><button type="button" class="bulat kecil" id="bTutupPanel" aria-label="Tutup daftar"><svg class="ic"><use href="#i-silang"/></svg></button></div>
+      <div class="legenda"><span class="l-isi">Sudah dijawab <b id="nIsi">0</b></span><span class="l-kos">Belum <b id="nKos">40</b></span></div>
+      <div id="kisi"></div>
+      <button type="button" class="btn blok" id="bKumpul"><svg class="ic"><use href="#i-kirim"/></svg><span>Kumpulkan jawaban</span></button>
+    </aside>
+  </div>
+
+  <nav class="kaki" aria-label="Navigasi butir">
+    <button type="button" class="nav-b" id="bSebelum"><svg class="ic balik"><use href="#i-panah"/></svg><span>Sebelumnya</span></button>
+    <button type="button" class="nav-b kecil" id="bReset"><svg class="ic"><use href="#i-ulang"/></svg><span>Reset butir</span></button>
+    <button type="button" class="nav-b kecil" id="bSimpan"><svg class="ic"><use href="#i-simpan"/></svg><span>Simpan</span></button>
+    <button type="button" class="nav-b utama" id="bBerikut"><span id="tBerikut">Berikutnya</span><svg class="ic"><use href="#i-panah"/></svg></button>
+  </nav>
+</div>
+
+<!-- ===== selesai ===== -->
+<main id="v-selesai" class="layar akhir" hidden>
+  <div class="akhir-kartu">
+    <svg class="centang" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M36 62l17 17 33-37"/></svg>
+    <h1>Jawaban terkumpul!</h1>
+    <p>Terima kasih, <b id="akNama"></b>. Jawabanmu sudah sampai di server dan akan dinilai oleh guru.</p>
+    <div class="nilai" id="akNilai" hidden><small>Nilai kamu</small><b></b></div>
+    <div class="bukti"><small>Kode bukti</small><b id="akBukti"></b><span id="akJam"></span></div>
+    <button type="button" class="tautan" id="bKeluar">Selesai, keluar dari halaman ini</button>
+  </div>
+</main>
+
+<div id="lap"></div>
+<div id="roti" class="roti" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">Nyalakan JavaScript di browser untuk mengikuti ujian.</p></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-kisi" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+    <symbol id="i-silang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 3 3 7L21 3zM10 13.5L21 3"/></symbol>
+    <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></symbol>
+    <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-simpan" viewBox="0 0 24 24"><path d="M5 3.5h11L20.5 8v10.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8 3.5V8h7V3.5M7.5 20.5V14h9v6.5"/></symbol>
+    <symbol id="i-cek" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-kode" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-kunci" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-lonceng" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-bintang" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-hapus" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM17 9l-5 6M12 9l5 6"/></symbol>
+    <symbol id="i-putar" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-main" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-lampu" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-perisai" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-awan" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M9.5 13.5l2 2 3.5-4"/></symbol>
+    <symbol id="i-mata" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-kurang" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-tambah" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-suara" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-musik" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-kotak" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-teks" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></symbol>
+  </g>
+</svg>
+<script src="rumus.js?v=cd6b13d2" defer></script>
+<script src="butir.js?v=74561984" defer></script>
+<script src="kka.js?v=db4ac252" defer></script>
+</body>
+</html>

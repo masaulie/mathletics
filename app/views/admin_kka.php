@@ -2,7 +2,7 @@
 $title = 'ASAS Koding & KA';
 $lab = ['selesai' => ['Terkumpul', 'hijau'], 'mengerjakan' => ['Mengerjakan', 'kuning'], 'menunggu' => ['Menunggu kiriman', 'kuning'], 'habis' => ['Waktu habis', 'merah']];
 ?>
-<?= ui_head('Ujian ASAS Koding & KA ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/kka/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(url('admin/kka/hasil.csv?jawaban=1'), 'Nilai + jawaban', 'download') . ui_btn(kka_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"'), 'Koding dan Kecerdasan Artifisial, kelas 8 dan 9. 40 butir, nilai = butir benar x 2,5. Hasil ASAS IPS tetap ada di menu <a href="' . h(url('admin/asas')) . '">IPS 7</a> (halamannya kini di asas.mathletics.id/ips).') ?>
+<?= ui_head('Ujian ASAS Koding & KA ' . ($set['buka'] ? '<span class="badge hijau">Dibuka</span>' : '<span class="badge">Ditutup</span>'), [], ui_btn(url('admin/kka/hasil.csv'), 'Unduh nilai', 'download') . ui_btn(url('admin/kka/hasil.csv?jawaban=1'), 'Nilai + jawaban', 'download') . ui_btn(kka_url(), 'Buka halaman ujian', 'external', 'ghost', 'target="_blank" rel="noopener"'), 'Koding dan Kecerdasan Artifisial, kelas 8 dan 9. 40 butir, nilai = butir benar x 2,5. Hasil ASAS IPS tetap ada di menu <a href="' . h(url('admin/asas')) . '">IPS 7</a> (halamannya di asas.mathletics.id).') ?>
 <?= kka_tabs('pantau', $semua) ?>
 <div class="stack">
   <div class="kpis" style="margin:0">

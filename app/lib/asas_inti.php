@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 defined('ROOT') || define('ROOT', dirname(__DIR__, 2));
 const ASAS_DIR = ROOT . '/storage/asas';
-const ASAS_WEB = ROOT . '/asas';          // data/ dan gambar/ IPS tetap di sini; halaman IPS di asas/ips/
+const ASAS_WEB = ROOT . '/asas';          // halaman IPS, data/, dan gambar/ di sini; halaman KKA di asas/kka/
 const ASAS_KELAS = ['7A', '7B', '7C', '7D'];
 const ASAS_ABSEN_MAKS = 50;
 

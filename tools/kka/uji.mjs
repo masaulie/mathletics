@@ -1,4 +1,4 @@
-// Tes otomatis ujian KKA: mesin rumus versi peramban (asas/rumus.js) + seluruh tes server (tools/kka/uji.php).
+// Tes otomatis ujian KKA: mesin rumus versi peramban (asas/kka/rumus.js) + seluruh tes server (tools/kka/uji.php).
 // Jalankan: node tools/kka/uji.mjs
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const R = createRequire(import.meta.url)(path.join(dir, '../../asas/rumus.js'));
+const R = createRequire(import.meta.url)(path.join(dir, '../../asas/kka/rumus.js'));
 const K = JSON.parse(readFileSync(path.join(dir, 'kasus-rumus.json'), 'utf8'));
 let lulus = 0; const gagal = [];
 const cek = (ok, nama) => ok ? lulus++ : gagal.push(nama);

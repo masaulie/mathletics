@@ -82,7 +82,7 @@
     if (c && c.ver === ver) { N = c.n; return Promise.resolve(); }
     var n = 0;
     return (function coba() {
-      return fetch('data/kka-' + ver + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('soal'); return r.json(); })
+      return fetch('../data/kka-' + ver + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('soal'); return r.json(); })
         .catch(function (e) { if (++n >= 8) throw e; return tunda(900 * n * acak(.6, 1.4)).then(coba); });
     })().then(function (q) { N = q; tulis(KUNCI_Q, { ver: ver, n: q }); });
   }

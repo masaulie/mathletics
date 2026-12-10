@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /* Mesin rumus mini spreadsheet untuk ujian KKA, tanpa eval.
-   Kembaran persis dari asas/rumus.js: aturan yang sama, kode galat yang sama.
+   Kembaran persis dari asas/kka/rumus.js: aturan yang sama, kode galat yang sama.
    Keduanya diuji dengan berkas kasus yang sama (tools/kka/kasus-rumus.json).
 
    Tata bahasa:  ekspr := suku (('+'|'-') suku)*      suku := unar (('*'|'/') unar)*

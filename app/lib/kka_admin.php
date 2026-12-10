@@ -3,7 +3,7 @@ declare(strict_types=1);
 /* Panel admin ujian ASAS KKA: /admin/kka. Terpisah dari ASAS IPS (/admin/asas) yang tetap utuh. */
 require_once __DIR__ . '/kka_inti.php';
 
-function kka_url(string $p = ''): string { return asas_url($p); }
+function kka_url(string $p = ''): string { return asas_url('kka/' . $p); }
 
 /** Baris peserta lengkap dengan status dan nilai. */
 function kka_baris(): array
@@ -46,7 +46,7 @@ function h_admin_kka_buka(): void
     if ($buka) kka_terbit();
     kka_set_simpan(['buka' => $buka]);
     audit($buka ? 'kka_buka' : 'kka_tutup');
-    flash('ok', $buka ? 'Ujian KKA dibuka. Siswa sudah bisa masuk di asas.mathletics.id.' : 'Pintu masuk ditutup. Yang sedang mengerjakan tetap bisa lanjut dan mengumpulkan.');
+    flash('ok', $buka ? 'Ujian KKA dibuka. Siswa sudah bisa masuk di asas.mathletics.id/kka.' : 'Pintu masuk ditutup. Yang sedang mengerjakan tetap bisa lanjut dan mengumpulkan.');
     redirect('admin/kka');
 }
 function h_admin_kka_csv(): void

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-/* Inti ujian ASAS Koding dan Kecerdasan Artifisial (KKA), dipakai asas/api.php (halaman utama asas.mathletics.id) dan panel admin.
+/* Inti ujian ASAS Koding dan Kecerdasan Artifisial (KKA), dipakai asas/kka/api.php (asas.mathletics.id/kka) dan panel admin.
    Pola sama dengan ASAS IPS: tanpa database, tanpa sesi, satu berkas JSON per peserta.
    Data terpisah total dari IPS (storage/asas/kka), jadi hasil IPS tidak tersentuh.
    Kunci jawaban dan penilaian hanya ada di server; peserta menerima salinan soal tanpa kunci. */
@@ -9,7 +9,7 @@ require_once __DIR__ . '/asas_inti.php';
 require_once __DIR__ . '/kka_rumus.php';
 
 const KKA_DIR = ASAS_DIR . '/kka';
-const KKA_WEB = ASAS_WEB;                 // halaman KKA di root asas.mathletics.id
+const KKA_WEB = ASAS_WEB;                 // naskah terbit di asas/data; halaman KKA di asas/kka/
 const KKA_SUMBER = ROOT . '/app/data/kka-soal.json';
 /** Bawaan yang bisa diubah dari panel admin. Durasi bawaan diambil dari kka-soal.json ("durasi"). */
 const KKA_KELAS_BAWAAN = '8A, 8B, 8C, 8D, 9C, 9D';

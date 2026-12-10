@@ -6,12 +6,12 @@
 // Jalankan pada SALINAN situs, bukan server produksi:
 //   cd <salinan>/asas && php -S 127.0.0.1:8787 &
 //   (skrip ini menulis sendiri <salinan>/storage/asas/kka/set.json: buka, 90 menit, kumpul mulai menit ke-70)
-//   SITUS=<salinan> CHROME=/path/ke/chrome node tools/kka/uji-peramban.mjs http://127.0.0.1:8787/
+//   SITUS=<salinan> CHROME=/path/ke/chrome node tools/kka/uji-peramban.mjs http://127.0.0.1:8787/kka/
 import { chromium } from 'playwright-core';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const URL = process.argv[2] || 'http://127.0.0.1:8787/';
+const URL = process.argv[2] || 'http://127.0.0.1:8787/kka/';
 const SITUS = process.env.SITUS;
 if (!SITUS) { console.error('Set SITUS=<folder salinan situs>'); process.exit(2); }
 const PESERTA = SITUS + '/storage/asas/kka/peserta/';
